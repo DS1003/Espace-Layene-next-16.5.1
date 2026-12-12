@@ -1,36 +1,8 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Amiri, Montserrat, Noto_Sans_Arabic, Poppins } from 'next/font/google'
 import { LocaleProvider } from '@/components/locale-provider'
+import './fonts.css'
 import './globals.css'
-
-const poppins = Poppins({
-  weight: ['400', '500', '600', '700'],
-  subsets: ['latin'],
-  variable: '--font-poppins',
-  display: 'swap',
-})
-
-const montserrat = Montserrat({
-  weight: ['600', '700', '800'],
-  subsets: ['latin'],
-  variable: '--font-montserrat',
-  display: 'swap',
-})
-
-const amiri = Amiri({
-  weight: ['400', '700'],
-  subsets: ['arabic', 'latin'],
-  variable: '--font-amiri',
-  display: 'swap',
-})
-
-const notoArabic = Noto_Sans_Arabic({
-  weight: ['400', '500', '600', '700'],
-  subsets: ['arabic'],
-  variable: '--font-noto-arabic',
-  display: 'swap',
-})
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://espacelayene.org'
 const siteTitle = 'Espace Layène — Préserver la mémoire, transmettre l’héritage'
@@ -77,10 +49,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html
-      lang="fr"
-      className={`${poppins.variable} ${montserrat.variable} ${amiri.variable} ${notoArabic.variable}`}
-    >
+    <html lang="fr">
       <body className="antialiased">
         <LocaleProvider>{children}</LocaleProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
