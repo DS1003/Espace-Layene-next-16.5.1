@@ -33,9 +33,9 @@ export const metadata: Metadata = {
     images: ['/images/hero-mosquee-cotiere.png'],
   },
   icons: {
-    icon: [{ url: '/images/favicon-espace-layene-v2.png', sizes: '256x256', type: 'image/png' }],
-    shortcut: '/images/favicon-espace-layene-v2.png',
-    apple: '/images/favicon-espace-layene-v2.png',
+    icon: [{ url: '/images/favicon-espace-layene-v3.png', sizes: '256x256', type: 'image/png' }],
+    shortcut: '/images/favicon-espace-layene-v3.png',
+    apple: '/images/favicon-espace-layene-v3.png',
   },
 }
 
