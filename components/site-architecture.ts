@@ -142,6 +142,7 @@ export const pageTemplateCopy: Record<SiteLocale, {
 }
 
 export const siteNavigationCopy: Record<SiteLocale, {
+  announcement: string
   label: string
   overview: string
   contact: string
@@ -152,6 +153,7 @@ export const siteNavigationCopy: Record<SiteLocale, {
   logoAlt: string
 }> = {
   FR: {
+    announcement: 'Une plateforme au service de la mémoire et de la transmission',
     label: 'Navigation principale',
     overview: 'Vue d’ensemble',
     contact: 'Contact',
@@ -162,6 +164,7 @@ export const siteNavigationCopy: Record<SiteLocale, {
     logoAlt: 'Logo Espace Layène',
   },
   AR: {
+    announcement: 'منصة لخدمة الذاكرة ونقل الإرث',
     label: 'التنقل الرئيسي',
     overview: 'نظرة عامة',
     contact: 'اتصل بنا',
@@ -172,6 +175,7 @@ export const siteNavigationCopy: Record<SiteLocale, {
     logoAlt: 'شعار فضاء لايين',
   },
   WO: {
+    announcement: 'Jumtukaay bu taxawu xel ak jottali',
     label: 'Toppatoo bu mag',
     overview: 'Xët wi',
     contact: 'Jokkondoo',

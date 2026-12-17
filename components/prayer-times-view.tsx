@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { CalendarDays, ChevronLeft, ChevronRight, Clock3, MapPin } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useLocale } from '@/components/locale-provider'
+import ScrollReveal from '@/components/ScrollReveal'
 import { type SiteLocale } from '@/components/site-architecture'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteNavigation } from '@/components/site-navigation'
@@ -17,7 +18,10 @@ import {
   type PrayerName,
 } from '@/lib/prayer-times'
 
-const CITY_STORAGE_KEY = 'espace-layene-prayer-city'
+import {
+  PRAYER_CITY_EVENT,
+  PRAYER_CITY_STORAGE_KEY,
+} from '@/components/prayer-top-bar'
 
 type PrayerCopy = {
   breadcrumbHome: string
@@ -33,7 +37,10 @@ type PrayerCopy = {
   nextPrayerLabel: string
   inDuration: (hours: number, mins: number) => string
   prayers: Record<PrayerName, string>
+  callLabels: Record<Exclude<PrayerName, 'sunrise'>, string>
   tableTitle: string
+  quoteText: string
+  quoteAuthor: string
   noteTitle: string
   noteBody: string
 }
@@ -42,10 +49,10 @@ const prayerCopy: Record<SiteLocale, PrayerCopy> = {
   FR: {
     breadcrumbHome: 'Accueil',
     breadcrumbCurrent: 'Horaires de prière',
-    eyebrow: 'REPÈRES QUOTIDIENS',
-    title: 'Horaires de prière',
+    eyebrow: 'GRANDE MOSQUÉE LAYÈNE · #FARLOOTI CI APPEL BI',
+    title: 'Heures de prières',
     intro:
-      'Consultez les horaires de prière calculés pour Yoff, Cambérène, Dakar, les principales villes du Sénégal et la diaspora.',
+      'Consultez les horaires de prière (Suba, Tisbar, Takussan, Timis, Guéé) pour la Grande Mosquée Layène, le Sénégal et la diaspora.',
     cityLabel: 'Localité',
     methodLabel: 'Méthode de calcul',
     prevDay: 'Jour précédent',
@@ -54,25 +61,35 @@ const prayerCopy: Record<SiteLocale, PrayerCopy> = {
     nextPrayerLabel: 'Prochaine prière',
     inDuration: (h, m) => (h > 0 ? `dans ${h} h ${String(m).padStart(2, '0')} min` : `dans ${m} min`),
     prayers: {
-      fajr: 'Fajr (Subh)',
+      fajr: 'Suba',
       sunrise: 'Lever du soleil',
-      dhuhr: 'Dhuhr (Tisbaar)',
-      asr: 'Asr (Tàkkusaan)',
-      maghrib: 'Maghrib (Timis)',
-      isha: 'Isha (Gée)',
+      dhuhr: 'Tisbar',
+      asr: 'Takussan',
+      maghrib: 'Timis',
+      isha: 'Guéé',
+    },
+    callLabels: {
+      fajr: 'Salatou',
+      dhuhr: 'Appel',
+      asr: 'Appel',
+      maghrib: 'Appel',
+      isha: 'Appel',
     },
     tableTitle: 'Horaires du jour',
+    quoteText:
+      '« La première chose sur laquelle on questionnera l’homme, le jour du jugement dernier, c’est l’accomplissement de la prière, ainsi que le respect de ses règles et conditions d’exécution. »',
+    quoteAuthor: 'Seydina Limamou Lahi al Mahdi (PSL)',
     noteTitle: 'Précision et usage local',
     noteBody:
-      'Ces horaires sont issus d’un calcul astronomique (rite malikite pour l’Asr). Référez-vous aux appels des mosquées locales (Yoff, Cambérène, Dakar) en cas de décalage de quelques minutes.',
+      'Ces horaires sont issus d’un calcul astronomique (rite malikite pour le Takussan). Référez-vous aux appels de la Grande Mosquée Layène et des mosquées locales en cas de décalage de quelques minutes.',
   },
   AR: {
     breadcrumbHome: 'الرئيسية',
     breadcrumbCurrent: 'مواقيت الصلاة',
-    eyebrow: 'مواعيد يومية',
+    eyebrow: 'الجامع الكبير اللاييني',
     title: 'مواقيت الصلاة',
     intro:
-      'اطّلع على مواقيت الصلاة المحسوبة لمدينة يوف وكامبيرين وداكار والمدن السنغالية الرئيسية والمهجر.',
+      'اطّلع على مواقيت الصلاة المحسوبة للجامع الكبير اللاييني (يوف) وكامبيرين وداكار والمدن السنغالية والمهجر.',
     cityLabel: 'المدينة',
     methodLabel: 'طريقة الحساب',
     prevDay: 'اليوم السابق',
@@ -81,25 +98,35 @@ const prayerCopy: Record<SiteLocale, PrayerCopy> = {
     nextPrayerLabel: 'الصلاة القادمة',
     inDuration: (h, m) => (h > 0 ? `بعد ${h} س ${String(m).padStart(2, '0')} د` : `بعد ${m} دقيقة`),
     prayers: {
-      fajr: 'الفجر',
+      fajr: 'الفجر (Suba)',
       sunrise: 'الشروق',
-      dhuhr: 'الظهر',
-      asr: 'العصر',
-      maghrib: 'المغرب',
-      isha: 'العشاء',
+      dhuhr: 'الظهر (Tisbar)',
+      asr: 'العصر (Takussan)',
+      maghrib: 'المغرب (Timis)',
+      isha: 'العشاء (Guéé)',
+    },
+    callLabels: {
+      fajr: 'الصلاة',
+      dhuhr: 'الأذان',
+      asr: 'الأذان',
+      maghrib: 'الأذان',
+      isha: 'الأذان',
     },
     tableTitle: 'أوقات اليوم',
+    quoteText:
+      '« أول ما يُحاسب عليه العبد يوم القيامة الصلاة، وإتقان أركانها وشروط أدائها. »',
+    quoteAuthor: 'سيدنا الإمام المهدي (عليه السلام)',
     noteTitle: 'الدقة والاعتماد المحلي',
     noteBody:
-      'تُحسب هذه المواقيت فلكياً (وفق المذهب المالكي لصلاة العصر). يُرجى مراعاة أذان المسجد المحلي في يوف أو كامبيرين أو داكار عند وجود فارق بسيط.',
+      'تُحسب هذه المواقيت فلكياً (وفق المذهب المالكي لصلاة العصر). يُرجى مراعاة أذان الجامع الكبير اللاييني والمساجد المحلية عند وجود فارق بسيط.',
   },
   WO: {
     breadcrumbHome: 'Dalal',
     breadcrumbCurrent: 'Waxtuy julli',
-    eyebrow: 'WAXTUY BÉS BI',
+    eyebrow: 'JÀKKA JU MAG LAYÈNE · #FARLOOTI CI APPEL BI',
     title: 'Waxtuy julli',
     intro:
-      'Seetal waxtuy julli yu ñu waññi ngir Yoff, Kambereen, Dakar, dëkki Senegaal yi ak bitim-réew.',
+      'Seetal waxtuy julli yi (Suba, Tisbar, Takussan, Timis, Guéé) ngir Jàkka ju mag Layène, dëkki Senegaal yi ak bitim-réew.',
     cityLabel: 'Dëkk bi',
     methodLabel: 'Anamu waññi gi',
     prevDay: 'Bés bi jiitu',
@@ -108,17 +135,27 @@ const prayerCopy: Record<SiteLocale, PrayerCopy> = {
     nextPrayerLabel: 'Julli gi topp',
     inDuration: (h, m) => (h > 0 ? `ci ${h} waxtu ${String(m).padStart(2, '0')} sim.` : `ci ${m} simili`),
     prayers: {
-      fajr: 'Fajr (Suba)',
+      fajr: 'Suba',
       sunrise: 'Fenku jant bi',
-      dhuhr: 'Tisbaar',
-      asr: 'Tàkkusaan',
+      dhuhr: 'Tisbar',
+      asr: 'Takussan',
       maghrib: 'Timis',
-      isha: 'Gée',
+      isha: 'Guéé',
+    },
+    callLabels: {
+      fajr: 'Salatou',
+      dhuhr: 'Appel',
+      asr: 'Appel',
+      maghrib: 'Appel',
+      isha: 'Appel',
     },
     tableTitle: 'Waxtuy tay',
+    quoteText:
+      '« Li ñuy njëkk a laaj nit ki bés pénc, mooy julli gi ak sàmm sarti julli gi. »',
+    quoteAuthor: 'Seydina Limamou Lahi al Mahdi (PSL)',
     noteTitle: 'Seetlu ci jàkka yi',
     noteBody:
-      'Waxtu yii dañu ko waññi ci xam-xamu asamaan (ci yoonu Maliki ngir Tàkkusaan). Toppal noddu jàkka yi ci Yoff, Kambereen walla Dakar su fekkee am na lu ko wuute ci ay simili.',
+      'Waxtu yii dañu ko waññi ci xam-xamu asamaan (ci yoonu Maliki ngir Takussan). Toppal noddu Jàkka ju mag Layène ci Yoff walla jàkka yi ci sa gox su fekkee am na lu ko wuute ci ay simili.',
   },
 }
 
@@ -173,16 +210,28 @@ export function PrayerTimesView() {
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem(CITY_STORAGE_KEY)
+      const saved = window.localStorage.getItem(PRAYER_CITY_STORAGE_KEY)
       if (saved && PRAYER_CITIES.some((c) => c.id === saved)) {
         setCityId(saved)
       }
     } catch {
       // Ignore storage access errors.
     }
+
+    const syncCity = (event: Event) => {
+      const custom = event as CustomEvent<string>
+      if (custom.detail && PRAYER_CITIES.some((c) => c.id === custom.detail)) {
+        setCityId(custom.detail)
+      }
+    }
+
+    window.addEventListener(PRAYER_CITY_EVENT, syncCity)
     setNow(new Date())
     const timer = window.setInterval(() => setNow(new Date()), 30000)
-    return () => window.clearInterval(timer)
+    return () => {
+      window.removeEventListener(PRAYER_CITY_EVENT, syncCity)
+      window.clearInterval(timer)
+    }
   }, [])
 
   const city = PRAYER_CITIES.find((c) => c.id === cityId) ?? PRAYER_CITIES[0]
@@ -190,10 +239,11 @@ export function PrayerTimesView() {
   function handleCityChange(nextId: string) {
     setCityId(nextId)
     try {
-      window.localStorage.setItem(CITY_STORAGE_KEY, nextId)
+      window.localStorage.setItem(PRAYER_CITY_STORAGE_KEY, nextId)
     } catch {
       // Ignore storage write errors.
     }
+    window.dispatchEvent(new CustomEvent(PRAYER_CITY_EVENT, { detail: nextId }))
   }
 
   const baseDate = now
@@ -335,18 +385,46 @@ export function PrayerTimesView() {
             <ul className="prayer-list">
               {times.map((entry) => {
                 const isNext = nextPrayer?.entry.key === entry.key
+                const callLabel =
+                  entry.key !== 'sunrise' && entry.callFormatted
+                    ? `${t.callLabels[entry.key]} ${entry.callFormatted}`
+                    : null
                 return (
                   <li
                     key={entry.key}
                     className={`prayer-row ${isNext ? 'prayer-row-active' : ''}`}
                   >
-                    <span className="prayer-row-name">{t.prayers[entry.key]}</span>
+                    <div className="prayer-row-main">
+                      <span className="prayer-row-name">{t.prayers[entry.key]}</span>
+                      {callLabel ? <span className="prayer-call-pill">{callLabel}</span> : null}
+                    </div>
                     <span className="prayer-row-time">{entry.formatted}</span>
                   </li>
                 )
               })}
             </ul>
           </div>
+
+          <blockquote className="prayer-quote">
+            <ScrollReveal
+              as="p"
+              mode="scrub"
+              effect="fade"
+              highlightColor="#F2D67D"
+              enableBlur
+              blurStrength={4}
+              baseOpacity={0.18}
+              baseRotation={1}
+              baseOffset={8}
+              smoothing={0.65}
+              stagger={0.035}
+              rotationEnd="bottom bottom-=10%"
+              wordAnimationEnd="bottom bottom-=10%"
+            >
+              {t.quoteText}
+            </ScrollReveal>
+            <cite>{t.quoteAuthor}</cite>
+          </blockquote>
 
           <aside className="tool-disclaimer" aria-label={t.noteTitle}>
             <span className="editorial-validation-mark" aria-hidden="true">i</span>

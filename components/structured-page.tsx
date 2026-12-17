@@ -1,6 +1,8 @@
 'use client'
 
 import Link from 'next/link'
+import { MotionReveal, MotionStagger, MotionStaggerItem } from '@/components/motion-reveal'
+import ScrollFloat from '@/components/ScrollFloat'
 import { useLocale } from '@/components/locale-provider'
 import { getPageHref, pageTemplateCopy, type SitePageRoute } from '@/components/site-architecture'
 import { SiteFooter } from '@/components/site-footer'
@@ -56,33 +58,49 @@ export function StructuredPage({ route }: { route: SitePageRoute }) {
                 <span />
                 {copy.overview}
               </p>
-              <h2 id="structured-sections-title">{copy.sections}</h2>
+              <ScrollFloat
+                id="structured-sections-title"
+                splitBy={isArabic ? 'words' : 'chars'}
+                fromColor="#CEA12B"
+                ease="power3.out"
+                stagger={0.028}
+                distance={95}
+                stretch={1.6}
+                smoothing={0.8}
+                scrollStart="top bottom+=8%"
+                scrollEnd="center center"
+              >
+                {copy.sections}
+              </ScrollFloat>
             </div>
-            <div className="structured-card-grid">
+            <MotionStagger className="structured-card-grid" stagger={0.07}>
               {route.node.children.map((child, index) => (
-                <Link
-                  className="structured-card"
-                  href={getPageHref([...route.path, child.slug])}
-                  key={child.slug}
-                >
-                  <span className="structured-card-number">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <h3>{child.label[locale]}</h3>
-                  <span className="structured-card-arrow" aria-hidden="true">↗</span>
-                </Link>
+                <MotionStaggerItem key={child.slug} className="structured-card-slot">
+                  <Link
+                    className="structured-card"
+                    href={getPageHref([...route.path, child.slug])}
+                  >
+                    <span className="structured-card-number">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <h3>{child.label[locale]}</h3>
+                    <span className="structured-card-arrow" aria-hidden="true">↗</span>
+                  </Link>
+                </MotionStaggerItem>
               ))}
-            </div>
+            </MotionStagger>
           </section>
         ) : null}
 
-        <aside className="editorial-validation" aria-label={copy.editorialTitle}>
-          <span className="editorial-validation-mark" aria-hidden="true">i</span>
-          <div>
-            <h2>{copy.editorialTitle}</h2>
-            <p>{copy.editorialNotice}</p>
-          </div>
-        </aside>
+        <MotionReveal y={18}>
+          <aside className="editorial-validation" aria-label={copy.editorialTitle}>
+            <span className="editorial-validation-mark" aria-hidden="true">i</span>
+            <div>
+              <h2>{copy.editorialTitle}</h2>
+              <p>{copy.editorialNotice}</p>
+            </div>
+          </aside>
+        </MotionReveal>
       </main>
 
       <SiteFooter />

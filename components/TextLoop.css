@@ -1,0 +1,62 @@
+.text-loop {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.text-loop--draggable {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.text-loop-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.text-loop-text {
+  user-select: none;
+}
+
+.text-loop-measure {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.text-loop-strip {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+
+.text-loop-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+.text-loop-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.text-loop-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-inline-end: 28px;
+  white-space: nowrap;
+}
+
+.text-loop-sep-img {
+  display: block;
+  width: auto;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+}

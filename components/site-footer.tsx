@@ -87,10 +87,11 @@ export function SiteFooter() {
         <div className="footer-identity">
           <Link className="brand footer-brand" href="/">
             <Image
-              src="/images/logo-espace-layene.png"
+              src="/images/logo-espace-layene-header.png"
               alt={navCopy.logoAlt}
               width={68}
               height={68}
+              unoptimized
             />
             <span className="brand-wordmark">
               <strong>ESPACE</strong>
