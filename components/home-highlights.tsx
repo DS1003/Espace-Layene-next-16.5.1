@@ -1,5 +1,10 @@
+'use client'
+
 import Link from 'next/link'
 import { ArrowUpRight, BookOpenText, Calculator, Clock3, type LucideIcon } from 'lucide-react'
+import { MotionStagger, MotionStaggerItem } from '@/components/motion-reveal'
+import ScrollFloat from '@/components/ScrollFloat'
+import ScrollReveal from '@/components/ScrollReveal'
 import type { SiteLocale } from '@/components/site-architecture'
 
 type Highlight = {
@@ -46,19 +51,50 @@ const content: Record<SiteLocale, { eyebrow: string; title: string; intro: strin
 
 export function HomeHighlights({ locale }: { locale: SiteLocale }) {
   const t = content[locale]
+  const isArabic = locale === 'AR'
 
   return (
     <section className="home-highlights section-pad" aria-labelledby="home-highlights-title">
       <div className="highlights-heading">
         <p className="eyebrow"><span />{t.eyebrow}</p>
-        <h2 id="home-highlights-title">{t.title}</h2>
-        <p className="highlights-intro">{t.intro}</p>
+        <ScrollFloat
+          id="home-highlights-title"
+          splitBy={isArabic ? 'words' : 'chars'}
+          fromColor="#CEA12B"
+          ease="power3.out"
+          stagger={0.028}
+          distance={105}
+          stretch={1.7}
+          smoothing={0.8}
+          scrollStart="top bottom+=8%"
+          scrollEnd="center center"
+        >
+          {t.title}
+        </ScrollFloat>
+        <ScrollReveal
+          as="p"
+          containerClassName="highlights-intro"
+          mode="scrub"
+          effect="fade"
+          highlightColor="#CEA12B"
+          enableBlur
+          blurStrength={4}
+          baseOpacity={0.14}
+          baseRotation={1.2}
+          baseOffset={8}
+          smoothing={0.65}
+          stagger={0.04}
+          rotationEnd="center center+=15%"
+          wordAnimationEnd="center center+=15%"
+        >
+          {t.intro}
+        </ScrollReveal>
       </div>
-      <div className="highlights-grid">
+      <MotionStagger className="highlights-grid" stagger={0.09}>
         {t.items.map((item) => {
           const Icon = item.icon
           return (
-            <article className="highlight-card" key={item.number}>
+            <MotionStaggerItem className="highlight-card" key={item.number}>
               <div className="highlight-card-top">
                 <span className="highlight-number">{item.number}</span>
                 <span className="highlight-icon" aria-hidden="true"><Icon size={21} strokeWidth={1.7} /></span>
@@ -66,10 +102,10 @@ export function HomeHighlights({ locale }: { locale: SiteLocale }) {
               <h3>{item.title}</h3>
               <p>{item.description}</p>
               <Link href={item.href} className="highlight-link">{item.action}<ArrowUpRight size={14} aria-hidden="true" /></Link>
-            </article>
+            </MotionStaggerItem>
           )
         })}
-      </div>
+      </MotionStagger>
     </section>
   )
 }

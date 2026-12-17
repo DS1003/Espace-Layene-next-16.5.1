@@ -23,12 +23,17 @@ export type PrayerTimeEntry = {
   key: PrayerName
   minutes: number
   formatted: string
+  callFormatted?: string
 }
 
 export const PRAYER_CITIES: PrayerCity[] = [
   {
     id: 'yoff',
-    name: { FR: 'Yoff (Dakar)', AR: 'يوف (داكار)', WO: 'Yoff (Dakar)' },
+    name: {
+      FR: 'Grande Mosquée Layène (Yoff)',
+      AR: 'الجامع الكبير اللاييني (يوف)',
+      WO: 'Jàkka ju mag Layène (Yoff)',
+    },
     lat: 14.7606,
     lng: -17.4847,
     timeZone: 'Africa/Dakar',
@@ -249,12 +254,22 @@ export function computePrayerTimes(
     { key: 'isha', hours: dhuhrHours + ishaOffset },
   ]
 
+  const callOffsets: Partial<Record<PrayerName, number>> = {
+    fajr: -15,
+    dhuhr: -30,
+    asr: -10,
+    maghrib: -5,
+    isha: -7,
+  }
+
   return entries.map(({ key, hours }) => {
     const minutes = hoursToMinutes(hours)
+    const offset = callOffsets[key]
     return {
       key,
       minutes,
       formatted: formatMinutes(minutes),
+      callFormatted: offset !== undefined ? formatMinutes(minutes + offset) : undefined,
     }
   })
 }

@@ -1,3 +1,9 @@
+'use client'
+
+import { MotionStagger, MotionStaggerItem } from '@/components/motion-reveal'
+import ScrollFloat from '@/components/ScrollFloat'
+import ScrollReveal from '@/components/ScrollReveal'
+
 export type Locale = 'FR' | 'AR' | 'WO'
 
 type CampaignCopy = {
@@ -77,24 +83,54 @@ const copy: Record<Locale, CampaignCopy> = {
 
 export function CampaignJourney({ locale }: { locale: Locale }) {
   const t = copy[locale]
+  const isArabic = locale === 'AR'
 
   return (
     <section className="journey section-pad" id="campagne" aria-labelledby="journey-title">
       <div className="section-kicker"><span className="kicker-icon">✳</span><span>{t.eyebrow}</span></div>
       <div className="journey-heading">
-        <h2 id="journey-title">{t.title.split('\n').map((line, index) => <span key={index}>{line}</span>)}</h2>
-        <p>{t.intro}</p>
+        <ScrollFloat
+          id="journey-title"
+          splitBy={isArabic ? 'words' : 'chars'}
+          fromColor="#CEA12B"
+          ease="power3.out"
+          stagger={0.028}
+          distance={105}
+          stretch={1.7}
+          smoothing={0.8}
+          scrollStart="top bottom+=8%"
+          scrollEnd="center center"
+        >
+          {t.title.replace(/\n/g, ' ')}
+        </ScrollFloat>
+        <ScrollReveal
+          as="p"
+          mode="scrub"
+          effect="fade"
+          highlightColor="#CEA12B"
+          enableBlur
+          blurStrength={4}
+          baseOpacity={0.14}
+          baseRotation={1.2}
+          baseOffset={8}
+          smoothing={0.65}
+          stagger={0.04}
+          rotationEnd="center center+=15%"
+          wordAnimationEnd="center center+=15%"
+        >
+          {t.intro}
+        </ScrollReveal>
       </div>
-      <div className="journey-phases">
+      <MotionStagger className="journey-phases" stagger={0.09}>
         {t.phases.map((phase) => (
-          <article className="journey-phase" key={phase.number}>
+          <MotionStaggerItem className="journey-phase" key={phase.number}>
             <span className="journey-number">{phase.number}</span>
             <h3>{phase.title}</h3>
             <p className="journey-verbs">{phase.verbs}</p>
             <p className="journey-detail">{phase.detail}</p>
-          </article>
+          </MotionStaggerItem>
         ))}
-      </div>
+      </MotionStagger>
       <p className="editorial-note"><span aria-hidden="true">✳</span>{t.note}</p>
       <a className="calendar-link" href="#calendrier">{calendarCopy[locale].linkLabel}<span aria-hidden="true">↓</span></a>
     </section>
@@ -151,26 +187,56 @@ const calendarCopy: Record<Locale, { eyebrow: string; title: string; intro: stri
 
 export function CampaignTimeline({ locale }: { locale: Locale }) {
   const t = calendarCopy[locale]
+  const isArabic = locale === 'AR'
 
   return (
     <section className="calendar section-pad" id="calendrier" aria-labelledby="calendar-title">
       <div className="calendar-heading">
         <div>
           <p className="eyebrow"><span />{t.eyebrow}</p>
-          <h2 id="calendar-title">{t.title.split('\n').map((line, index) => <span key={index}>{line}</span>)}</h2>
+          <ScrollFloat
+            id="calendar-title"
+            splitBy={isArabic ? 'words' : 'chars'}
+            fromColor="#CEA12B"
+            ease="power3.out"
+            stagger={0.028}
+            distance={105}
+            stretch={1.7}
+            smoothing={0.8}
+            scrollStart="top bottom+=8%"
+            scrollEnd="center center"
+          >
+            {t.title.replace(/\n/g, ' ')}
+          </ScrollFloat>
         </div>
-        <p>{t.intro}</p>
+        <ScrollReveal
+          as="p"
+          mode="scrub"
+          effect="fade"
+          highlightColor="#CEA12B"
+          enableBlur
+          blurStrength={4}
+          baseOpacity={0.14}
+          baseRotation={1.2}
+          baseOffset={8}
+          smoothing={0.65}
+          stagger={0.04}
+          rotationEnd="center center+=15%"
+          wordAnimationEnd="center center+=15%"
+        >
+          {t.intro}
+        </ScrollReveal>
       </div>
-      <div className="calendar-grid">
+      <MotionStagger className="calendar-grid" stagger={0.06}>
         {t.stages.map((stage, index) => (
-          <article className="calendar-card" key={stage.period}>
+          <MotionStaggerItem className="calendar-card" key={stage.period}>
             <span className="calendar-index">0{index + 1}</span>
             <span className="calendar-period">{stage.period}</span>
             <h3>{stage.title}</h3>
             <p>{stage.detail}</p>
-          </article>
+          </MotionStaggerItem>
         ))}
-      </div>
+      </MotionStagger>
       <p className="calendar-note"><span aria-hidden="true">✳</span>{t.note}</p>
     </section>
   )
@@ -178,27 +244,58 @@ export function CampaignTimeline({ locale }: { locale: Locale }) {
 
 export function TransmissionFormats({ locale }: { locale: Locale }) {
   const t = copy[locale]
+  const isArabic = locale === 'AR'
 
   return (
     <section className="formats section-pad" id="formats" aria-labelledby="formats-title">
       <div className="formats-heading">
         <div>
           <p className="eyebrow"><span />{t.formatsEyebrow}</p>
-          <h2 id="formats-title">{t.formatsTitle}</h2>
+          <ScrollFloat
+            id="formats-title"
+            splitBy={isArabic ? 'words' : 'chars'}
+            fromColor="#CEA12B"
+            ease="power3.out"
+            stagger={0.028}
+            distance={105}
+            stretch={1.7}
+            smoothing={0.8}
+            scrollStart="top bottom+=8%"
+            scrollEnd="center center"
+          >
+            {t.formatsTitle}
+          </ScrollFloat>
         </div>
-        <p className="formats-validation">{t.validation}</p>
+        <ScrollReveal
+          as="p"
+          containerClassName="formats-validation"
+          mode="scrub"
+          effect="fade"
+          highlightColor="#CEA12B"
+          enableBlur
+          blurStrength={4}
+          baseOpacity={0.14}
+          baseRotation={1.2}
+          baseOffset={8}
+          smoothing={0.65}
+          stagger={0.04}
+          rotationEnd="center center+=15%"
+          wordAnimationEnd="center center+=15%"
+        >
+          {t.validation}
+        </ScrollReveal>
       </div>
-      <div className="formats-grid">
+      <MotionStagger className="formats-grid" stagger={0.07}>
         {t.formats.map((format) => (
-          <article className="format-card" key={format.number}>
+          <MotionStaggerItem className="format-card" key={format.number}>
             <span className="format-number">{format.number}</span>
             <span className="format-tag">{format.tag}</span>
             <h3>{format.title}</h3>
             <p>{format.detail}</p>
             <span className="format-rule" aria-hidden="true" />
-          </article>
+          </MotionStaggerItem>
         ))}
-      </div>
+      </MotionStagger>
     </section>
   )
 }

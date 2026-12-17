@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { RotateCcw } from 'lucide-react'
 import { useState } from 'react'
 import { useLocale } from '@/components/locale-provider'
+import ScrollReveal from '@/components/ScrollReveal'
 import { type SiteLocale } from '@/components/site-architecture'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteNavigation } from '@/components/site-navigation'
@@ -513,7 +514,23 @@ export function ZakatCalculator() {
             <span className="editorial-validation-mark" aria-hidden="true">i</span>
             <div>
               <h2>{t.conditionsTitle}</h2>
-              <p>{t.conditionsBody}</p>
+              <ScrollReveal
+                as="p"
+                mode="scrub"
+                effect="fade"
+                highlightColor="#CEA12B"
+                enableBlur
+                blurStrength={4}
+                baseOpacity={0.16}
+                baseRotation={1}
+                baseOffset={6}
+                smoothing={0.65}
+                stagger={0.035}
+                rotationEnd="bottom bottom-=10%"
+                wordAnimationEnd="bottom bottom-=10%"
+              >
+                {t.conditionsBody}
+              </ScrollReveal>
               <p className="tool-disclaimer-sub">{t.disclaimer}</p>
             </div>
           </aside>

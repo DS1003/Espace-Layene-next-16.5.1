@@ -4,11 +4,18 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { CampaignJourney, CampaignTimeline, TransmissionFormats } from '@/components/campaign-sections'
+import { FivePillars } from '@/components/five-pillars'
+import { HeroSlider } from '@/components/hero-slider'
 import { HomeHighlights } from '@/components/home-highlights'
+import { KhalifBiography } from '@/components/khalif-biography'
 import { useLocale } from '@/components/locale-provider'
+import { MotionReveal, MotionStagger, MotionStaggerItem } from '@/components/motion-reveal'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteNavigation } from '@/components/site-navigation'
 import { StatisticsStrip } from '@/components/statistics-strip'
+import ScrollFloat from '@/components/ScrollFloat'
+import ScrollReveal from '@/components/ScrollReveal'
+import TextLoop from '@/components/TextLoop'
 
 const copy = {
   FR: {
@@ -17,7 +24,6 @@ const copy = {
     intro: 'Espace Layène rassemble, préserve et partage les ressources de la communauté — pour que chaque génération puisse découvrir un héritage vivant.',
     explore: 'Découvrir notre mission',
     library: 'Explorer les ressources',
-    note: 'Une plateforme au service de la mémoire et de la transmission',
     sectionLabel: 'NOTRE RAISON D’ÊTRE',
     sectionTitle: 'Faire vivre la mémoire.\nOuvrir le chemin.',
     sectionBody: 'Connaître l’histoire, comprendre les enseignements et transmettre l’héritage de Seydina Limamou Lahi aux générations présentes et futures.',
@@ -36,6 +42,7 @@ const copy = {
     eventTitle: 'L’Appel, un rendez-vous de transmission.',
     eventBody: 'À l’occasion de l’Appel, Espace Layène accompagne la mobilisation par des contenus utiles, des repères partagés et une mémoire qui se prolonge.',
     cta: 'Suivre les actualités',
+    marquee: 'Espace Layène\u00A0\u00A0-\u00A0\u00A0Une vitrine du Mahdi et du Messie (PSE)',
   },
   AR: {
     eyebrow: 'ذاكرة حيّة وإرث للأجيال',
@@ -43,7 +50,6 @@ const copy = {
     intro: 'يجمع فضاء لايين موارد الجماعة ويحفظها ويشاركها، كي تكتشف الأجيال إرثًا حيًا.',
     explore: 'اكتشف رسالتنا',
     library: 'اكتشف الموارد',
-    note: 'منصة لخدمة الذاكرة ونقل الإرث',
     sectionLabel: 'رسالتنا',
     sectionTitle: 'نحفظ الذاكرة،\nونفتح الطريق.',
     sectionBody: 'معرفة التاريخ وفهم التعاليم ونقل إرث سيدنا الإمام لامَن لحجي إلى الأجيال الحاضرة والقادمة.',
@@ -62,6 +68,7 @@ const copy = {
     eventTitle: 'النداء موعدٌ لنقل الإرث.',
     eventBody: 'بمناسبة النداء، يرافق فضاء لايين المشاركة بمحتوى مفيد وذاكرة تستمر.',
     cta: 'تابع الأخبار',
+    marquee: 'فضاء لايين\u00A0\u00A0-\u00A0\u00A0نافذة على المهدي والمسيح عليهما السلام',
   },
   WO: {
     eyebrow: 'Xel mu dëgër, cosaan bu ñuy jottali',
@@ -69,7 +76,6 @@ const copy = {
     intro: 'Espace Layène dajale, aar te séddoo jumtukaayi mbooloo mi, ngir ati ñépp man a xam cosaan wu dund.',
     explore: 'Xam sunu liggéey',
     library: 'Seetal jumtukaay yi',
-    note: 'Jumtukaay bu taxawu xel ak jottali',
     sectionLabel: 'SUNU LIGGÉEY',
     sectionTitle: 'Aar xel mi.\nUbbi yoon wi.',
     sectionBody: 'Xam cosaan, dégg njàngale yi, te jottali cosaanu Seydina Limamou Lahi ci askan wi.',
@@ -88,6 +94,7 @@ const copy = {
     eventTitle: 'Appel bi, bésu jottali cosaan.',
     eventBody: 'Espace Layène dafay toppatoo waxtaan ak xibaar yi ngir Appel bi am solo te xel mi sax.',
     cta: 'Seetal xibaar yi',
+    marquee: 'Espace Layène\u00A0\u00A0-\u00A0\u00A0Benn gis-gis ci Mahdi ak Al Massih (PSE)',
   },
 }
 
@@ -101,57 +108,44 @@ export function HomePage() {
 
   return (
     <div id="top" className="site-shell" lang={locale.toLowerCase()} dir={isArabic ? 'rtl' : 'ltr'}>
-      <div className="announcement">
-        <span className="announcement-dot" aria-hidden="true" />
-        <span>{t.note}</span>
-        <span className="announcement-mark" aria-hidden="true">✳</span>
-      </div>
-
       <SiteNavigation />
 
       <main id="main-content">
-        <section className="hero" id="accueil">
-          <Image
-            className="hero-background"
-            src="/images/hero-mosquee-cotiere.png"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
+        <HeroSlider locale={locale} />
+
+        <section className="text-loop-band" aria-label={t.eyebrow}>
+          <TextLoop
+            text={t.marquee}
+            shape="wave"
+            curviness={0}
+            tilt={0}
+            speed={34}
+            direction={isArabic ? 'forward' : 'reverse'}
+            separatorImage="/images/logo-espace-layene-header.png"
+            separatorImageHeight={26}
+            fontSize={16}
+            fontWeight={600}
+            letterSpacing={isArabic ? 0 : 1.2}
+            uppercase={!isArabic}
+            color="#E6F0F5"
+            ribbon
+            ribbonColor="#0E5585"
+            ribbonWidth={42}
+            edgeFade={0.18}
+            draggable
+            scrollBoost={1.1}
+            pauseOnHover={false}
           />
-          <div className="hero-copy">
-            <p className="hero-calligraphy" aria-hidden="true" dir="rtl">
-              بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-            </p>
-            <p className="eyebrow">
-              <span />
-              {t.eyebrow}
-            </p>
-            <h1>
-              {t.title.split('\n').map((line, index) => (
-                <span key={index}>{line}</span>
-              ))}
-            </h1>
-            <p className="hero-intro">{t.intro}</p>
-            <div className="hero-actions">
-              <a className="button-primary" href="#histoire">
-                {t.explore}
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-              <a className="text-link" href="#ressources">
-                {t.library}
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
         </section>
 
+        <KhalifBiography locale={locale} />
         <StatisticsStrip locale={locale} />
         <HomeHighlights locale={locale} />
+        <FivePillars locale={locale} />
 
         <section className="mission section-pad" id="histoire">
           <div className="mission-layout">
-            <div className="mission-art">
+            <MotionReveal className="mission-art" y={24} scale={0.97}>
               <Image
                 className="mission-poster"
                 src="/images/affiche-appel-2026.png"
@@ -160,36 +154,60 @@ export function HomePage() {
                 height={800}
               />
               <span className="mission-art-caption">{t.missionCaption}</span>
-            </div>
+            </MotionReveal>
             <div className="mission-content">
               <p className="eyebrow">
                 <span />
                 {t.sectionLabel}
               </p>
-              <h2>
-                {t.sectionTitle.split('\n').map((line, index) => (
-                  <span key={index}>{line}</span>
-                ))}
-              </h2>
-              <p>{t.sectionBody}</p>
+              <ScrollFloat
+                splitBy={isArabic ? 'words' : 'chars'}
+                fromColor="#CEA12B"
+                ease="power3.out"
+                stagger={0.028}
+                distance={105}
+                stretch={1.7}
+                smoothing={0.8}
+                scrollStart="top bottom+=8%"
+                scrollEnd="center center"
+              >
+                {t.sectionTitle.replace(/\n/g, ' ')}
+              </ScrollFloat>
+              <ScrollReveal
+                as="p"
+                mode="scrub"
+                effect="fade"
+                highlightColor="#CEA12B"
+                enableBlur
+                blurStrength={4}
+                baseOpacity={0.14}
+                baseRotation={1.2}
+                baseOffset={8}
+                smoothing={0.65}
+                stagger={0.04}
+                rotationEnd="center center+=15%"
+                wordAnimationEnd="center center+=15%"
+              >
+                {t.sectionBody}
+              </ScrollReveal>
               <Link href="/a-propos" className="underlined-link">
                 {t.explore}
                 <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             </div>
           </div>
-          <div className="principles" id="transmission">
+          <MotionStagger className="principles" id="transmission" stagger={0.09}>
             {t.principles.map(([number, title, body]) => (
-              <article className="principle" key={number}>
+              <MotionStaggerItem className="principle" key={number}>
                 <span className="principle-number">{number}</span>
                 <div>
                   <h3>{title}</h3>
                   <p>{body}</p>
                 </div>
                 <span className="principle-arrow" aria-hidden="true">↗</span>
-              </article>
+              </MotionStaggerItem>
             ))}
-          </div>
+          </MotionStagger>
         </section>
 
         <CampaignJourney locale={locale} />
@@ -197,27 +215,52 @@ export function HomePage() {
         <TransmissionFormats locale={locale} />
 
         <section className="library section-pad" id="ressources">
-          <div className="library-art" aria-hidden="true">
-            <div className="arch arch-outer">
+          <MotionReveal className="library-art" y={24} scale={0.97}>
+            <div className="arch arch-outer" aria-hidden="true">
               <div className="arch arch-middle">
                 <div className="arch arch-inner">
                   <span>✳</span>
                 </div>
               </div>
             </div>
-            <div className="art-caption">الذاكرة · MÉMOIRE · JOTTALI</div>
-          </div>
+            <div className="art-caption" aria-hidden="true">الذاكرة · MÉMOIRE · JOTTALI</div>
+          </MotionReveal>
           <div className="library-content">
             <p className="eyebrow">
               <span />
               {t.libraryEyebrow}
             </p>
-            <h2>
-              {t.libraryTitle.split('\n').map((line, index) => (
-                <span key={index}>{line}</span>
-              ))}
-            </h2>
-            <p className="library-description">{t.libraryBody}</p>
+            <ScrollFloat
+              splitBy={isArabic ? 'words' : 'chars'}
+              fromColor="#CEA12B"
+              ease="power3.out"
+              stagger={0.028}
+              distance={105}
+              stretch={1.7}
+              smoothing={0.8}
+              scrollStart="top bottom+=8%"
+              scrollEnd="center center"
+            >
+              {t.libraryTitle.replace(/\n/g, ' ')}
+            </ScrollFloat>
+            <ScrollReveal
+              as="p"
+              containerClassName="library-description"
+              mode="scrub"
+              effect="fade"
+              highlightColor="#CEA12B"
+              enableBlur
+              blurStrength={4}
+              baseOpacity={0.14}
+              baseRotation={1.2}
+              baseOffset={8}
+              smoothing={0.65}
+              stagger={0.04}
+              rotationEnd="center center+=15%"
+              wordAnimationEnd="center center+=15%"
+            >
+              {t.libraryBody}
+            </ScrollReveal>
             <Link href="/bibliotheque" className="button-outline">
               {t.libraryLink}
               <span aria-hidden="true">↗</span>
@@ -235,8 +278,36 @@ export function HomePage() {
             <span className="event-date">ESPACE LAYÈNE</span>
           </div>
           <div className="event-content">
-            <h2>{t.eventTitle}</h2>
-            <p>{t.eventBody}</p>
+            <ScrollFloat
+              splitBy={isArabic ? 'words' : 'chars'}
+              fromColor="#F2D67D"
+              ease="power3.out"
+              stagger={0.028}
+              distance={105}
+              stretch={1.7}
+              smoothing={0.8}
+              scrollStart="top bottom+=8%"
+              scrollEnd="bottom bottom-=10%"
+            >
+              {t.eventTitle}
+            </ScrollFloat>
+            <ScrollReveal
+              as="p"
+              mode="scrub"
+              effect="fade"
+              highlightColor="#F2D67D"
+              enableBlur
+              blurStrength={4}
+              baseOpacity={0.16}
+              baseRotation={1.2}
+              baseOffset={8}
+              smoothing={0.65}
+              stagger={0.04}
+              rotationEnd="bottom bottom-=8%"
+              wordAnimationEnd="bottom bottom-=8%"
+            >
+              {t.eventBody}
+            </ScrollReveal>
             <Link className="button-primary" href="/actualite">
               {t.cta}
               <span aria-hidden="true">↗</span>
