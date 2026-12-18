@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, CloudSun, MapPin, MoonStar, Sun, Sunrise, Sunset } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -196,14 +197,15 @@ export function HomePrayerSection({ locale }: { locale: SiteLocale }) {
       id="horaires"
       aria-labelledby="home-prayer-title"
     >
-      <svg
-        className="home-prayer-silhouette"
-        viewBox="0 0 1200 180"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path d="M0 180V135h55v-22h18l7-24 7 24h18v22h60V98c0-26 24-44 45-52 21 8 45 26 45 52v37h75v-18h20v-42l8-28 8 28v42h20v18h88V90c0-32 32-56 64-66 32 10 64 34 64 66v45h72v-24h18v-54l7-26 7 26v54h18v24h85v-34c0-20 18-34 36-40 18 6 36 20 36 40v34h76v-16h16v-38l6-22 6 22v38h16v16h78V180H0Z" />
-      </svg>
+      <div className="home-prayer-bg" aria-hidden="true">
+        <Image
+          src="/images/bg-horaires-mosquee.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="home-prayer-bg-img"
+        />
+      </div>
 
       <MotionReveal className="home-prayer-header" y={18}>
         <div className="home-prayer-title-block">
