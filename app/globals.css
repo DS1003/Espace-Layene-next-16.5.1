@@ -1752,33 +1752,32 @@ summary:focus-visible {
 }
 
 .site-footer {
-  padding: 62px 8.2% 24px;
+  padding-top: 64px;
+  padding-bottom: 28px;
   border-top: 2px solid var(--gold);
   background: linear-gradient(180deg, #f6f9fa 0%, #edf3f5 100%);
 }
 
 .footer-main {
-  width: min(100%, 1160px);
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(160px, .75fr) minmax(190px, .9fr);
-  gap: clamp(24px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1.45fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3.5vw, 48px);
   align-items: start;
-  margin-inline: auto;
-  padding-bottom: 37px;
+  padding-bottom: 40px;
 }
 
 .footer-identity {
-  max-width: 340px;
+  max-width: 310px;
 }
 
 .footer-brand {
-  gap: 15px;
-  min-height: 72px;
+  gap: 14px;
+  min-height: 64px;
 }
 
 .footer-brand img {
-  width: 68px;
-  height: 68px;
+  width: 64px;
+  height: 64px;
   object-fit: contain;
 }
 
@@ -1791,44 +1790,63 @@ summary:focus-visible {
 }
 
 .footer-tagline {
-  max-width: 310px;
-  margin: 18px 0 0;
+  margin: 16px 0 0;
   color: var(--text-muted);
   font-family: var(--heading);
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.65;
+}
+
+.footer-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 16px 0 0;
+  color: var(--brand);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.footer-location svg {
+  color: var(--gold-text);
+  flex-shrink: 0;
 }
 
 .footer-column {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: 12px;
 }
 
 .footer-column-title {
-  margin: 3px 0 8px;
+  margin: 4px 0 2px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
 }
 
-.footer-column a {
-  width: 100%;
-  min-height: 44px;
+.footer-column-links {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.footer-column a {
+  min-height: 36px;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-inline: -10px;
-  padding-inline: 10px;
-  border-radius: 9px;
+  gap: 6px;
+  padding-inline: 8px;
+  margin-inline: -8px;
+  border-radius: 8px;
   color: var(--brand);
   font-size: 14px;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.4;
   transition: background-color .2s ease, color .2s ease, transform .2s ease;
 }
 
@@ -1844,17 +1862,22 @@ summary:focus-visible {
 .footer-column a svg {
   flex: 0 0 auto;
   color: var(--gold-text);
+  opacity: .75;
+  transition: transform .2s ease, opacity .2s ease;
+}
+
+.footer-column a:hover svg {
+  opacity: 1;
+  transform: translate(1.5px, -1.5px);
 }
 
 .footer-bottom {
-  width: min(100%, 1160px);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-inline: auto;
-  padding-top: 18px;
+  padding-top: 20px;
   border-top: 1px solid #d2dde3;
   color: var(--text-muted);
   font-size: 12px;
@@ -1862,7 +1885,7 @@ summary:focus-visible {
 }
 
 .footer-back-to-top {
-  min-height: 44px;
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1889,6 +1912,327 @@ summary:focus-visible {
 
 .footer-back-to-top:hover svg {
   color: var(--soft-gold-on-dark);
+}
+
+/* Home Prayer Times Section */
+.home-prayer-section {
+  position: relative;
+  overflow: hidden;
+  padding-top: 72px;
+  padding-bottom: 76px;
+  background: linear-gradient(180deg, #f3f7f9 0%, #eaf1f5 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.home-prayer-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.home-prayer-bg-img {
+  object-fit: cover;
+  object-position: center 28%;
+}
+
+.home-prayer-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-bottom: 34px;
+}
+
+.home-prayer-title-block h2 {
+  margin: 12px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--brand-dark);
+  font-family: var(--heading);
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.15;
+}
+
+.home-prayer-title-pin {
+  color: var(--gold-text);
+  flex-shrink: 0;
+}
+
+.home-prayer-meta-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  text-align: end;
+}
+
+.home-prayer-date {
+  margin: 0;
+  color: var(--brand-dark);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.home-prayer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.home-prayer-method {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(14, 85, 133, .16);
+  background: rgba(255, 255, 255, .82);
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.home-prayer-fasting {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--brand-dark);
+  color: var(--soft-gold-on-dark);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-prayer-cards {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+}
+
+.home-prayer-card-slot {
+  display: flex;
+}
+
+.home-prayer-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 18px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(14, 85, 133, .12);
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 10px 26px rgba(7, 46, 73, .05);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.home-prayer-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(14, 85, 133, .32);
+}
+
+.home-prayer-card.is-next {
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbfd 100%);
+  box-shadow: 0 18px 40px rgba(7, 46, 73, .12);
+  transform: translateY(-6px);
+}
+
+.home-prayer-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.home-prayer-sub-label {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.home-prayer-next-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(206, 161, 43, .16);
+  color: var(--brand-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.home-prayer-card-icon {
+  color: var(--gold-text);
+  display: grid;
+  place-items: center;
+}
+
+.home-prayer-card h3 {
+  margin: 0 0 4px;
+  color: var(--brand);
+  font-family: var(--heading);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.home-prayer-card-time {
+  display: block;
+  color: var(--brand-dark);
+  font-family: var(--heading);
+  font-size: clamp(26px, 2.5vw, 32px);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.home-prayer-card.is-next .home-prayer-card-time {
+  color: var(--brand);
+  font-size: clamp(29px, 2.8vw, 36px);
+}
+
+.home-prayer-card-foot {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(14, 85, 133, .08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.home-prayer-card-call {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(206, 161, 43, .16);
+  color: var(--brand-dark);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.home-prayer-card-countdown {
+  color: var(--gold-text);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.home-prayer-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-top: 28px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(14, 85, 133, .12);
+  background: rgba(255, 255, 255, .88);
+  backdrop-filter: blur(8px);
+}
+
+.home-prayer-quote {
+  margin: 0;
+  max-width: 720px;
+  border-inline-start: 3px solid var(--gold);
+  padding-inline-start: 16px;
+}
+
+.home-prayer-quote p {
+  margin: 0 0 6px;
+  color: var(--brand-dark);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.home-prayer-quote footer {
+  color: var(--gold-text);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.home-prayer-more {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(14, 85, 133, .22);
+  background: rgba(255, 255, 255, .86);
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 700;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.home-prayer-more:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+@media (max-width: 1080px) {
+  .home-prayer-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home-prayer-meta-block {
+    align-items: flex-start;
+    text-align: start;
+  }
+
+  .home-prayer-badges {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 700px) {
+  .home-prayer-section {
+    padding-top: 54px;
+    padding-bottom: 58px;
+  }
+
+  .home-prayer-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .home-prayer-card-slot:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .home-prayer-card.is-next {
+    transform: none;
+  }
+
+  .home-prayer-footer {
+    justify-content: center;
+  }
 }
 
 /* Structured pages & 404 */
@@ -2307,8 +2651,13 @@ summary:focus-visible {
   }
 
   .footer-main {
-    grid-template-columns: minmax(0, 1.2fr) minmax(145px, .9fr) minmax(165px, .9fr);
-    gap: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+
+  .footer-identity {
+    grid-column: 1 / -1;
+    max-width: 420px;
   }
 }
 
@@ -2698,13 +3047,14 @@ summary:focus-visible {
   }
 
   .site-footer {
-    padding: 40px 7% 20px;
+    padding-top: 40px;
+    padding-bottom: 22px;
   }
 
   .footer-main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 27px 18px;
-    padding-bottom: 25px;
+    gap: 24px 16px;
+    padding-bottom: 28px;
   }
 
   .footer-identity {

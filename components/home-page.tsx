@@ -7,6 +7,7 @@ import { CampaignJourney, CampaignTimeline, TransmissionFormats } from '@/compon
 import { FivePillars } from '@/components/five-pillars'
 import { HeroSlider } from '@/components/hero-slider'
 import { HomeHighlights } from '@/components/home-highlights'
+import { HomePrayerSection } from '@/components/home-prayer-section'
 import { KhalifBiography } from '@/components/khalif-biography'
 import { useLocale } from '@/components/locale-provider'
 import { MotionReveal, MotionStagger, MotionStaggerItem } from '@/components/motion-reveal'
@@ -140,6 +141,7 @@ export function HomePage() {
 
         <KhalifBiography locale={locale} />
         <StatisticsStrip locale={locale} />
+        <HomePrayerSection locale={locale} />
         <HomeHighlights locale={locale} />
         <FivePillars locale={locale} />
 

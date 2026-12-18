@@ -2,16 +2,20 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, MapPin } from 'lucide-react'
 import { useLocale } from '@/components/locale-provider'
 import { siteNavigationCopy, type SiteLocale } from '@/components/site-architecture'
 
+type FooterLink = { label: string; href: string }
+
+type FooterColumn = {
+  title: string
+  links: FooterLink[]
+}
+
 type FooterCopy = {
   tagline: string
-  navigationTitle: string
-  navigationLinks: { label: string; href: string }[]
-  quickAccessTitle: string
-  quickLinks: { label: string; href: string }[]
+  columns: FooterColumn[]
   location: string
   backToTop: string
 }
@@ -19,62 +23,104 @@ type FooterCopy = {
 const footerCopy: Record<SiteLocale, FooterCopy> = {
   FR: {
     tagline: 'Préserver la mémoire. Transmettre l’héritage. Rassembler les générations.',
-    navigationTitle: 'Explorer',
-    navigationLinks: [
-      { label: 'À-propos', href: '/a-propos' },
-      { label: 'Bibliothèque', href: '/bibliotheque' },
-      { label: 'Actualité', href: '/actualite' },
-      { label: 'Contact', href: '/contact' },
+    columns: [
+      {
+        title: 'Explorer',
+        links: [
+          { label: 'À-propos', href: '/a-propos' },
+          { label: 'Le Mahdi (PSL)', href: '/le-mahdi' },
+          { label: 'Bibliothèque', href: '/bibliotheque' },
+          { label: 'Actualité', href: '/actualite' },
+        ],
+      },
+      {
+        title: 'Repères & Outils',
+        links: [
+          { label: 'Horaires de prière', href: '/horaires-priere' },
+          { label: 'Calcul de la Zakat', href: '/zakat' },
+          { label: 'Biographie du Khalif', href: '/biographie-khalif' },
+          { label: 'Lieux & Personnages', href: '/lieux-personnages' },
+        ],
+      },
+      {
+        title: 'Communauté',
+        links: [
+          { label: 'Poésies', href: '/poesies' },
+          { label: 'Contact', href: '/contact' },
+        ],
+      },
     ],
-    quickAccessTitle: 'Accès rapides',
-    quickLinks: [
-      { label: 'Calcul de la Zakat', href: '/zakat' },
-      { label: 'Horaires de prière', href: '/horaires-priere' },
-      { label: 'Biographie du Khalif', href: '/biographie-khalif' },
-    ],
-    location: 'DAKAR, SÉNÉGAL',
+    location: 'Yoff · Dakar, Sénégal',
     backToTop: 'Retour en haut',
   },
   AR: {
     tagline: 'نحفظ الذاكرة. ننقل الإرث. نجمع الأجيال.',
-    navigationTitle: 'استكشف',
-    navigationLinks: [
-      { label: 'من نحن', href: '/a-propos' },
-      { label: 'المكتبة', href: '/bibliotheque' },
-      { label: 'الأخبار', href: '/actualite' },
-      { label: 'اتصل بنا', href: '/contact' },
+    columns: [
+      {
+        title: 'استكشف',
+        links: [
+          { label: 'من نحن', href: '/a-propos' },
+          { label: 'المهدي عليه السلام', href: '/le-mahdi' },
+          { label: 'المكتبة', href: '/bibliotheque' },
+          { label: 'الأخبار', href: '/actualite' },
+        ],
+      },
+      {
+        title: 'معالم وأدوات',
+        links: [
+          { label: 'مواقيت الصلاة', href: '/horaires-priere' },
+          { label: 'حساب الزكاة', href: '/zakat' },
+          { label: 'سيرة الخليفة', href: '/biographie-khalif' },
+          { label: 'الأماكن والشخصيات', href: '/lieux-personnages' },
+        ],
+      },
+      {
+        title: 'الجماعة',
+        links: [
+          { label: 'القصائد', href: '/poesies' },
+          { label: 'اتصل بنا', href: '/contact' },
+        ],
+      },
     ],
-    quickAccessTitle: 'وصول سريع',
-    quickLinks: [
-      { label: 'حساب الزكاة', href: '/zakat' },
-      { label: 'مواقيت الصلاة', href: '/horaires-priere' },
-      { label: 'سيرة الخليفة', href: '/biographie-khalif' },
-    ],
-    location: 'داكار، السنغال',
+    location: 'يوف · داكار، السنغال',
     backToTop: 'العودة إلى الأعلى',
   },
   WO: {
     tagline: 'Aar xel mi. Jottali cosaan. Dajale ati ñépp.',
-    navigationTitle: 'Seetal',
-    navigationLinks: [
-      { label: 'Ci sunu mbir', href: '/a-propos' },
-      { label: 'Jumtukaay yi', href: '/bibliotheque' },
-      { label: 'Xibaar yi', href: '/actualite' },
-      { label: 'Jokkondoo', href: '/contact' },
+    columns: [
+      {
+        title: 'Seetal',
+        links: [
+          { label: 'Ci sunu mbir', href: '/a-propos' },
+          { label: 'Al Mahdi (PSL)', href: '/le-mahdi' },
+          { label: 'Jumtukaay yi', href: '/bibliotheque' },
+          { label: 'Xibaar yi', href: '/actualite' },
+        ],
+      },
+      {
+        title: 'Waxtu ak Jumtukaay',
+        links: [
+          { label: 'Waxtuy julli', href: '/horaires-priere' },
+          { label: 'Sàkku Zakat', href: '/zakat' },
+          { label: 'Dundu Khalif', href: '/biographie-khalif' },
+          { label: 'Béréb ak Kilifa yi', href: '/lieux-personnages' },
+        ],
+      },
+      {
+        title: 'Mbooloo mi',
+        links: [
+          { label: 'Xasida yi', href: '/poesies' },
+          { label: 'Jokkondoo', href: '/contact' },
+        ],
+      },
     ],
-    quickAccessTitle: 'Jot ci yomb',
-    quickLinks: [
-      { label: 'Sàkku Zakat', href: '/zakat' },
-      { label: 'Waxtuy julli', href: '/horaires-priere' },
-      { label: 'Dundu Khalif', href: '/biographie-khalif' },
-    ],
-    location: 'DAKAR, SENEGAL',
+    location: 'Yoff · Dakar, Senegaal',
     backToTop: 'Dellu kaw',
   },
 }
 
 /**
- * Shared 3-column footer rendered across the homepage, structured sections, and 404 view.
+ * Shared 4-column footer rendered across the homepage, structured sections, and 404 view.
  */
 export function SiteFooter() {
   const { locale } = useLocale()
@@ -82,15 +128,15 @@ export function SiteFooter() {
   const navCopy = siteNavigationCopy[locale]
 
   return (
-    <footer className="site-footer" id="espace">
+    <footer className="site-footer section-pad" id="espace">
       <div className="footer-main">
         <div className="footer-identity">
           <Link className="brand footer-brand" href="/">
             <Image
               src="/images/logo-espace-layene-header.png"
               alt={navCopy.logoAlt}
-              width={68}
-              height={68}
+              width={64}
+              height={64}
               unoptimized
             />
             <span className="brand-wordmark">
@@ -99,35 +145,34 @@ export function SiteFooter() {
             </span>
           </Link>
           <p className="footer-tagline">{t.tagline}</p>
+          <p className="footer-location">
+            <MapPin size={13} aria-hidden="true" />
+            <span>{t.location}</span>
+          </p>
         </div>
 
-        <nav className="footer-column" aria-label={t.navigationTitle}>
-          <h2 className="footer-column-title">{t.navigationTitle}</h2>
-          {t.navigationLinks.map((item) => (
-            <Link key={item.href} href={item.href}>
-              {item.label}
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </Link>
-          ))}
-        </nav>
-
-        <nav className="footer-column" aria-label={t.quickAccessTitle}>
-          <h2 className="footer-column-title">{t.quickAccessTitle}</h2>
-          {t.quickLinks.map((item) => (
-            <Link key={item.href} href={item.href}>
-              {item.label}
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </Link>
-          ))}
-        </nav>
+        {t.columns.map((col) => (
+          <nav className="footer-column" key={col.title} aria-label={col.title}>
+            <h2 className="footer-column-title">{col.title}</h2>
+            <div className="footer-column-links">
+              {col.links.map((item) => (
+                <Link key={item.href} href={item.href}>
+                  <span>{item.label}</span>
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
+          </nav>
+        ))}
       </div>
 
       <div className="footer-bottom">
-        <span suppressHydrationWarning>© {new Date().getFullYear()} ESPACE LAYÈNE</span>
-        <span>{t.location}</span>
+        <span className="footer-copyright" suppressHydrationWarning>
+          © {new Date().getFullYear()} ESPACE LAYÈNE
+        </span>
         <a className="footer-back-to-top" href="#top">
-          {t.backToTop}
-          <ArrowUpRight size={14} aria-hidden="true" />
+          <span>{t.backToTop}</span>
+          <ArrowUp size={14} aria-hidden="true" />
         </a>
       </div>
     </footer>
