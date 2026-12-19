@@ -121,7 +121,7 @@ export function HomePage() {
             curviness={0}
             tilt={0}
             speed={34}
-            direction={isArabic ? 'forward' : 'reverse'}
+            direction={isArabic ? 'reverse' : 'forward'}
             separatorImage="/images/logo-espace-layene-header.png"
             separatorImageHeight={26}
             fontSize={16}
