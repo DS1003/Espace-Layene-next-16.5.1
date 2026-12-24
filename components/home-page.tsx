@@ -2,8 +2,8 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
-import { CampaignJourney, CampaignTimeline, TransmissionFormats } from '@/components/campaign-sections'
+import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
+import { CampaignJourney, TransmissionFormats } from '@/components/campaign-sections'
 import { FivePillars } from '@/components/five-pillars'
 import { HeroSlider } from '@/components/hero-slider'
 import { HomeHighlights } from '@/components/home-highlights'
@@ -23,23 +23,38 @@ const copy = {
     eyebrow: 'Une mémoire vivante, un héritage à transmettre',
     title: 'La transmission,\nau cœur de notre histoire.',
     intro: 'Espace Layène rassemble, préserve et partage les ressources de la communauté — pour que chaque génération puisse découvrir un héritage vivant.',
-    explore: 'Découvrir notre mission',
+    explore: 'Découvrir Espace Layène',
     library: 'Explorer les ressources',
-    sectionLabel: 'NOTRE RAISON D’ÊTRE',
-    sectionTitle: 'Faire vivre la mémoire.\nOuvrir le chemin.',
-    sectionBody: 'Connaître l’histoire, comprendre les enseignements et transmettre l’héritage de Seydina Limamou Lahi aux générations présentes et futures.',
-    posterAlt: 'Affiche de l’Appel 2026 avec un chapelet et l’identité d’Espace Layène.',
-    missionCaption: 'APPEL 2026 · TRANSMISSION',
+    sectionLabel: 'ESPACE LAYÈNE · NOTRE RAISON D’ÊTRE',
+    brandBadge: 'Espace Layène',
+    sectionTitle: 'Espace Layène,\nla mémoire vivante de l’Appel.',
+    sectionBody: 'Pensé comme une vitrine du Mahdi et du Messie (PSL), Espace Layène rassemble en un même lieu les enseignements de Seydina Limamou Lahi al Mahdi (PSL), la mémoire des Khalifs, la bibliothèque numérique et les repères quotidiens de la communauté.',
+    posterAlt: 'Jeune fidèle layène vêtue de blanc devant une coupole de mosquée sous un ciel bleu — Espace Layène.',
+    missionCaptionEyebrow: 'VITRINE DU MAHDI (PSL)',
+    missionCaption: 'Espace Layène',
     principles: [
-      ['01', 'Préserver', 'Constituer une mémoire numérique durable, organisée et accessible.'],
-      ['02', 'Transmettre', 'Rendre les ressources plus faciles à découvrir et à partager.'],
-      ['03', 'Rassembler', 'Créer un espace de transmission ouvert à toutes les générations.'],
+      ['01', 'Préserver la mémoire', 'Archives, sermons, poésies et témoignages de la communauté réunis dans une bibliothèque numérique durable et sourcée.'],
+      ['02', 'Transmettre l’héritage', 'Mettre en lumière les enseignements du Mahdi (PSL), du Messie (PSL) et des Khalifs pour toutes les générations.'],
+      ['03', 'Rassembler la communauté', 'Offrir au Sénégal et à la diaspora des repères quotidiens — horaires de prière, Zakat et actualités — en français, arabe et wolof.'],
     ],
     libraryEyebrow: 'LA MÉMOIRE EN PARTAGE',
     libraryTitle: 'Un espace pour\napprendre et découvrir.',
-    libraryBody: 'La bibliothèque numérique a vocation à réunir sermons, ibadates, archives et ressources audiovisuelles, avec le soin et les références qu’ils méritent.',
+    libraryBody: 'La bibliothèque numérique d’Espace Layène réunit sermons, ibadates, archives et ressources audiovisuelles, avec le soin et les références qu’ils méritent.',
+    libraryPhotoAlt: 'Fidèle layène en prière levant les mains avec son chapelet face au soleil couchant — Espace Layène.',
+    libraryBadgeEyebrow: 'BIBLIOTHÈQUE ESPACE LAYÈNE',
+    libraryBadgeTitle: 'الذاكرة · MÉMOIRE · JOTTALI',
+    libraryTopics: [
+      ['Sermon du Mahdi', '/bibliotheque/sermon-du-mahdi'],
+      ['Sermon du Messie', '/bibliotheque/sermon-du-messie'],
+      ['Enseignements', '/bibliotheque/enseignements'],
+      ['Livres', '/bibliotheque/livres'],
+    ],
     libraryLink: 'Découvrir la bibliothèque',
     eventLabel: 'TEMPS FORT',
+    eventEdition: '148ᵉ ANNIVERSAIRE',
+    eventDayRange: '09–10',
+    eventMonthYear: 'Janvier 2027',
+    eventPlaces: 'Cambérène · Ngor · Yoff',
     eventTitle: 'L’Appel, un rendez-vous de transmission.',
     eventBody: 'À l’occasion de l’Appel, Espace Layène accompagne la mobilisation par des contenus utiles, des repères partagés et une mémoire qui se prolonge.',
     cta: 'Suivre les actualités',
@@ -49,23 +64,38 @@ const copy = {
     eyebrow: 'ذاكرة حيّة وإرث للأجيال',
     title: 'رسالةٌ متواصلة،\nوجذورٌ لا تُنسى.',
     intro: 'يجمع فضاء لايين موارد الجماعة ويحفظها ويشاركها، كي تكتشف الأجيال إرثًا حيًا.',
-    explore: 'اكتشف رسالتنا',
+    explore: 'اكتشف فضاء لايين',
     library: 'اكتشف الموارد',
-    sectionLabel: 'رسالتنا',
-    sectionTitle: 'نحفظ الذاكرة،\nونفتح الطريق.',
-    sectionBody: 'معرفة التاريخ وفهم التعاليم ونقل إرث سيدنا الإمام لامَن لحجي إلى الأجيال الحاضرة والقادمة.',
-    posterAlt: 'ملصق النداء 2026 مع المسبحة وهوية فضاء لايين.',
-    missionCaption: 'نداء 2026 · نقل الإرث',
+    sectionLabel: 'فضاء لايين · رسالتنا',
+    brandBadge: 'فضاء لايين',
+    sectionTitle: 'فضاء لايين،\nالذاكرة الحيّة للنداء.',
+    sectionBody: 'صُمّم فضاء لايين ليكون نافذةً على المهدي والمسيح عليهما السلام؛ يجمع في مكان واحد تعاليم سيدنا الإمام المهدي عليه السلام، وذاكرة الخلفاء، والمكتبة الرقمية، والمواقيت والموارد اليومية للجماعة.',
+    posterAlt: 'مؤمنة لايينية ترتدي البياض أمام قبة مسجد تحت سماء صافية — فضاء لايين.',
+    missionCaptionEyebrow: 'نافذة على المهدي عليه السلام',
+    missionCaption: 'فضاء لايين',
     principles: [
-      ['01', 'حفظ', 'بناء ذاكرة رقمية مستدامة ومنظمة ومتاحة.'],
-      ['02', 'نقل', 'تسهيل اكتشاف الموارد ومشاركتها.'],
-      ['03', 'جمع', 'إنشاء فضاء يجمع الأجيال حول الإرث.'],
+      ['01', 'حفظ الذاكرة', 'جمع الأرشيف والخطب والقصائد والشهادات في مكتبة رقمية موثّقة ومستدامة.'],
+      ['02', 'نقل الإرث', 'إبراز تعاليم المهدي والمسيح عليهما السلام وسيرة الخلفاء لجميع الأجيال.'],
+      ['03', 'جمع الجماعة', 'توفير معالم يومية موثوقة في السنغال والمهجر — مواقيت الصلاة والزكاة والأخبار — بالعربية والفرنسية والولوفية.'],
     ],
     libraryEyebrow: 'ذاكرة مشتركة',
     libraryTitle: 'مساحة للتعلّم\nوالاكتشاف.',
-    libraryBody: 'تهدف المكتبة الرقمية إلى جمع الخطب والعبادات والأرشيف والموارد السمعية البصرية مع العناية بمصادرها.',
+    libraryBody: 'تجمع المكتبة الرقمية لفضاء لايين الخطب والعبادات والأرشيف والموارد السمعية البصرية مع العناية بمصادرها.',
+    libraryPhotoAlt: 'مؤمن لاييني يرفع يديه بالدعاء مع المسبحة عند الغروب — فضاء لايين.',
+    libraryBadgeEyebrow: 'مكتبة فضاء لايين',
+    libraryBadgeTitle: 'الذاكرة · MÉMOIRE · JOTTALI',
+    libraryTopics: [
+      ['خطبة المهدي', '/bibliotheque/sermon-du-mahdi'],
+      ['خطبة المسيح', '/bibliotheque/sermon-du-messie'],
+      ['التعاليم', '/bibliotheque/enseignements'],
+      ['الكتب', '/bibliotheque/livres'],
+    ],
     libraryLink: 'اكتشف المكتبة',
     eventLabel: 'موعد مهم',
+    eventEdition: 'الذكرى 148',
+    eventDayRange: '09–10',
+    eventMonthYear: 'يناير 2027',
+    eventPlaces: 'كامبيرين · نغور · يوف',
     eventTitle: 'النداء موعدٌ لنقل الإرث.',
     eventBody: 'بمناسبة النداء، يرافق فضاء لايين المشاركة بمحتوى مفيد وذاكرة تستمر.',
     cta: 'تابع الأخبار',
@@ -75,23 +105,38 @@ const copy = {
     eyebrow: 'Xel mu dëgër, cosaan bu ñuy jottali',
     title: 'Jottali cosaan,\nngir ëllëg.',
     intro: 'Espace Layène dajale, aar te séddoo jumtukaayi mbooloo mi, ngir ati ñépp man a xam cosaan wu dund.',
-    explore: 'Xam sunu liggéey',
+    explore: 'Xam Espace Layène',
     library: 'Seetal jumtukaay yi',
-    sectionLabel: 'SUNU LIGGÉEY',
-    sectionTitle: 'Aar xel mi.\nUbbi yoon wi.',
-    sectionBody: 'Xam cosaan, dégg njàngale yi, te jottali cosaanu Seydina Limamou Lahi ci askan wi.',
-    posterAlt: 'Nataalu Appel 2026 ak kurus ak màndargay Espace Layène.',
-    missionCaption: 'APPEL 2026 · JOTTALI',
+    sectionLabel: 'ESPACE LAYÈNE · SUNU LIGGÉEY',
+    brandBadge: 'Espace Layène',
+    sectionTitle: 'Espace Layène,\nxel mu dund ci Woote bi.',
+    sectionBody: 'Espace Layène dafay nekk benn gis-gis ci Mahdi ak Al Massih (PSL) : dafay dajale ci benn barab njàngaley Seydina Limamou Lahi al Mahdi (PSL), taarixu Khalif yi, bibliothèque numérique bi ak waxtuy bés bi ngir mbooloo mi.',
+    posterAlt: 'Ndaw si sol yére yu weex ci kanamub jàkka ci asamaan su leer — Espace Layène.',
+    missionCaptionEyebrow: 'GIS-GIS CI MAHDI (PSL)',
+    missionCaption: 'Espace Layène',
     principles: [
-      ['01', 'Aar', 'Defar xel bu sax te ñépp man koo jot.'],
-      ['02', 'Jottali', 'Yombal seet ak séddoo jumtukaay yi.'],
-      ['03', 'Dajale', 'Sos barab bu dajale ati ñépp.'],
+      ['01', 'Aar xel mi', 'Dajale archives, kàddu, xasida ak seetlu yi ci bibliothèque numérique bu sax te wóor.'],
+      ['02', 'Jottali cosaan', 'Wone njàngaley Mahdi (PSL), Al Massih (PSL) ak Khalif yi ngir ati ñépp.'],
+      ['03', 'Dajale mbooloo mi', 'Joxe ci Senegaal ak bitim-réew waxtuy julli, Zakat ak xibaar yi ci faranse, araab ak wolof.'],
     ],
     libraryEyebrow: 'XEL MI CI ÑÉPP',
     libraryTitle: 'Barab bu ñuy\njàng te seet.',
-    libraryBody: 'Bibliothèque numérique bi dafay dajale kàddu, ibadates, archives ak nataal yi, ak seetlu ci seeni njël.',
+    libraryBody: 'Bibliothèque numérique bu Espace Layène dafay dajale kàddu, ibadates, archives ak nataal yi, ak seetlu ci seeni njël.',
+    libraryPhotoAlt: 'Jullit Layène bu yékkati ay loxoom ak kurusam di ñaan ci tàkkusaan — Espace Layène.',
+    libraryBadgeEyebrow: 'BIBLIOTHÈQUE ESPACE LAYÈNE',
+    libraryBadgeTitle: 'الذاكرة · MÉMOIRE · JOTTALI',
+    libraryTopics: [
+      ['Kàddu Mahdi', '/bibliotheque/sermon-du-mahdi'],
+      ['Kàddu Al Massih', '/bibliotheque/sermon-du-messie'],
+      ['Njàngale yi', '/bibliotheque/enseignements'],
+      ['Téere yi', '/bibliotheque/livres'],
+    ],
     libraryLink: 'Seetal bibliothèque bi',
     eventLabel: 'BÉS BU AM SOLO',
+    eventEdition: '148ᵉ AT',
+    eventDayRange: '09–10',
+    eventMonthYear: 'Sanwiye 2027',
+    eventPlaces: 'Cambérène · Ngor · Yoff',
     eventTitle: 'Appel bi, bésu jottali cosaan.',
     eventBody: 'Espace Layène dafay toppatoo waxtaan ak xibaar yi ngir Appel bi am solo te xel mi sax.',
     cta: 'Seetal xibaar yi',
@@ -146,22 +191,59 @@ export function HomePage() {
         <FivePillars locale={locale} />
 
         <section className="mission section-pad" id="histoire">
+          <div className="mission-watermark" aria-hidden="true">
+            <Image
+              src="/images/pattern-logo-layene.png"
+              alt=""
+              width={900}
+              height={900}
+              className="mission-watermark-img"
+            />
+          </div>
           <div className="mission-layout">
             <MotionReveal className="mission-art" y={24} scale={0.97}>
-              <Image
-                className="mission-poster"
-                src="/images/affiche-appel-2026.png"
-                alt={t.posterAlt}
-                width={640}
-                height={800}
-              />
-              <span className="mission-art-caption">{t.missionCaption}</span>
+              <div className="mission-frame">
+                <Image
+                  className="mission-poster"
+                  src="/images/mission-espace-layene.jpg"
+                  alt={t.posterAlt}
+                  width={960}
+                  height={1140}
+                />
+                <div className="mission-caption-badge">
+                  <span className="mission-caption-logo">
+                    <Image
+                      src="/images/logo-espace-layene-header.png"
+                      alt=""
+                      width={34}
+                      height={34}
+                      unoptimized
+                    />
+                  </span>
+                  <div className="mission-caption-text">
+                    <span>{t.missionCaptionEyebrow}</span>
+                    <strong>{t.missionCaption}</strong>
+                  </div>
+                </div>
+              </div>
             </MotionReveal>
             <div className="mission-content">
-              <p className="eyebrow">
-                <span />
-                {t.sectionLabel}
-              </p>
+              <div className="mission-brand-row">
+                <p className="eyebrow">
+                  <span />
+                  {t.sectionLabel}
+                </p>
+                <span className="mission-brand-pill">
+                  <Image
+                    src="/images/logo-espace-layene-header.png"
+                    alt=""
+                    width={24}
+                    height={24}
+                    unoptimized
+                  />
+                  <span>{t.brandBadge}</span>
+                </span>
+              </div>
               <ScrollFloat
                 splitBy={isArabic ? 'words' : 'chars'}
                 fromColor="#CEA12B"
@@ -192,7 +274,7 @@ export function HomePage() {
               >
                 {t.sectionBody}
               </ScrollReveal>
-              <Link href="/a-propos" className="underlined-link">
+              <Link href="/a-propos" className="button-outline">
                 {t.explore}
                 <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
@@ -200,32 +282,38 @@ export function HomePage() {
           </div>
           <MotionStagger className="principles" id="transmission" stagger={0.09}>
             {t.principles.map(([number, title, body]) => (
-              <MotionStaggerItem className="principle" key={number}>
-                <span className="principle-number">{number}</span>
-                <div>
+              <MotionStaggerItem className="principle-slot" key={number}>
+                <article className="principle">
+                  <div className="principle-head">
+                    <span className="principle-number">{number}</span>
+                    <span className="principle-tick" aria-hidden="true" />
+                  </div>
                   <h3>{title}</h3>
                   <p>{body}</p>
-                </div>
-                <span className="principle-arrow" aria-hidden="true">↗</span>
+                </article>
               </MotionStaggerItem>
             ))}
           </MotionStagger>
         </section>
 
         <CampaignJourney locale={locale} />
-        <CampaignTimeline locale={locale} />
         <TransmissionFormats locale={locale} />
 
         <section className="library section-pad" id="ressources">
           <MotionReveal className="library-art" y={24} scale={0.97}>
-            <div className="arch arch-outer" aria-hidden="true">
-              <div className="arch arch-middle">
-                <div className="arch arch-inner">
-                  <span>✳</span>
-                </div>
+            <div className="library-frame">
+              <Image
+                src="/images/bibliotheque-espace-layene.jpg"
+                alt={t.libraryPhotoAlt}
+                width={891}
+                height={1152}
+                className="library-photo"
+              />
+              <div className="library-caption">
+                <span>{t.libraryBadgeEyebrow}</span>
+                <strong>{t.libraryBadgeTitle}</strong>
               </div>
             </div>
-            <div className="art-caption" aria-hidden="true">الذاكرة · MÉMOIRE · JOTTALI</div>
           </MotionReveal>
           <div className="library-content">
             <p className="eyebrow">
@@ -263,59 +351,81 @@ export function HomePage() {
             >
               {t.libraryBody}
             </ScrollReveal>
+            <div className="library-topics">
+              {t.libraryTopics.map(([label, href]) => (
+                <Link key={href} href={href} className="library-topic-pill">
+                  <span>{label}</span>
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
             <Link href="/bibliotheque" className="button-outline">
-              {t.libraryLink}
-              <span aria-hidden="true">↗</span>
+              <span>{t.libraryLink}</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </div>
-          <span className="library-vertical" aria-hidden="true">ESPACE LAYÈNE</span>
         </section>
 
         <section className="event-section section-pad" id="actualites">
+          <div className="event-bg" aria-hidden="true">
+            <Image
+              src="/images/bg-event-appel.jpg"
+              alt=""
+              fill
+              sizes="100vw"
+              className="event-bg-img"
+            />
+          </div>
           <div className="event-top">
             <p className="eyebrow">
               <span />
               {t.eventLabel}
             </p>
-            <span className="event-date">ESPACE LAYÈNE</span>
+            <span className="event-date">{t.eventEdition}</span>
           </div>
-          <div className="event-content">
-            <ScrollFloat
-              splitBy={isArabic ? 'words' : 'chars'}
-              fromColor="#F2D67D"
-              ease="power3.out"
-              stagger={0.028}
-              distance={105}
-              stretch={1.7}
-              smoothing={0.8}
-              scrollStart="top bottom+=8%"
-              scrollEnd="bottom bottom-=10%"
-            >
-              {t.eventTitle}
-            </ScrollFloat>
-            <ScrollReveal
-              as="p"
-              mode="scrub"
-              effect="fade"
-              highlightColor="#F2D67D"
-              enableBlur
-              blurStrength={4}
-              baseOpacity={0.16}
-              baseRotation={1.2}
-              baseOffset={8}
-              smoothing={0.65}
-              stagger={0.04}
-              rotationEnd="bottom bottom-=8%"
-              wordAnimationEnd="bottom bottom-=8%"
-            >
-              {t.eventBody}
-            </ScrollReveal>
-            <Link className="button-primary" href="/actualite">
-              {t.cta}
-              <span aria-hidden="true">↗</span>
-            </Link>
+          <div className="event-main">
+            <div className="event-content">
+              <ScrollFloat
+                splitBy={isArabic ? 'words' : 'chars'}
+                fromColor="#F2D67D"
+                ease="power3.out"
+                stagger={0.028}
+                distance={105}
+                stretch={1.7}
+                smoothing={0.8}
+                scrollStart="top bottom+=8%"
+                scrollEnd="bottom bottom-=10%"
+              >
+                {t.eventTitle}
+              </ScrollFloat>
+              <ScrollReveal
+                as="p"
+                mode="scrub"
+                effect="fade"
+                highlightColor="#F2D67D"
+                enableBlur
+                blurStrength={4}
+                baseOpacity={0.16}
+                baseRotation={1.2}
+                baseOffset={8}
+                smoothing={0.65}
+                stagger={0.04}
+                rotationEnd="bottom bottom-=8%"
+                wordAnimationEnd="bottom bottom-=8%"
+              >
+                {t.eventBody}
+              </ScrollReveal>
+              <Link className="button-primary" href="/actualite">
+                <span>{t.cta}</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="event-date-lockup">
+              <span className="event-date-days" dir="ltr">{t.eventDayRange}</span>
+              <span className="event-date-month">{t.eventMonthYear}</span>
+              <span className="event-date-places">{t.eventPlaces}</span>
+            </div>
           </div>
-          <div className="event-decoration" aria-hidden="true">٭</div>
         </section>
       </main>
 

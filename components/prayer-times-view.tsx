@@ -1,7 +1,11 @@
 'use client'
 
 import Link from 'next/link'
-import { CalendarDays, ChevronLeft, ChevronRight, Clock3, MapPin } from 'lucide-react'
+import CalendarDays from 'reicon-react/icons/CalendarDays'
+import ChevronLeft from 'reicon-react/icons/ChevronLeft'
+import ChevronRight from 'reicon-react/icons/ChevronRight'
+import Clock3 from 'reicon-react/icons/Clock3'
+import MapPoint from 'reicon-react/icons/MapPoint'
 import { useEffect, useState } from 'react'
 import { useLocale } from '@/components/locale-provider'
 import ScrollReveal from '@/components/ScrollReveal'
@@ -287,7 +291,7 @@ export function PrayerTimesView() {
           <div className="prayer-toolbar tool-card">
             <div className="tool-field">
               <label htmlFor="prayer-city">
-                <MapPin size={15} aria-hidden="true" />
+                <MapPoint size={15} aria-hidden="true" />
                 <span>{t.cityLabel}</span>
               </label>
               <select

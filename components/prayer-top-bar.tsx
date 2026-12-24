@@ -1,7 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowUpRight, MapPin } from 'lucide-react'
+import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
+import MapPoint from 'reicon-react/icons/MapPoint'
 import { useEffect, useState } from 'react'
 import { useLocale } from '@/components/locale-provider'
 import type { SiteLocale } from '@/components/site-architecture'
@@ -63,6 +64,13 @@ const topBarCopy: Record<
   },
 }
 
+function getShortCityLabel(cityId: string, fullName: string, locale: SiteLocale): string {
+  if (cityId === 'yoff') {
+    return locale === 'AR' ? 'يوف' : 'Yoff'
+  }
+  return fullName.replace(/\s*\([^)]*\)/g, '').trim()
+}
+
 function formatCompactHijri(year: number, month: number, day: number, locale: SiteLocale): string | null {
   try {
     const dt = new Date(Date.UTC(year, month - 1, day, 12, 0, 0))
@@ -115,6 +123,7 @@ export function PrayerTopBar() {
   }, [])
 
   const city = PRAYER_CITIES.find((c) => c.id === cityId) ?? PRAYER_CITIES[0]
+  const shortCityLabel = getShortCityLabel(city.id, city.name[locale], locale)
   const current = now
     ? getNowMinutesInTimeZone(now, city.timeZone)
     : { year: 2026, month: 12, day: 17, minutes: 0 }
@@ -135,8 +144,9 @@ export function PrayerTopBar() {
       <div className="prayer-topbar-inner">
         <div className="prayer-topbar-left">
           <Link href="/horaires-priere" className="prayer-topbar-city-badge">
-            <MapPin size={13} aria-hidden="true" />
-            <span>{city.name[locale]}</span>
+            <MapPoint size={13} aria-hidden="true" />
+            <span className="prayer-topbar-city-full">{city.name[locale]}</span>
+            <span className="prayer-topbar-city-short">{shortCityLabel}</span>
           </Link>
 
           {hijriLabel ? <span className="prayer-topbar-hijri">{hijriLabel}</span> : null}

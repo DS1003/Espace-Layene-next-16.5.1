@@ -3,7 +3,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import ArrowLeft from 'reicon-react/icons/ArrowLeft'
+import ArrowRight from 'reicon-react/icons/ArrowRight'
+import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
 import { useCallback, useEffect, useState } from 'react'
 import type { SiteLocale } from '@/components/site-architecture'
 

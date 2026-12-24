@@ -1,7 +1,11 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowUpRight, BookOpenText, Calculator, Clock3, type LucideIcon } from 'lucide-react'
+import type { IconComponent } from 'reicon-react/createIcon'
+import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
+import BookOpen from 'reicon-react/icons/BookOpen'
+import Calculator from 'reicon-react/icons/Calculator'
+import Clock3 from 'reicon-react/icons/Clock3'
 import { MotionStagger, MotionStaggerItem } from '@/components/motion-reveal'
 import ScrollFloat from '@/components/ScrollFloat'
 import ScrollReveal from '@/components/ScrollReveal'
@@ -9,11 +13,12 @@ import type { SiteLocale } from '@/components/site-architecture'
 
 type Highlight = {
   number: string
+  tag: string
   title: string
   description: string
   action: string
   href: string
-  icon: LucideIcon
+  icon: IconComponent
 }
 
 const content: Record<SiteLocale, { eyebrow: string; title: string; intro: string; items: Highlight[] }> = {
@@ -22,9 +27,9 @@ const content: Record<SiteLocale, { eyebrow: string; title: string; intro: strin
     title: 'Des repères utiles, à portée de main.',
     intro: 'Accédez rapidement aux ressources pratiques et aux contenus essentiels de la communauté.',
     items: [
-      { number: '01', title: 'Calcul de la Zakat', description: 'Des repères pour mieux comprendre la Zakat et les principes de son calcul.', action: 'Consulter la rubrique', href: '/zakat', icon: Calculator },
-      { number: '02', title: 'Horaires de prière', description: 'Retrouvez les informations et ressources consacrées aux horaires de prière.', action: 'Voir les repères', href: '/horaires-priere', icon: Clock3 },
-      { number: '03', title: 'Biographie du Khalif', description: 'Un espace dédié à la biographie et à la transmission de son héritage.', action: 'Découvrir son parcours', href: '/biographie-khalif', icon: BookOpenText },
+      { number: '01', tag: 'Outil pratique', title: 'Calcul de la Zakat', description: 'Des repères pour mieux comprendre la Zakat et les principes de son calcul.', action: 'Consulter la rubrique', href: '/zakat', icon: Calculator },
+      { number: '02', tag: 'Repère quotidien', title: 'Horaires de prière', description: 'Retrouvez les informations et ressources consacrées aux horaires de prière.', action: 'Voir les repères', href: '/horaires-priere', icon: Clock3 },
+      { number: '03', tag: 'Patrimoine', title: 'Biographie du Khalif', description: 'Un espace dédié à la biographie et à la transmission de son héritage.', action: 'Découvrir son parcours', href: '/biographie-khalif', icon: BookOpen },
     ],
   },
   AR: {
@@ -32,9 +37,9 @@ const content: Record<SiteLocale, { eyebrow: string; title: string; intro: strin
     title: 'معلومات نافعة في متناولك.',
     intro: 'انتقل بسهولة إلى الموارد العملية والمحتويات الأساسية للجماعة.',
     items: [
-      { number: '01', title: 'حساب الزكاة', description: 'معلومات تساعد على فهم الزكاة ومبادئ حسابها.', action: 'اطّلع على القسم', href: '/zakat', icon: Calculator },
-      { number: '02', title: 'وقت الصلاة', description: 'معلومات وموارد مخصّصة لمواقيت الصلاة.', action: 'اكتشف المواقيت', href: '/horaires-priere', icon: Clock3 },
-      { number: '03', title: 'سيرة الخليفة', description: 'فضاء مخصّص للسيرة ونقل الإرث.', action: 'اكتشف المسيرة', href: '/biographie-khalif', icon: BookOpenText },
+      { number: '01', tag: 'أداة عملية', title: 'حساب الزكاة', description: 'معلومات تساعد على فهم الزكاة ومبادئ حسابها.', action: 'اطّلع على القسم', href: '/zakat', icon: Calculator },
+      { number: '02', tag: 'مواقيت يومية', title: 'وقت الصلاة', description: 'معلومات وموارد مخصّصة لمواقيت الصلاة.', action: 'اكتشف المواقيت', href: '/horaires-priere', icon: Clock3 },
+      { number: '03', tag: 'سيرة وإرث', title: 'سيرة الخليفة', description: 'فضاء مخصّص للسيرة ونقل الإرث.', action: 'اكتشف المسيرة', href: '/biographie-khalif', icon: BookOpen },
     ],
   },
   WO: {
@@ -42,13 +47,16 @@ const content: Record<SiteLocale, { eyebrow: string; title: string; intro: strin
     title: 'Xibaar yi am solo ci sa loxo.',
     intro: 'Jot ci yombal jumtukaay yi ak xibaar yu am solo ci mbooloo mi.',
     items: [
-      { number: '01', title: 'Sàkku Zakat', description: 'Jumtukaay yu tax nga gëna xam Zakat ak ni ñuy ko waññe.', action: 'Seetal sàrtin bi', href: '/zakat', icon: Calculator },
-      { number: '02', title: 'Waxtuy julli', description: 'Xibaar ak jumtukaay yu aju ci waxtuy julli.', action: 'Seetal waxtu yi', href: '/horaires-priere', icon: Clock3 },
-      { number: '03', title: 'Dundu Khalif', description: 'Barab bu aju ci dundu Khalif ak cosaan wi mu jottali.', action: 'Xam dundu Khalif', href: '/biographie-khalif', icon: BookOpenText },
+      { number: '01', tag: 'Jumtukaay', title: 'Sàkku Zakat', description: 'Jumtukaay yu tax nga gëna xam Zakat ak ni ñuy ko waññe.', action: 'Seetal sàrtin bi', href: '/zakat', icon: Calculator },
+      { number: '02', tag: 'Waxtu bés bi', title: 'Waxtuy julli', description: 'Xibaar ak jumtukaay yu aju ci waxtuy julli.', action: 'Seetal waxtu yi', href: '/horaires-priere', icon: Clock3 },
+      { number: '03', tag: 'Cosaan', title: 'Dundu Khalif', description: 'Barab bu aju ci dundu Khalif ak cosaan wi mu jottali.', action: 'Xam dundu Khalif', href: '/biographie-khalif', icon: BookOpen },
     ],
   },
 }
 
+/**
+ * Displays the homepage quick-access discovery cards aligned with the Espace Layène visual identity.
+ */
 export function HomeHighlights({ locale }: { locale: SiteLocale }) {
   const t = content[locale]
   const isArabic = locale === 'AR'
@@ -56,21 +64,23 @@ export function HomeHighlights({ locale }: { locale: SiteLocale }) {
   return (
     <section className="home-highlights section-pad" aria-labelledby="home-highlights-title">
       <div className="highlights-heading">
-        <p className="eyebrow"><span />{t.eyebrow}</p>
-        <ScrollFloat
-          id="home-highlights-title"
-          splitBy={isArabic ? 'words' : 'chars'}
-          fromColor="#CEA12B"
-          ease="power3.out"
-          stagger={0.028}
-          distance={105}
-          stretch={1.7}
-          smoothing={0.8}
-          scrollStart="top bottom+=8%"
-          scrollEnd="center center"
-        >
-          {t.title}
-        </ScrollFloat>
+        <div className="highlights-heading-main">
+          <p className="eyebrow"><span />{t.eyebrow}</p>
+          <ScrollFloat
+            id="home-highlights-title"
+            splitBy={isArabic ? 'words' : 'chars'}
+            fromColor="#CEA12B"
+            ease="power3.out"
+            stagger={0.028}
+            distance={105}
+            stretch={1.7}
+            smoothing={0.8}
+            scrollStart="top bottom+=8%"
+            scrollEnd="center center"
+          >
+            {t.title}
+          </ScrollFloat>
+        </div>
         <ScrollReveal
           as="p"
           containerClassName="highlights-intro"
@@ -94,14 +104,22 @@ export function HomeHighlights({ locale }: { locale: SiteLocale }) {
         {t.items.map((item) => {
           const Icon = item.icon
           return (
-            <MotionStaggerItem className="highlight-card" key={item.number}>
-              <div className="highlight-card-top">
-                <span className="highlight-number">{item.number}</span>
-                <span className="highlight-icon" aria-hidden="true"><Icon size={21} strokeWidth={1.7} /></span>
-              </div>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-              <Link href={item.href} className="highlight-link">{item.action}<ArrowUpRight size={14} aria-hidden="true" /></Link>
+            <MotionStaggerItem className="highlight-card-slot" key={item.number}>
+              <Link href={item.href} className="highlight-card">
+                <div className="highlight-card-top">
+                  <span className="highlight-kicker">
+                    <Icon size={14} strokeWidth={1.75} aria-hidden="true" />
+                    <span>{item.tag}</span>
+                  </span>
+                  <span className="highlight-number" aria-hidden="true">{item.number}</span>
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <div className="highlight-card-foot">
+                  <span className="highlight-action">{item.action}</span>
+                  <ArrowUpRight className="highlight-arrow" size={16} strokeWidth={1.8} aria-hidden="true" />
+                </div>
+              </Link>
             </MotionStaggerItem>
           )
         })}

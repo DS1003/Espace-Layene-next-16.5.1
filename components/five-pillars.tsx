@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
 import { MotionStagger, MotionStaggerItem } from '@/components/motion-reveal'
 import ScrollFloat from '@/components/ScrollFloat'
 import ScrollReveal from '@/components/ScrollReveal'

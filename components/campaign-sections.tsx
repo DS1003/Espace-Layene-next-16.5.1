@@ -1,5 +1,8 @@
 'use client'
 
+import Image from 'next/image'
+import Link from 'next/link'
+import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
 import { MotionStagger, MotionStaggerItem } from '@/components/motion-reveal'
 import ScrollFloat from '@/components/ScrollFloat'
 import ScrollReveal from '@/components/ScrollReveal'
@@ -8,10 +11,16 @@ export type Locale = 'FR' | 'AR' | 'WO'
 
 type CampaignCopy = {
   eyebrow: string
+  hashtagBadge: string
   title: string
   intro: string
-  phases: { number: string; title: string; verbs: string; detail: string }[]
-  note: string
+  phases: { number: string; tag: string; title: string; verbs: string[]; detail: string }[]
+  spotlightEyebrow: string
+  spotlightTitle: string
+  spotlightBody: string
+  spotlightAlt: string
+  ctaPoster: string
+  ctaActualites: string
   formatsEyebrow: string
   formatsTitle: string
   formats: { number: string; title: string; detail: string; tag: string }[]
@@ -20,64 +29,82 @@ type CampaignCopy = {
 
 const copy: Record<Locale, CampaignCopy> = {
   FR: {
-    eyebrow: 'AVANT · PENDANT · APRÈS',
-    title: 'Un temps fort,\ntrois temps de transmission.',
-    intro: 'La présence numérique se prépare en amont, accompagne l’Appel avec justesse, puis prolonge la mémoire de ce qui a été partagé.',
+    eyebrow: 'COMMUNICATION DE L’APPEL 2027 · ESPACE LAYÈNE',
+    hashtagBadge: '#FARLOOTI CI APPEL BI',
+    title: 'Une communication structurée\npour le 148ᵉ Appel.',
+    intro: 'Avec Espace Layène, la mobilisation autour du 148ᵉ anniversaire de l’Appel de Seydina Limamou Lahi (PSL) — les 09 et 10 janvier 2027 à Cambérène, Ngor et Yoff — s’organise avant, pendant et après l’événement.',
     phases: [
-      { number: '01', title: 'Avant', verbs: 'Informer · Préparer · Mobiliser', detail: 'Poser des repères fiables et donner à chacun les moyens de participer.' },
-      { number: '02', title: 'Pendant', verbs: 'Couvrir · Partager · Modérer', detail: 'Accompagner le rassemblement avec attention, dignité et mesure.' },
-      { number: '03', title: 'Après', verbs: 'Archiver · Valoriser · Transmettre', detail: 'Organiser les contenus pour faire durer leur portée dans le temps.' },
+      { number: '01', tag: 'Préparation', title: 'Avant l’Appel', verbs: ['Informer', 'Préparer', 'Mobiliser'], detail: 'Diffuser les affiches officielles #FARLOOTI CI APPEL BI, les repères pratiques et les contenus d’Espace Layène.' },
+      { number: '02', tag: '09–10 Janvier 2027', title: 'Pendant l’Appel', verbs: ['Couvrir', 'Partager', 'Modérer'], detail: 'Relayer les temps forts, discours et moments de ferveur à Cambérène, Ngor et Yoff avec attention et dignité.' },
+      { number: '03', tag: 'Mémoire & relais', title: 'Après l’Appel', verbs: ['Archiver', 'Valoriser', 'Transmettre'], detail: 'Structurer les archives audiovisuelles du 148ᵉ anniversaire et prolonger son rayonnement auprès de chaque génération.' },
     ],
-    note: 'Cadre éditorial indicatif de la campagne. Le calendrier détaillé est publié au fil des annonces officielles.',
+    spotlightEyebrow: 'APPEL 2027 · 09–10 JANVIER · CAMBÉRÈNE, NGOR & YOFF',
+    spotlightTitle: 'Mobiliser d’une seule voix pour le 148ᵉ Appel.',
+    spotlightBody: 'Espace Layène coordonne les visuels officiels, les temps forts et les relais multilingues de l’édition 2027.',
+    spotlightAlt: 'Affiche officielle du 148e anniversaire de l’Appel de Seydina Limamou Lahi (PSL), 09-10 janvier 2027 à Cambérène, Ngor et Yoff (#FARLOOTI CI APPEL BI) — Espace Layène.',
+    ctaPoster: 'Créer mon affiche « J’y serai »',
+    ctaActualites: 'Suivre la campagne',
     formatsEyebrow: 'DES FORMATS COMPLÉMENTAIRES',
     formatsTitle: 'Chaque histoire trouve sa forme.',
     formats: [
       { number: '01', title: 'Repères & découvertes', detail: 'Des formats courts pour partager un fait ou un repère historique, avec sa source.', tag: 'LE SAVIEZ-VOUS ?' },
       { number: '02', title: 'Paroles & rencontres', detail: 'Des échanges préparés avec des personnes invitées et habilitées.', tag: 'PODCASTS' },
       { number: '03', title: 'Création des jeunes', detail: 'Un espace de participation autour d’un enseignement vérifiable.', tag: 'CHALLENGE VIDÉO' },
-      { number: '04', title: 'Récit & mémoire', detail: 'Archives, témoignages et récit chronologique, sous réserve des droits et validations.', tag: 'DOCUMENTAIRE' },
+      { number: '04', title: 'Récit & mémoire', detail: 'Archives, témoignages et récits chronologiques pour préserver la mémoire dans le temps.', tag: 'DOCUMENTAIRE' },
     ],
-    validation: 'Les formats ci-dessus présentent les axes éditoriaux dédiés à la transmission, à la mémoire et à la participation de la communauté.',
+    validation: 'Quatre formats éditoriaux pensés par Espace Layène pour documenter, partager et transmettre avec fidélité.',
   },
   AR: {
-    eyebrow: 'قبل · أثناء · بعد',
-    title: 'موعدٌ مهم،\nوثلاث مراحل للنقل.',
-    intro: 'يبدأ الحضور الرقمي بالتحضير، ويرافق النداء بعناية، ثم يحفظ الذاكرة ويواصل نقلها.',
+    eyebrow: 'التواصل حول النداء 2027 · فضاء لايين',
+    hashtagBadge: '#FARLOOTI CI APPEL BI',
+    title: 'تواصلٌ منظّم\nلإحياء الذكرى 148 للنداء.',
+    intro: 'مع فضاء لايين، تنتظم المواكبة الإعلامية للذكرى 148 لنداء سيدنا الإمام المهدي (عليه السلام) يومي 09 و10 يناير 2027 في كامبيرين ونغور ويوف، قبل النداء وأثناءه وبعده.',
     phases: [
-      { number: '01', title: 'قبل', verbs: 'إعلام · تحضير · مشاركة', detail: 'تقديم معلومات موثوقة وفتح المجال للمشاركة.' },
-      { number: '02', title: 'أثناء', verbs: 'تغطية · مشاركة · إشراف', detail: 'مرافقة اللقاء باحترام ووقار.' },
-      { number: '03', title: 'بعد', verbs: 'حفظ · تقدير · نقل', detail: 'تنظيم المحتوى كي يستمر أثره.' },
+      { number: '01', tag: 'التحضير', title: 'قبل النداء', verbs: ['إعلام', 'تحضير', 'مشاركة'], detail: 'نشر الملصقات الرسمية (#FARLOOTI CI APPEL BI) والمعالم العملية والمواد التعريفية لتهيئة المشاركين.' },
+      { number: '02', tag: '09–10 يناير 2027', title: 'أثناء النداء', verbs: ['تغطية', 'مشاركة', 'إشراف'], detail: 'نقل المحطات البارزة والخطب وأجواء اللقاء في كامبيرين ونغور ويوف بعناية ووقار.' },
+      { number: '03', tag: 'حفظ الذاكرة', title: 'بعد النداء', verbs: ['حفظ', 'تقدير', 'نقل'], detail: 'تنظيم الأرشيف السمعي البصري للذكرى 148 وتعميم الفوائد كي يستمر أثر النداء للأجيال.' },
     ],
-    note: 'إطار تحريري إرشادي للحملة. يُنشر الجدول التفصيلي تبعاً للإعلانات الرسمية.',
+    spotlightEyebrow: 'النداء 2027 · 09–10 يناير · كامبيرين، نغور ويوف',
+    spotlightTitle: 'مواكبةٌ موحّدة للذكرى 148 للنداء.',
+    spotlightBody: 'يواكب فضاء لايين الملصقات الرسمية واللقاءات والتغطية متعددة اللغات لدورة 2027.',
+    spotlightAlt: 'الملصق الرسمي للذكرى 148 لنداء سيدنا الإمام المهدي عليه السلام — 09 و10 يناير 2027 في كامبيرين ونغور ويوف.',
+    ctaPoster: 'صمّم ملصق «سأكون حاضراً»',
+    ctaActualites: 'تابع الحملة والأخبار',
     formatsEyebrow: 'أشكال متكاملة',
     formatsTitle: 'لكل حكاية شكلها.',
     formats: [
       { number: '01', title: 'معالم واكتشافات', detail: 'محتوى قصير مع توثيق مصدره.', tag: 'هل تعلم؟' },
       { number: '02', title: 'حوارات ولقاءات', detail: 'حوارات مُعدّة مع ضيوف مختصين.', tag: 'بودكاست' },
       { number: '03', title: 'إبداع الشباب', detail: 'مشاركة حول تعاليم موثقة المصدر.', tag: 'تحدي الفيديو' },
-      { number: '04', title: 'حكاية وذاكرة', detail: 'أرشيف وشهادات وسرد تاريخي بعد التحقق من الحقوق والمصادر.', tag: 'فيلم وثائقي' },
+      { number: '04', title: 'حكاية وذاكرة', detail: 'أرشيف وشهادات وسرد تاريخي لحفظ الذاكرة عبر الأجيال.', tag: 'فيلم وثائقي' },
     ],
-    validation: 'تقدّم هذه الأشكال المحاور التحريرية المخصّصة لنقل الإرث وحفظ الذاكرة ومشاركة المجتمع.',
+    validation: 'أربعة قوالب تحريرية من فضاء لايين للتوثيق والمشاركة ونقل الإرث بأمانة.',
   },
   WO: {
-    eyebrow: 'LAATA · CI BI · GINNAW',
-    title: 'Bés bu am solo,\nñetti waxtu yu jottali.',
-    intro: 'Jumtukaay yi dañuy tàmbali laata Appel bi, topp ko ci bés bi, te aar xel mi ngir ëllëg.',
+    eyebrow: 'JOKKONDOO CI APPEL 2027 · ESPACE LAYÈNE',
+    hashtagBadge: '#FARLOOTI CI APPEL BI',
+    title: 'Jokkondoo gu jub\nngir 148ᵉ Appel bi.',
+    intro: 'Ak Espace Layène, jokkondoo gi ci 148ᵉ atum Woote Seydina Limamou Lahi (PSL) — ci 09 ak 10 samwiyee 2027 ci Kambereen, Ngor ak Yoff — dafay jaar ci ñetti waxtu.',
     phases: [
-      { number: '01', title: 'Laata', verbs: 'Xamle · Waajal · Woo', detail: 'Jox askan wi xibaar bu wóor ak yoon wu ñu man a topp.' },
-      { number: '02', title: 'Ci bi', verbs: 'Topp · Séddoo · Saytu', detail: 'Topp Appel bi ak teraanga ak teey.' },
-      { number: '03', title: 'Ginnaaw', verbs: 'Aar · Teddal · Jottali', detail: 'Tëral jumtukaay yi ngir seen njariñ sax.' },
+      { number: '01', tag: 'Waajal gi', title: 'Laata Appel bi', verbs: ['Xamle', 'Waajal', 'Woo'], detail: 'Séddoo nataal yi (#FARLOOTI CI APPEL BI), xibaar yi ak jumtukaay yi Espace Layène waajal ngir ñépp jot ci.' },
+      { number: '02', tag: '09–10 Samwiyee 2027', title: 'Ci biir Appel bi', verbs: ['Topp', 'Séddoo', 'Saytu'], detail: 'Wone xew-xew yi, kàddu yi ak mbég mi ci Kambereen, Ngor ak Yoff ci teey ak teraanga.' },
+      { number: '03', tag: 'Aar xel mi', title: 'Ginnaaw Appel bi', verbs: ['Aar', 'Teddal', 'Jottali'], detail: 'Tëral archives yi ak nataal yu 148ᵉ at bi ngir njariñu Woote bi sax ci ati ñépp.' },
     ],
-    note: 'Bii ab tëralin bu ñu jagleel kampaañ bi la. Àpp bi ak xibaar yi dinañu ko yëgle ci waxtu wi.',
+    spotlightEyebrow: 'APPEL 2027 · 09–10 SAMWIYEE · KAMBEREEN, NGOR AK YOFF',
+    spotlightTitle: 'Bokk benn kàddu ci 148ᵉ Appel bi.',
+    spotlightBody: 'Espace Layène dafay tëral nataal yi, waxtaan yi ak xibaar yi ngir Appel 2027.',
+    spotlightAlt: 'Affiche officielle bu 148e atum Woote Seydina Limamou Lahi (PSL) — 09-10 samwiyee 2027 ci Kambereen, Ngor ak Yoff.',
+    ctaPoster: 'Defar sa affiche « Maa ngi fa »',
+    ctaActualites: 'Topp xibaar yi',
     formatsEyebrow: 'YENEEN FORM YU ÑU DÀNKALE',
     formatsTitle: 'Benn cosaan, yeneen anam.',
     formats: [
       { number: '01', title: 'Xam-xam', detail: 'Xibaar yu gàtt ak seeni njël.', tag: 'XAM NGA?' },
       { number: '02', title: 'Waxtaan', detail: 'Waxtaan yu ñu waajal ak gan yi.', tag: 'PODCAST' },
       { number: '03', title: 'Jëfandikoo xel', detail: 'Jokkoo ci njàngale bu am njël.', tag: 'CHALLENGE VIDEO' },
-      { number: '04', title: 'Xel ak cosaan', detail: 'Archives ak seetlu ci seeni njël ak sañ-sañ yi.', tag: 'DOCUMENTAIRE' },
+      { number: '04', title: 'Xel ak cosaan', detail: 'Archives, seetlu ak tariix ngir aar cosaan li ci jamono yi.', tag: 'DOCUMENTAIRE' },
     ],
-    validation: 'Format yii dañuy won anam yi ñu jagleel jottali cosaan, aar xel mi ak jokkoo gi ci mbooloo mi.',
+    validation: 'Ñeenti anam yu Espace Layène teg ngir bind, jottali ak aar cosaan li ci jàmm.',
   },
 }
 
@@ -87,7 +114,22 @@ export function CampaignJourney({ locale }: { locale: Locale }) {
 
   return (
     <section className="journey section-pad" id="campagne" aria-labelledby="journey-title">
-      <div className="section-kicker"><span className="kicker-icon">✳</span><span>{t.eyebrow}</span></div>
+      <div className="journey-top">
+        <p className="eyebrow">
+          <span />
+          {t.eyebrow}
+        </p>
+        <span className="journey-hashtag-pill">
+          <Image
+            src="/images/logo-espace-layene-header.png"
+            alt=""
+            width={20}
+            height={20}
+            unoptimized
+          />
+          <span>{t.hashtagBadge}</span>
+        </span>
+      </div>
       <div className="journey-heading">
         <ScrollFloat
           id="journey-title"
@@ -123,121 +165,50 @@ export function CampaignJourney({ locale }: { locale: Locale }) {
       </div>
       <MotionStagger className="journey-phases" stagger={0.09}>
         {t.phases.map((phase) => (
-          <MotionStaggerItem className="journey-phase" key={phase.number}>
-            <span className="journey-number">{phase.number}</span>
-            <h3>{phase.title}</h3>
-            <p className="journey-verbs">{phase.verbs}</p>
-            <p className="journey-detail">{phase.detail}</p>
+          <MotionStaggerItem className="journey-phase-slot" key={phase.number}>
+            <article className="journey-phase">
+              <div className="journey-phase-head">
+                <span className="journey-diamond" aria-hidden="true" />
+                <span className="journey-number">{phase.number}</span>
+                <span className="journey-phase-tag">{phase.tag}</span>
+              </div>
+              <h3>{phase.title}</h3>
+              <p className="journey-verbs-line">{phase.verbs.join(' · ')}</p>
+              <p className="journey-detail">{phase.detail}</p>
+            </article>
           </MotionStaggerItem>
         ))}
       </MotionStagger>
-      <p className="editorial-note"><span aria-hidden="true">✳</span>{t.note}</p>
-      <a className="calendar-link" href="#calendrier">{calendarCopy[locale].linkLabel}<span aria-hidden="true">↓</span></a>
-    </section>
-  )
-}
 
-const calendarCopy: Record<Locale, { eyebrow: string; title: string; intro: string; note: string; linkLabel: string; stages: { period: string; title: string; detail: string }[] }> = {
-  FR: {
-    eyebrow: 'UN CALENDRIER À AJUSTER',
-    title: 'De la préparation\nà la mémoire partagée.',
-    intro: 'Six repères pour organiser la campagne autour de la date officielle de l’Appel.',
-    note: 'Périodes indicatives destinées à accompagner l’organisation autour de la date officielle de l’Appel.',
-    linkLabel: 'Voir le calendrier indicatif',
-    stages: [
-      { period: 'J-90 → J-61', title: 'Cadrage', detail: 'Constituer l’équipe, définir la ligne éditoriale, inventorier les ressources et fixer les règles de participation.' },
-      { period: 'J-60 → J-31', title: 'Lancement', detail: 'Présenter la campagne, publier les premiers repères et mettre en place les outils essentiels.' },
-      { period: 'J-30 → J-8', title: 'Intensification', detail: 'Faire vivre les capsules, podcasts, témoignages et quiz prévus au calendrier éditorial.' },
-      { period: 'J-7 → J-1', title: 'Dernière ligne droite', detail: 'Relayer le programme validé, les réponses pratiques et un kit de partage.' },
-      { period: 'Jour J', title: 'Pendant l’Appel', detail: 'Couvrir avec rigueur, publier des contenus validés et modérer les échanges. Directs uniquement s’ils sont autorisés.' },
-      { period: 'J+1 → J+30', title: 'Après l’Appel', detail: 'Archiver et valoriser les contenus, partager un récapitulatif et établir un bilan.' },
-    ],
-  },
-  AR: {
-    eyebrow: 'جدول قابل للتعديل',
-    title: 'من التحضير\nإلى الذاكرة المشتركة.',
-    intro: 'ست محطات لتنظيم الحملة انطلاقاً من الموعد الرسمي للنداء.',
-    note: 'فترات إرشادية مخصّصة لتنظيم المرافقة الإعلامية حول الموعد الرسمي للنداء.',
-    linkLabel: 'عرض الجدول الإرشادي',
-    stages: [
-      { period: 'قبل 90 إلى 61 يوماً', title: 'الإعداد', detail: 'تشكيل الفريق وتحديد الخط التحريري وحصر الموارد وقواعد المشاركة.' },
-      { period: 'قبل 60 إلى 31 يوماً', title: 'الإطلاق', detail: 'تقديم الحملة ونشر المعالم الأولى وإعداد الأدوات الأساسية.' },
-      { period: 'قبل 30 إلى 8 أيام', title: 'التكثيف', detail: 'نشر المقاطع والحوارات والشهادات والاختبارات المقررة.' },
-      { period: 'قبل 7 أيام إلى يوم واحد', title: 'المرحلة الأخيرة', detail: 'نشر البرنامج المعتمد والإجابات العملية ومواد المشاركة.' },
-      { period: 'يوم النداء', title: 'أثناء النداء', detail: 'تغطية دقيقة ونشر محتوى مُعتمد ومتابعة التفاعل. البث المباشر بإذن فقط.' },
-      { period: 'بعد النداء (1 إلى 30 يوماً)', title: 'بعد النداء', detail: 'حفظ المحتوى ومشاركته وإعداد ملخص وتقييم.' },
-    ],
-  },
-  WO: {
-    eyebrow: 'APP BU ÑU WARA DËGGAL',
-    title: 'Jële ci waajal\nba jottali xel mi.',
-    intro: 'Juróom-benn wàll ngir tëral kampaañ bi ci waxtu bu ñu dëggal.',
-    note: 'App yii dañoo jàppale tëralin wi ci waxtu wu ñu dëggal ngir Appel bi.',
-    linkLabel: 'Seetal app bi',
-    stages: [
-      { period: 'J-90 → J-61', title: 'Waajal', detail: 'Dajale ekip bi, tëral yoon wi, seetal jumtukaay yi ak sart yu jokkoo yi.' },
-      { period: 'J-60 → J-31', title: 'Tambali', detail: 'Xamle kampaañ bi, séddoo xibaar yi te waajal jumtukaay yi.' },
-      { period: 'J-30 → J-8', title: 'Gën a yokk', detail: 'Séddoo vidéo, waxtaan ak seetlu yu ñu waajal.' },
-      { period: 'J-7 → J-1', title: 'Bés yi jege', detail: 'Séddoo porogaraam bu ñu dëggal ak xibaar yu am solo.' },
-      { period: 'Bésu Appel', title: 'Ci Appel bi', detail: 'Topp waxtu bi ak teey, séddoo xibaar bu ñu dëggal. Direct bu am ndigal rekk.' },
-      { period: 'J+1 → J+30', title: 'Ginnaaw Appel bi', detail: 'Aar te séddoo jumtukaay yi, def ab natt ci liggéey bi.' },
-    ],
-  },
-}
-
-export function CampaignTimeline({ locale }: { locale: Locale }) {
-  const t = calendarCopy[locale]
-  const isArabic = locale === 'AR'
-
-  return (
-    <section className="calendar section-pad" id="calendrier" aria-labelledby="calendar-title">
-      <div className="calendar-heading">
-        <div>
-          <p className="eyebrow"><span />{t.eyebrow}</p>
-          <ScrollFloat
-            id="calendar-title"
-            splitBy={isArabic ? 'words' : 'chars'}
-            fromColor="#CEA12B"
-            ease="power3.out"
-            stagger={0.028}
-            distance={105}
-            stretch={1.7}
-            smoothing={0.8}
-            scrollStart="top bottom+=8%"
-            scrollEnd="center center"
-          >
-            {t.title.replace(/\n/g, ' ')}
-          </ScrollFloat>
+      <div className="journey-spotlight">
+        <div className="journey-spotlight-media">
+          <Image
+            src="/images/affiche-appel-2027.jpg"
+            alt={t.spotlightAlt}
+            width={400}
+            height={500}
+            className="journey-spotlight-img"
+          />
         </div>
-        <ScrollReveal
-          as="p"
-          mode="scrub"
-          effect="fade"
-          highlightColor="#CEA12B"
-          enableBlur
-          blurStrength={4}
-          baseOpacity={0.14}
-          baseRotation={1.2}
-          baseOffset={8}
-          smoothing={0.65}
-          stagger={0.04}
-          rotationEnd="center center+=15%"
-          wordAnimationEnd="center center+=15%"
-        >
-          {t.intro}
-        </ScrollReveal>
+        <div className="journey-spotlight-body">
+          <p className="journey-spotlight-eyebrow">
+            <span />
+            {t.spotlightEyebrow}
+          </p>
+          <h3>{t.spotlightTitle}</h3>
+          <p>{t.spotlightBody}</p>
+          <div className="journey-spotlight-actions">
+            <Link href="/jy-serai" className="button-primary">
+              <span>{t.ctaPoster}</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+            <Link href="/actualite" className="button-outline-light">
+              <span>{t.ctaActualites}</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
       </div>
-      <MotionStagger className="calendar-grid" stagger={0.06}>
-        {t.stages.map((stage, index) => (
-          <MotionStaggerItem className="calendar-card" key={stage.period}>
-            <span className="calendar-index">0{index + 1}</span>
-            <span className="calendar-period">{stage.period}</span>
-            <h3>{stage.title}</h3>
-            <p>{stage.detail}</p>
-          </MotionStaggerItem>
-        ))}
-      </MotionStagger>
-      <p className="calendar-note"><span aria-hidden="true">✳</span>{t.note}</p>
     </section>
   )
 }
@@ -287,12 +258,15 @@ export function TransmissionFormats({ locale }: { locale: Locale }) {
       </div>
       <MotionStagger className="formats-grid" stagger={0.07}>
         {t.formats.map((format) => (
-          <MotionStaggerItem className="format-card" key={format.number}>
-            <span className="format-number">{format.number}</span>
-            <span className="format-tag">{format.tag}</span>
-            <h3>{format.title}</h3>
-            <p>{format.detail}</p>
-            <span className="format-rule" aria-hidden="true" />
+          <MotionStaggerItem className="format-card-slot" key={format.number}>
+            <article className="format-card">
+              <span className="format-number" aria-hidden="true">{format.number}</span>
+              <div className="format-body">
+                <span className="format-tag">{format.tag}</span>
+                <h3>{format.title}</h3>
+                <p>{format.detail}</p>
+              </div>
+            </article>
           </MotionStaggerItem>
         ))}
       </MotionStagger>

@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
 import { MotionReveal, MotionStagger, MotionStaggerItem } from '@/components/motion-reveal'
 import ScrollFloat from '@/components/ScrollFloat'
 import { useLocale } from '@/components/locale-provider'
@@ -80,11 +81,13 @@ export function StructuredPage({ route }: { route: SitePageRoute }) {
                     className="structured-card"
                     href={getPageHref([...route.path, child.slug])}
                   >
-                    <span className="structured-card-number">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
+                    <div className="structured-card-top">
+                      <span className="structured-card-number">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <ArrowUpRight className="structured-card-arrow" size={16} strokeWidth={1.8} aria-hidden="true" />
+                    </div>
                     <h3>{child.label[locale]}</h3>
-                    <span className="structured-card-arrow" aria-hidden="true">↗</span>
                   </Link>
                 </MotionStaggerItem>
               ))}

@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
 import { useLocale } from '@/components/locale-provider'
 import type { SiteLocale } from '@/components/site-architecture'
 import { SiteFooter } from '@/components/site-footer'
