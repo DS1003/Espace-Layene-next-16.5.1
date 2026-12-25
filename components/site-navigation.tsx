@@ -168,6 +168,7 @@ export function SiteNavigation({ locale: propLocale, onLocaleChange }: SiteNavig
               ref={drawerRef}
               id="site-mobile-drawer"
               className="mobile-drawer"
+              data-lenis-prevent
               role="dialog"
               aria-modal="true"
               aria-label={copy.label}

@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import { LocaleProvider } from '@/components/locale-provider'
 import { MobileBottomNav } from '@/components/mobile-bottom-nav'
 import { SiteLoader } from '@/components/site-loader'
+import { SmoothScrollProvider } from '@/components/smooth-scroll'
 import { WelcomeAvatar } from '@/components/welcome-avatar'
 import './fonts.css'
 import './globals.css'
@@ -57,6 +58,7 @@ export default function RootLayout({
     <html lang="fr">
       <body className="antialiased">
         <LocaleProvider>
+          <SmoothScrollProvider />
           <SiteLoader />
           {children}
           <MobileBottomNav />
