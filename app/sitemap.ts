@@ -12,6 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${siteUrl}/a-propos`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
       url: `${siteUrl}/zakat`,
       lastModified,
       changeFrequency: 'monthly',
@@ -21,6 +27,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteUrl}/horaires-priere`,
       lastModified,
       changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: `${siteUrl}/jy-serai`,
+      lastModified,
+      changeFrequency: 'weekly',
       priority: 0.9,
     },
   ]

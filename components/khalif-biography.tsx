@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
 import { MotionReveal, MotionStagger, MotionStaggerItem } from '@/components/motion-reveal'
 import ScrollFloat from '@/components/ScrollFloat'
 import ScrollReveal from '@/components/ScrollReveal'
@@ -273,7 +273,8 @@ export function KhalifBiography({ locale }: { locale: SiteLocale }) {
                 <ul className="khalif-bio-list">
                   {section.entries.map((entry) => (
                     <li key={entry.label}>
-                      <strong>{entry.label} :</strong> {entry.detail}
+                      <span className="khalif-entry-label">{entry.label}</span>
+                      <span className="khalif-entry-detail">{entry.detail}</span>
                     </li>
                   ))}
                 </ul>

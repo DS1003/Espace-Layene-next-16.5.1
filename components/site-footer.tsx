@@ -2,7 +2,9 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUp, ArrowUpRight, MapPin } from 'lucide-react'
+import ArrowUp from 'reicon-react/icons/ArrowUp'
+import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
+import MapPoint from 'reicon-react/icons/MapPoint'
 import { useLocale } from '@/components/locale-provider'
 import { siteNavigationCopy, type SiteLocale } from '@/components/site-architecture'
 
@@ -146,7 +148,7 @@ export function SiteFooter() {
           </Link>
           <p className="footer-tagline">{t.tagline}</p>
           <p className="footer-location">
-            <MapPin size={13} aria-hidden="true" />
+            <MapPoint size={13} aria-hidden="true" />
             <span>{t.location}</span>
           </p>
         </div>

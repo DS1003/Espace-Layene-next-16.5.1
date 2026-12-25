@@ -1,6 +1,9 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { LocaleProvider } from '@/components/locale-provider'
+import { MobileBottomNav } from '@/components/mobile-bottom-nav'
+import { SiteLoader } from '@/components/site-loader'
+import { WelcomeAvatar } from '@/components/welcome-avatar'
 import './fonts.css'
 import './globals.css'
 
@@ -42,6 +45,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: 'light',
   themeColor: '#0E5585',
+  viewportFit: 'cover',
 }
 
 export default function RootLayout({
@@ -52,7 +56,12 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body className="antialiased">
-        <LocaleProvider>{children}</LocaleProvider>
+        <LocaleProvider>
+          <SiteLoader />
+          {children}
+          <MobileBottomNav />
+          <WelcomeAvatar />
+        </LocaleProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

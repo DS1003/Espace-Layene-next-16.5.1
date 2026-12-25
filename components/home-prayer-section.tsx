@@ -2,7 +2,13 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight, CloudSun, MapPin, MoonStar, Sun, Sunrise, Sunset } from 'lucide-react'
+import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
+import CloudSun from 'reicon-react/icons/CloudSun'
+import MapPoint from 'reicon-react/icons/MapPoint'
+import MoonStars from 'reicon-react/icons/MoonStars'
+import Sun from 'reicon-react/icons/Sun'
+import Sunrise from 'reicon-react/icons/Sunrise'
+import Sunset from 'reicon-react/icons/Sunset'
 import { useEffect, useState } from 'react'
 import { MotionReveal, MotionStagger, MotionStaggerItem } from '@/components/motion-reveal'
 import type { SiteLocale } from '@/components/site-architecture'
@@ -102,18 +108,18 @@ const copy: Record<SiteLocale, HomePrayerCopy> = {
   },
 }
 
-function PrayerMomentIcon({ prayer }: { prayer: ObligatoryPrayer }) {
+function PrayerMomentIcon({ prayer, size = 18 }: { prayer: ObligatoryPrayer; size?: number }) {
   switch (prayer) {
     case 'fajr':
-      return <Sunrise size={18} strokeWidth={1.8} aria-hidden="true" />
+      return <Sunrise size={size} strokeWidth={1.8} aria-hidden="true" />
     case 'dhuhr':
-      return <Sun size={18} strokeWidth={1.8} aria-hidden="true" />
+      return <Sun size={size} strokeWidth={1.8} aria-hidden="true" />
     case 'asr':
-      return <CloudSun size={18} strokeWidth={1.8} aria-hidden="true" />
+      return <CloudSun size={size} strokeWidth={1.8} aria-hidden="true" />
     case 'maghrib':
-      return <Sunset size={18} strokeWidth={1.8} aria-hidden="true" />
+      return <Sunset size={size} strokeWidth={1.8} aria-hidden="true" />
     case 'isha':
-      return <MoonStar size={18} strokeWidth={1.8} aria-hidden="true" />
+      return <MoonStars size={size} strokeWidth={1.8} aria-hidden="true" />
   }
 }
 
@@ -191,6 +197,17 @@ export function HomePrayerSection({ locale }: { locale: SiteLocale }) {
     : ''
   const dateLabel = formatFullDates(current.year, current.month, current.day, locale)
 
+  const featuredEntry =
+    (nextPrayer ? obligatoryTimes.find((entry) => entry.key === nextPrayer.entry.key) : undefined) ??
+    (now ? obligatoryTimes.find((entry) => entry.minutes > current.minutes) : undefined) ??
+    fajrEntry ??
+    obligatoryTimes[0]
+  const featuredLabel = t.prayers[featuredEntry.key]
+  const isFeaturedLiveNext = nextPrayer?.entry.key === featuredEntry.key
+  const featuredCallText = featuredEntry.callFormatted
+    ? `${featuredEntry.key === 'fajr' ? t.salatouLabel : t.appelLabel} ${featuredEntry.callFormatted}`
+    : featuredLabel.sub
+
   return (
     <section
       className="home-prayer-section section-pad"
@@ -214,7 +231,7 @@ export function HomePrayerSection({ locale }: { locale: SiteLocale }) {
             {t.eyebrow}
           </p>
           <h2 id="home-prayer-title">
-            <MapPin size={22} className="home-prayer-title-pin" aria-hidden="true" />
+            <MapPoint size={20} className="home-prayer-title-pin" aria-hidden="true" />
             <span>{t.mosqueName}</span>
           </h2>
         </div>
@@ -231,6 +248,73 @@ export function HomePrayerSection({ locale }: { locale: SiteLocale }) {
           </div>
         </div>
       </MotionReveal>
+
+      <div className="home-prayer-mobile">
+        <article className={`home-prayer-hero-mobile ${isFeaturedLiveNext ? 'is-next' : ''}`}>
+          <div className="home-prayer-hero-main">
+            <div className="home-prayer-hero-kicker">
+              {isFeaturedLiveNext ? (
+                <span className="home-prayer-next-badge">
+                  <span className="prayer-live-dot" aria-hidden="true" />
+                  {t.nextBadge}
+                </span>
+              ) : (
+                <span className="home-prayer-sub-label">{featuredLabel.sub}</span>
+              )}
+            </div>
+            <h3>{featuredLabel.title}</h3>
+            <p className="home-prayer-hero-meta">
+              <span>{featuredCallText}</span>
+              {isFeaturedLiveNext && countdownText ? (
+                <>
+                  <span className="home-prayer-hero-sep" aria-hidden="true">
+                    ·
+                  </span>
+                  <span className="home-prayer-card-countdown">{countdownText}</span>
+                </>
+              ) : null}
+            </p>
+          </div>
+          <div className="home-prayer-hero-side">
+            <span className="home-prayer-hero-icon" aria-hidden="true">
+              <PrayerMomentIcon prayer={featuredEntry.key} size={18} />
+            </span>
+            <strong className="home-prayer-hero-time">{featuredEntry.formatted}</strong>
+          </div>
+        </article>
+
+        <ul className="home-prayer-list-mobile" aria-label={t.eyebrow}>
+          {obligatoryTimes.map((entry) => {
+            const isNext = nextPrayer?.entry.key === entry.key
+            const label = t.prayers[entry.key]
+            const callText = entry.callFormatted
+              ? `${entry.key === 'fajr' ? t.salatouLabel : t.appelLabel} ${entry.callFormatted}`
+              : label.sub
+
+            return (
+              <li
+                key={entry.key}
+                className={`home-prayer-row-mobile ${isNext ? 'is-next' : ''}`}
+                aria-current={isNext ? 'time' : undefined}
+              >
+                <span className="home-prayer-row-icon" aria-hidden="true">
+                  <PrayerMomentIcon prayer={entry.key} size={17} />
+                </span>
+                <div className="home-prayer-row-info">
+                  <span className="home-prayer-row-name">
+                    <strong>{label.title}</strong>
+                    {isNext ? <span className="prayer-live-dot" aria-hidden="true" /> : null}
+                  </span>
+                  <span className="home-prayer-row-sub">
+                    {entry.callFormatted ? `${label.sub} · ${callText}` : label.sub}
+                  </span>
+                </div>
+                <strong className="home-prayer-row-time">{entry.formatted}</strong>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
 
       <MotionStagger className="home-prayer-cards" stagger={0.06}>
         {obligatoryTimes.map((entry) => {
