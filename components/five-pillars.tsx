@@ -31,7 +31,7 @@ const content: Record<SiteLocale, FivePillarsCopy> = {
     eyebrow: 'L’ESSENCE DU MUSULMAN',
     title: 'Les 5 piliers de l’islam',
     intro:
-      'Les piliers de l’islam (أركان الإسلام, Arkan Al-islam) désignent les devoirs les plus importants dont doit s’acquitter tout musulman. Ils sont au nombre de cinq :',
+      'Les piliers de l’islam (\u200Eأركان\u00A0الإسلام\u200E, Arkan Al-islam) désignent les devoirs les plus importants dont doit s’acquitter tout musulman. Ils sont au nombre de cinq :',
     plinthLabel: 'LES CINQ PILIERS DE L’ISLAM',
     items: [
       { key: 'shahadah', number: '01', title: 'Shahadah', subtitle: 'Foi' },
@@ -59,7 +59,7 @@ const content: Record<SiteLocale, FivePillarsCopy> = {
     eyebrow: 'NJOORTU JULLIT BI',
     title: 'Juróomi ponki Lislaam',
     intro:
-      'Ponki Lislaam yi (أركان الإسلام) ñoo di juróomi farata yi gën a am solo yi jullit bu nekk war a sàmm ci dundam :',
+      'Ponki Lislaam yi (\u200Eأركان\u00A0الإسلام\u200E) ñoo di juróomi farata yi gën a am solo yi jullit bu nekk war a sàmm ci dundam :',
     plinthLabel: 'JURÓOMI PONKI LISLAAM',
     items: [
       { key: 'shahadah', number: '01', title: 'Sàdde', subtitle: 'Gëm Yàlla' },

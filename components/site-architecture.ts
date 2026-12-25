@@ -95,7 +95,7 @@ export function getNodeHref(node: SitePageNode, parentPath: string[] = []) {
   return getPageHref(node.slug ? [...parentPath, node.slug] : parentPath)
 }
 
-const DEDICATED_ROUTES = new Set(['zakat', 'horaires-priere'])
+const DEDICATED_ROUTES = new Set(['zakat', 'horaires-priere', 'a-propos'])
 
 export function getStaticSiteParams() {
   return Array.from(pageRoutes.values())

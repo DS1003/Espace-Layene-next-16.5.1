@@ -312,6 +312,22 @@ export function getNowMinutesInTimeZone(date: Date, timeZone: string): {
 }
 
 /**
+ * Applies the official Grande Mosquée Layène (Yoff) fixed jama'ah schedule for Tisbar (15:00) & Takussan (17:30).
+ */
+export function applyYoffMosqueSchedule(cityId: string, entries: PrayerTimeEntry[]): PrayerTimeEntry[] {
+  if (cityId !== 'yoff') return entries
+  return entries.map((entry) => {
+    if (entry.key === 'dhuhr') {
+      return { ...entry, minutes: 15 * 60, formatted: '15:00', callFormatted: '14:30' }
+    }
+    if (entry.key === 'asr') {
+      return { ...entry, minutes: 17 * 60 + 30, formatted: '17:30', callFormatted: '17:20' }
+    }
+    return entry
+  })
+}
+
+/**
  * Determines the next prayer (excluding sunrise unless all prayers passed) and minutes remaining.
  */
 export function getNextPrayer(
