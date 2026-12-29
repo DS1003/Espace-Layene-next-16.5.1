@@ -100,7 +100,8 @@ export function SiteNavigation({ locale: propLocale, onLocaleChange }: SiteNavig
   }
 
   useEffect(() => {
-    setScrolled(window.scrollY > 16)
+    const raf = window.requestAnimationFrame(() => setScrolled(window.scrollY > 16))
+    return () => window.cancelAnimationFrame(raf)
   }, [])
 
   useEffect(() => {
@@ -168,6 +169,7 @@ export function SiteNavigation({ locale: propLocale, onLocaleChange }: SiteNavig
               ref={drawerRef}
               id="site-mobile-drawer"
               className="mobile-drawer"
+              data-lenis-prevent
               role="dialog"
               aria-modal="true"
               aria-label={copy.label}
@@ -387,17 +389,12 @@ export function SiteNavigation({ locale: propLocale, onLocaleChange }: SiteNavig
           ref={headerRef}
           className={`site-header ${scrolled ? 'is-scrolled' : ''} ${menuOpen ? 'menu-is-open' : ''}`}
         >
-          <a
+          <Link
             className="brand"
             href="/"
             aria-label={`${homeNode.label[locale]} — Espace Layène`}
-            onClick={(event) => {
+            onClick={() => {
               closeNavigation()
-              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
-                return
-              }
-              event.preventDefault()
-              window.location.assign('/')
             }}
           >
             <motion.span
@@ -418,7 +415,7 @@ export function SiteNavigation({ locale: propLocale, onLocaleChange }: SiteNavig
               <strong>ESPACE</strong>
               <span>LAYÈNE</span>
             </span>
-          </a>
+          </Link>
 
           <LayoutGroup id="header-pill-nav">
             <nav

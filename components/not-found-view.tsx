@@ -53,21 +53,23 @@ export function NotFoundView() {
 
       <main id="main-content" className="structured-main">
         <section className="structured-hero not-found-hero">
-          <p className="eyebrow">
-            <span />
-            {t.eyebrow}
-          </p>
-          <h1>{t.title}</h1>
-          <p className="structured-intro">{t.body}</p>
-          <div className="not-found-actions">
-            <Link className="button-primary" href="/">
-              {t.backHome}
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
-            <Link className="text-link not-found-secondary" href="/bibliotheque">
-              {t.library}
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </Link>
+          <div className="structured-hero-inner">
+            <p className="eyebrow">
+              <span />
+              {t.eyebrow}
+            </p>
+            <h1>{t.title}</h1>
+            <p className="structured-intro">{t.body}</p>
+            <div className="not-found-actions">
+              <Link className="button-primary" href="/">
+                {t.backHome}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+              <Link className="text-link not-found-secondary" href="/bibliotheque">
+                {t.library}
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </section>
       </main>

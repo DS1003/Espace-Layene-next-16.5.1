@@ -28,28 +28,30 @@ export function StructuredPage({ route }: { route: SitePageRoute }) {
 
       <main id="main-content" className="structured-main">
         <section className="structured-hero">
-          <nav className="breadcrumb" aria-label={copy.breadcrumb}>
-            {route.breadcrumbs.map((node, index) => {
-              const current = index === route.breadcrumbs.length - 1
-              const path = route.path.slice(0, index)
-              return current ? (
-                <span key={`${node.slug}-${index}`} aria-current="page">
-                  {node.label[locale]}
-                </span>
-              ) : (
-                <span className="breadcrumb-item" key={`${node.slug}-${index}`}>
-                  <Link href={getPageHref(path)}>{node.label[locale]}</Link>
-                  <span aria-hidden="true">/</span>
-                </span>
-              )
-            })}
-          </nav>
-          <p className="eyebrow">
-            <span />
-            ESPACE LAYÈNE
-          </p>
-          <h1>{route.node.label[locale]}</h1>
-          <p className="structured-intro">{copy.intro}</p>
+          <div className="structured-hero-inner">
+            <nav className="breadcrumb" aria-label={copy.breadcrumb}>
+              {route.breadcrumbs.map((node, index) => {
+                const current = index === route.breadcrumbs.length - 1
+                const path = route.path.slice(0, index)
+                return current ? (
+                  <span key={`${node.slug}-${index}`} aria-current="page">
+                    {node.label[locale]}
+                  </span>
+                ) : (
+                  <span className="breadcrumb-item" key={`${node.slug}-${index}`}>
+                    <Link href={getPageHref(path)}>{node.label[locale]}</Link>
+                    <span aria-hidden="true">/</span>
+                  </span>
+                )
+              })}
+            </nav>
+            <p className="eyebrow">
+              <span />
+              ESPACE LAYÈNE
+            </p>
+            <h1>{route.node.label[locale]}</h1>
+            <p className="structured-intro">{copy.intro}</p>
+          </div>
         </section>
 
         {route.node.children?.length ? (

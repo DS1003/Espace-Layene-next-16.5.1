@@ -5,8 +5,10 @@ import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
 import MapPoint from 'reicon-react/icons/MapPoint'
 import { useEffect, useState } from 'react'
 import { useLocale } from '@/components/locale-provider'
+import { usePrayerSchedule } from '@/components/prayer-schedule-provider'
 import type { SiteLocale } from '@/components/site-architecture'
 import {
+  applyYoffMosqueSchedule,
   computePrayerTimes,
   getNextPrayer,
   getNowMinutesInTimeZone,
@@ -91,20 +93,24 @@ function formatCompactHijri(year: number, month: number, day: number, locale: Si
  */
 export function PrayerTopBar() {
   const { locale } = useLocale()
+  const schedule = usePrayerSchedule()
   const t = topBarCopy[locale]
 
   const [cityId, setCityId] = useState('yoff')
   const [now, setNow] = useState<Date | null>(null)
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(PRAYER_CITY_STORAGE_KEY)
-      if (saved && PRAYER_CITIES.some((c) => c.id === saved)) {
-        setCityId(saved)
+    const raf = window.requestAnimationFrame(() => {
+      try {
+        const saved = window.localStorage.getItem(PRAYER_CITY_STORAGE_KEY)
+        if (saved && PRAYER_CITIES.some((c) => c.id === saved)) {
+          setCityId(saved)
+        }
+      } catch {
+        // Ignore storage access errors.
       }
-    } catch {
-      // Ignore storage access errors.
-    }
+      setNow(new Date())
+    })
 
     const syncCity = (event: Event) => {
       const custom = event as CustomEvent<string>
@@ -114,9 +120,9 @@ export function PrayerTopBar() {
     }
 
     window.addEventListener(PRAYER_CITY_EVENT, syncCity)
-    setNow(new Date())
     const timer = window.setInterval(() => setNow(new Date()), 30000)
     return () => {
+      window.cancelAnimationFrame(raf)
       window.removeEventListener(PRAYER_CITY_EVENT, syncCity)
       window.clearInterval(timer)
     }
@@ -126,9 +132,13 @@ export function PrayerTopBar() {
   const shortCityLabel = getShortCityLabel(city.id, city.name[locale], locale)
   const current = now
     ? getNowMinutesInTimeZone(now, city.timeZone)
-    : { year: 2026, month: 12, day: 17, minutes: 0 }
+    : { year: 2026, month: 12, day: 25, minutes: 0 }
 
-  const allTimes = computePrayerTimes(city, current.year, current.month, current.day, 'mwl')
+  const allTimes = applyYoffMosqueSchedule(
+    city.id,
+    computePrayerTimes(city, current.year, current.month, current.day, 'mwl'),
+    schedule,
+  )
   const obligatoryTimes = allTimes.filter(
     (entry): entry is { key: Exclude<PrayerName, 'sunrise'>; minutes: number; formatted: string } =>
       entry.key !== 'sunrise',

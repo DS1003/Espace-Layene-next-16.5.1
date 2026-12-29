@@ -1,8 +1,6 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
-import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
 import { MotionReveal, MotionStagger, MotionStaggerItem } from '@/components/motion-reveal'
 import ScrollFloat from '@/components/ScrollFloat'
 import ScrollReveal from '@/components/ScrollReveal'
@@ -27,7 +25,6 @@ type KhalifBioCopy = {
   imageAlt: string
   summary: string
   sections: BioSection[]
-  cta: string
 }
 
 const copy: Record<SiteLocale, KhalifBioCopy> = {
@@ -80,7 +77,6 @@ const copy: Record<SiteLocale, KhalifBioCopy> = {
         ],
       },
     ],
-    cta: 'Découvrir la biographie complète',
   },
   AR: {
     eyebrow: 'السيرة الذاتية للخليفة',
@@ -130,7 +126,6 @@ const copy: Record<SiteLocale, KhalifBioCopy> = {
         ],
       },
     ],
-    cta: 'اكتشف السيرة الكاملة',
   },
   WO: {
     eyebrow: 'DUNDU KHALIF BI',
@@ -181,7 +176,6 @@ const copy: Record<SiteLocale, KhalifBioCopy> = {
         ],
       },
     ],
-    cta: 'Seetal dundu bi ci lépp',
   },
 }
 
@@ -281,11 +275,6 @@ export function KhalifBiography({ locale }: { locale: SiteLocale }) {
               </MotionStaggerItem>
             ))}
           </MotionStagger>
-
-          <Link href="/biographie-khalif" className="button-outline">
-            {t.cta}
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
         </div>
       </div>
     </section>

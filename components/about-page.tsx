@@ -84,7 +84,7 @@ const copy: Record<SiteLocale, AboutCopy> = {
   FR: {
     breadcrumbHome: 'Accueil',
     breadcrumbCurrent: 'À-propos',
-    eyebrow: 'Espace Layène · Vitrine du Mahdi et du Messie (PSL)',
+    eyebrow: 'Espace Layène · Une vitrine du Mahdi et du Messie (PSE)',
     title: 'Préserver la mémoire. Transmettre l’héritage.',
     intro:
       'Pensé comme une maison numérique au service de la communauté layène, Espace Layène réunit les enseignements, la mémoire des Khalifs et les repères quotidiens du Sénégal et de la diaspora.',

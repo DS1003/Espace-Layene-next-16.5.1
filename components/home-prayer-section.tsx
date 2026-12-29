@@ -11,14 +11,15 @@ import Sunrise from 'reicon-react/icons/Sunrise'
 import Sunset from 'reicon-react/icons/Sunset'
 import { useEffect, useState } from 'react'
 import { MotionReveal, MotionStagger, MotionStaggerItem } from '@/components/motion-reveal'
+import { usePrayerSchedule } from '@/components/prayer-schedule-provider'
 import type { SiteLocale } from '@/components/site-architecture'
 import {
+  applyYoffMosqueSchedule,
   computePrayerTimes,
   getNextPrayer,
   getNowMinutesInTimeZone,
   PRAYER_CITIES,
   type PrayerName,
-  type PrayerTimeEntry,
 } from '@/lib/prayer-times'
 
 type ObligatoryPrayer = Exclude<PrayerName, 'sunrise'>
@@ -147,40 +148,31 @@ function formatFullDates(year: number, month: number, day: number, locale: SiteL
 }
 
 /**
- * Applies the official Grande Mosquée Layène (Yoff) fixed jama'ah times for Tisbar (15:00) & Takussan (17:30).
- */
-function applyMosqueSchedule(entries: PrayerTimeEntry[]): PrayerTimeEntry[] {
-  return entries.map((entry) => {
-    if (entry.key === 'dhuhr') {
-      return { ...entry, minutes: 15 * 60, formatted: '15:00', callFormatted: '14:30' }
-    }
-    if (entry.key === 'asr') {
-      return { ...entry, minutes: 17 * 60 + 30, formatted: '17:30', callFormatted: '17:20' }
-    }
-    return entry
-  })
-}
-
-/**
  * Homepage prayer times showcase aligned with the Grande Mosquée Layène schedule and Espace Layène DA.
  */
 export function HomePrayerSection({ locale }: { locale: SiteLocale }) {
   const t = copy[locale]
+  const schedule = usePrayerSchedule()
   const [now, setNow] = useState<Date | null>(null)
 
   useEffect(() => {
-    setNow(new Date())
+    const raf = window.requestAnimationFrame(() => setNow(new Date()))
     const timer = window.setInterval(() => setNow(new Date()), 30000)
-    return () => window.clearInterval(timer)
+    return () => {
+      window.cancelAnimationFrame(raf)
+      window.clearInterval(timer)
+    }
   }, [])
 
   const yoffCity = PRAYER_CITIES[0]
   const current = now
     ? getNowMinutesInTimeZone(now, yoffCity.timeZone)
-    : { year: 2026, month: 12, day: 17, minutes: 0 }
+    : { year: 2026, month: 12, day: 25, minutes: 0 }
 
-  const allTimes = applyMosqueSchedule(
+  const allTimes = applyYoffMosqueSchedule(
+    yoffCity.id,
     computePrayerTimes(yoffCity, current.year, current.month, current.day, 'mwl'),
+    schedule,
   )
   const obligatoryTimes = allTimes.filter(
     (entry): entry is { key: ObligatoryPrayer; minutes: number; formatted: string; callFormatted?: string } =>

@@ -13,6 +13,8 @@ import RotateLeft from 'reicon-react/icons/RotateLeft'
 import RotateRight from 'reicon-react/icons/RotateRight'
 import Upload from 'reicon-react/icons/Upload'
 import SearchZoomIn from 'reicon-react/icons/SearchZoomIn'
+import X from 'reicon-react/icons/X'
+import { createPortal } from 'react-dom'
 import {
   useCallback,
   useEffect,
@@ -66,8 +68,17 @@ type PosterCopy = {
   rotateLabel: string
   resetLabel: string
   downloadLabel: string
+  downloadGalleryLabel: string
   downloadShort: string
+  downloadGalleryShort: string
   downloadedLabel: string
+  savedToGalleryLabel: string
+  iosGalleryHint: string
+  androidGalleryHint: string
+  galleryModalTitle: string
+  galleryModalHint: string
+  galleryModalFallbackBtn: string
+  galleryModalClose: string
   privacyNote: string
   stepUpload: string
   stepAdjust: string
@@ -102,8 +113,20 @@ const posterCopy: Record<SiteLocale, PosterCopy> = {
     rotateLabel: 'Pivoter',
     resetLabel: 'Recadrer',
     downloadLabel: 'Télécharger PNG',
+    downloadGalleryLabel: 'Enregistrer dans la galerie',
     downloadShort: 'Télécharger',
+    downloadGalleryShort: 'Enregistrer',
     downloadedLabel: 'Téléchargée',
+    savedToGalleryLabel: 'Enregistrée',
+    iosGalleryHint:
+      'Sur iPhone et iPad, touchez «\u202FEnregistrer l’image\u202F» dans le menu qui s’ouvre pour l’ajouter directement dans Photos.',
+    androidGalleryHint:
+      'L’affiche est enregistrée en haute qualité (JPG) et apparaît directement dans votre galerie.',
+    galleryModalTitle: 'Enregistrer dans votre galerie',
+    galleryModalHint:
+      'Maintenez votre doigt sur l’affiche ci-dessous puis sélectionnez «\u202FEnregistrer dans Photos\u202F» ou «\u202FTélécharger l’image\u202F».',
+    galleryModalFallbackBtn: 'Télécharger le fichier',
+    galleryModalClose: 'Fermer',
     privacyNote: 'Votre photo reste uniquement sur votre appareil : rien n’est envoyé vers un serveur.',
     stepUpload: '01 · Photo',
     stepAdjust: '02 · Cadrage',
@@ -136,8 +159,19 @@ const posterCopy: Record<SiteLocale, PosterCopy> = {
     rotateLabel: 'تدوير',
     resetLabel: 'إعادة ضبط',
     downloadLabel: 'تحميل PNG',
+    downloadGalleryLabel: 'حفظ في معرض الصور',
     downloadShort: 'تحميل',
+    downloadGalleryShort: 'حفظ',
     downloadedLabel: 'تم التحميل',
+    savedToGalleryLabel: 'تم الحفظ',
+    iosGalleryHint:
+      'على iPhone وiPad، اختر «حفظ الصورة» من القائمة لإضافتها مباشرة إلى معرض الصور.',
+    androidGalleryHint: 'تُحفظ الصورة بجودة عالية (JPG) وتظهر مباشرة في معرض الصور.',
+    galleryModalTitle: 'حفظ في معرض الصور',
+    galleryModalHint:
+      'اضغط مطولاً على الملصق أدناه ثم اختر «حفظ في الصور» لإضافته إلى معرضك.',
+    galleryModalFallbackBtn: 'تنزيل الملف',
+    galleryModalClose: 'إغلاق',
     privacyNote: 'تبقى صورتك على جهازك فقط ولا يتم رفعها إلى أي خادم.',
     stepUpload: '01 · الصورة',
     stepAdjust: '02 · الإطار',
@@ -170,8 +204,19 @@ const posterCopy: Record<SiteLocale, PosterCopy> = {
     rotateLabel: 'Wëlbati',
     resetLabel: 'Jubalaat',
     downloadLabel: 'Yebbi PNG',
+    downloadGalleryLabel: 'Denc ci galerie bi',
     downloadShort: 'Yebbi',
+    downloadGalleryShort: 'Denc',
     downloadedLabel: 'Yebbi na',
+    savedToGalleryLabel: 'Denc nañu ko',
+    iosGalleryHint:
+      'Ci iPhone ak iPad, tànnal «\u202FEnregistrer l’image\u202F» ci menu bi ngir mu dugg ci Photos.',
+    androidGalleryHint: 'Affiche bi dafay denc ci JPG te feeñ saa si ci sa galerie.',
+    galleryModalTitle: 'Denc ci sa galerie',
+    galleryModalHint:
+      'Tëyél sa baaraam ci nataal bi ba noppi tànn «\u202FEnregistrer dans Photos\u202F».',
+    galleryModalFallbackBtn: 'Yebbi fichier bi',
+    galleryModalClose: 'Tëj',
     privacyNote: 'Sa nataal dafay des ci sa telefon rekk : dara du dem ci serveur.',
     stepUpload: '01 · Nataal',
     stepAdjust: '02 · Jubal bi',
@@ -179,6 +224,35 @@ const posterCopy: Record<SiteLocale, PosterCopy> = {
     stepShare: '04 · Yebbi',
     errorFormat: 'Nataal bi jaarul. Tànnal JPG, PNG walla WebP.',
   },
+}
+
+type DeviceInfo = {
+  kind: 'desktop' | 'ios' | 'android' | 'mobile-other'
+  isInAppBrowser: boolean
+}
+
+function detectDeviceInfo(): DeviceInfo {
+  if (typeof navigator === 'undefined') {
+    return { kind: 'desktop', isInAppBrowser: false }
+  }
+  const ua = navigator.userAgent || ''
+  const isInAppBrowser =
+    /FBAN|FBAV|Instagram|Line|MicroMessenger|TikTok|Snapchat|Musical_ly|\bwv\b/i.test(ua)
+
+  const isIOS =
+    /iPad|iPhone|iPod/i.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  if (isIOS) return { kind: 'ios', isInAppBrowser }
+
+  if (/Android/i.test(ua)) return { kind: 'android', isInAppBrowser }
+
+  const isCoarseTouch =
+    typeof window !== 'undefined' &&
+    navigator.maxTouchPoints > 1 &&
+    window.matchMedia('(pointer: coarse)').matches
+  if (isCoarseTouch) return { kind: 'mobile-other', isInAppBrowser }
+
+  return { kind: 'desktop', isInAppBrowser }
 }
 
 function drawRoundedRect(
@@ -235,23 +309,65 @@ export function PosterGenerator() {
   const [showBadge, setShowBadge] = useState(true)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [downloaded, setDownloaded] = useState(false)
+  const [deviceInfo, setDeviceInfo] = useState<DeviceInfo>({
+    kind: 'desktop',
+    isInAppBrowser: false,
+  })
+  const [galleryPreviewUrl, setGalleryPreviewUrl] = useState<string | null>(null)
+  const [photoSize, setPhotoSize] = useState<{ width: number; height: number } | null>(null)
 
-  const getPanLimits = useCallback((nextZoom: number, nextRotation: number) => {
-    const img = photoRef.current
-    if (!img) {
-      return { maxX: Math.round(WIN_W * 0.45), maxY: Math.round(WIN_H * 0.45) }
-    }
-    const rotated = nextRotation % 180 !== 0
-    const effW = rotated ? img.naturalHeight : img.naturalWidth
-    const effH = rotated ? img.naturalWidth : img.naturalHeight
-    const baseScale = Math.max((WIN_W + 18) / effW, (WIN_H + 18) / effH)
-    const drawW = effW * baseScale * nextZoom
-    const drawH = effH * baseScale * nextZoom
-    return {
-      maxX: Math.round(Math.max(WIN_W * 0.42, (drawW - WIN_W) / 2 + 64)),
-      maxY: Math.round(Math.max(WIN_H * 0.42, (drawH - WIN_H) / 2 + 64)),
-    }
+  const preparedJpgRef = useRef<{ key: string; file: File } | null>(null)
+  const galleryBlobRef = useRef<Blob | null>(null)
+  const currentRenderKey = `${hasPhoto}-${frameReady}-${zoom}-${rotation}-${offset.x}-${offset.y}-${showBadge}-${locale}`
+  const isMobileOrTablet = deviceInfo.kind !== 'desktop'
+  const isIOS = deviceInfo.kind === 'ios'
+
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => setDeviceInfo(detectDeviceInfo()))
+    return () => window.cancelAnimationFrame(raf)
   }, [])
+
+  const closeGalleryModal = useCallback(() => {
+    setGalleryPreviewUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev)
+      return null
+    })
+    galleryBlobRef.current = null
+  }, [])
+
+  useEffect(() => {
+    if (!galleryPreviewUrl) return
+    const onKeyDown = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') closeGalleryModal()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [closeGalleryModal, galleryPreviewUrl])
+
+  useEffect(() => {
+    return () => {
+      if (galleryPreviewUrl) URL.revokeObjectURL(galleryPreviewUrl)
+    }
+  }, [galleryPreviewUrl])
+
+  const getPanLimits = useCallback(
+    (nextZoom: number, nextRotation: number) => {
+      if (!photoSize) {
+        return { maxX: Math.round(WIN_W * 0.45), maxY: Math.round(WIN_H * 0.45) }
+      }
+      const rotated = nextRotation % 180 !== 0
+      const effW = rotated ? photoSize.height : photoSize.width
+      const effH = rotated ? photoSize.width : photoSize.height
+      const baseScale = Math.max((WIN_W + 18) / effW, (WIN_H + 18) / effH)
+      const drawW = effW * baseScale * nextZoom
+      const drawH = effH * baseScale * nextZoom
+      return {
+        maxX: Math.round(Math.max(WIN_W * 0.42, (drawW - WIN_W) / 2 + 64)),
+        maxY: Math.round(Math.max(WIN_H * 0.42, (drawH - WIN_H) / 2 + 64)),
+      }
+    },
+    [photoSize],
+  )
 
   const clampOffset = useCallback(
     (nextX: number, nextY: number, nextZoom: number, nextRotation: number) => {
@@ -433,6 +549,32 @@ export function PosterGenerator() {
     renderCanvas()
   }, [renderCanvas])
 
+  // Pre-build a high-quality JPEG File whenever the poster settles on mobile/tablet so
+  // iOS/iPadOS navigator.share({ files }) runs synchronously inside the tap gesture.
+  useEffect(() => {
+    if (!frameReady || !hasPhoto || isDragging || !isMobileOrTablet) {
+      preparedJpgRef.current = null
+      return
+    }
+    const keySnapshot = currentRenderKey
+    const timer = window.setTimeout(() => {
+      const canvas = canvasRef.current
+      if (!canvas) return
+      canvas.toBlob(
+        (blob) => {
+          if (!blob) return
+          const file = new File([blob], 'appel-2027-jy-serai-espace-layene.jpg', {
+            type: 'image/jpeg',
+          })
+          preparedJpgRef.current = { key: keySnapshot, file }
+        },
+        'image/jpeg',
+        0.96,
+      )
+    }, 140)
+    return () => window.clearTimeout(timer)
+  }, [currentRenderKey, frameReady, hasPhoto, isDragging, isMobileOrTablet])
+
   useEffect(() => {
     let active = true
     if (typeof document !== 'undefined' && document.fonts?.ready) {
@@ -469,12 +611,58 @@ export function PosterGenerator() {
     return () => canvas.removeEventListener('wheel', onWheel)
   }, [clampOffset, hasPhoto, rotation])
 
-  function loadFile(file: File | null) {
+  async function loadFile(file: File | null) {
     if (!file) return
-    if (!file.type.startsWith('image/')) {
+
+    const ALLOWED_IMAGE_MIME = new Set([
+      'image/jpeg',
+      'image/png',
+      'image/webp',
+      'image/avif',
+      'image/heic',
+      'image/heif',
+    ])
+    const ALLOWED_IMAGE_EXT = /\.(?:jpe?g|png|webp|avif|heic|heif)$/i
+    const MAX_FILE_BYTES = 15 * 1024 * 1024 // 15 MB
+
+    if (
+      file.size <= 0 ||
+      file.size > MAX_FILE_BYTES ||
+      file.type === 'image/svg+xml' ||
+      (file.type && !ALLOWED_IMAGE_MIME.has(file.type.toLowerCase())) ||
+      (!file.type && !ALLOWED_IMAGE_EXT.test(file.name))
+    ) {
       setErrorMsg(t.errorFormat)
       return
     }
+
+    // Verify real binary magic bytes (reject spoofed extensions, HTML, SVG, scripts)
+    try {
+      const header = new Uint8Array(await file.slice(0, 12).arrayBuffer())
+      const isJpeg = header[0] === 0xff && header[1] === 0xd8 && header[2] === 0xff
+      const isPng =
+        header[0] === 0x89 && header[1] === 0x50 && header[2] === 0x4e && header[3] === 0x47
+      const isWebp =
+        header[0] === 0x52 &&
+        header[1] === 0x49 &&
+        header[2] === 0x46 &&
+        header[3] === 0x46 &&
+        header[8] === 0x57 &&
+        header[9] === 0x45 &&
+        header[10] === 0x42 &&
+        header[11] === 0x50
+      const isIsoBmff =
+        header[4] === 0x66 && header[5] === 0x74 && header[6] === 0x79 && header[7] === 0x70
+
+      if (!isJpeg && !isPng && !isWebp && !isIsoBmff) {
+        setErrorMsg(t.errorFormat)
+        return
+      }
+    } catch {
+      setErrorMsg(t.errorFormat)
+      return
+    }
+
     setErrorMsg(null)
 
     const url = URL.createObjectURL(file)
@@ -485,6 +673,7 @@ export function PosterGenerator() {
       }
       photoUrlRef.current = url
       photoRef.current = img
+      setPhotoSize({ width: img.naturalWidth, height: img.naturalHeight })
       setZoom(1.15)
       setRotation(0)
       setOffset({ x: 0, y: 0 })
@@ -499,7 +688,7 @@ export function PosterGenerator() {
 
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0] ?? null
-    loadFile(file)
+    void loadFile(file)
     event.target.value = ''
   }
 
@@ -603,27 +792,123 @@ export function PosterGenerator() {
     setOffset({ x: 0, y: 0 })
   }
 
-  function getCanvasBlob(): Promise<Blob | null> {
+  function getCanvasBlob(mimeType: 'image/png' | 'image/jpeg' = 'image/png'): Promise<Blob | null> {
     return new Promise((resolve) => {
-      canvasRef.current?.toBlob((blob) => resolve(blob), 'image/png', 1)
+      canvasRef.current?.toBlob(
+        (blob) => resolve(blob),
+        mimeType,
+        mimeType === 'image/jpeg' ? 0.96 : 1,
+      )
     })
   }
 
-  async function triggerDownload(blob: Blob) {
+  function triggerDownload(blob: Blob, filename: string) {
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.download = 'appel-2027-jy-serai-espace-layene.png'
+    link.download = filename
     document.body.appendChild(link)
     link.click()
     link.remove()
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500)
+  }
+
+  function openGalleryPreviewModal(blob: Blob) {
+    galleryBlobRef.current = blob
+    const nextUrl = URL.createObjectURL(blob)
+    setGalleryPreviewUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev)
+      return nextUrl
+    })
+  }
+
+  async function shareImageToGallery(file: File): Promise<'shared' | 'cancelled' | 'unsupported'> {
+    if (typeof navigator === 'undefined' || typeof navigator.share !== 'function') {
+      return 'unsupported'
+    }
+    try {
+      if (typeof navigator.canShare === 'function' && !navigator.canShare({ files: [file] })) {
+        return 'unsupported'
+      }
+      // Passing ONLY `files` (without text/url) instructs iOS/iPadOS to present
+      // "Enregistrer l'image" directly into the Photos library.
+      await navigator.share({ files: [file] })
+      return 'shared'
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        return 'cancelled'
+      }
+      return 'unsupported'
+    }
   }
 
   async function handleDownload() {
-    const blob = await getCanvasBlob()
+    // 1. iPhone / iPad (Safari, Chrome iOS, etc.):
+    //    <a download> saves to Apple Files instead of Photos, so invoke native
+    //    file share sheet (which offers "Enregistrer l'image" directly to Photos),
+    //    falling back to a long-pressable full-res <img> modal if unsupported.
+    if (isIOS) {
+      let file: File | null =
+        preparedJpgRef.current && preparedJpgRef.current.key === currentRenderKey
+          ? preparedJpgRef.current.file
+          : null
+
+      if (!file) {
+        const blob = await getCanvasBlob('image/jpeg')
+        if (!blob) return
+        file = new File([blob], 'appel-2027-jy-serai-espace-layene.jpg', {
+          type: 'image/jpeg',
+        })
+      }
+
+      const outcome = await shareImageToGallery(file)
+      if (outcome === 'shared') {
+        setDownloaded(true)
+        return
+      }
+      if (outcome === 'cancelled') {
+        return
+      }
+      openGalleryPreviewModal(file)
+      return
+    }
+
+    // 2. Android phone / tablet (and other touch tablets):
+    //    Standard browsers index downloaded JPG directly into the Gallery / Google Photos.
+    //    Inside social in-app WebViews where <a download> is blocked, prefer native share / modal.
+    if (isMobileOrTablet) {
+      const cached =
+        preparedJpgRef.current && preparedJpgRef.current.key === currentRenderKey
+          ? preparedJpgRef.current.file
+          : null
+      const blob: Blob | null = cached ?? (await getCanvasBlob('image/jpeg'))
+      if (!blob) return
+
+      if (deviceInfo.isInAppBrowser) {
+        const file =
+          cached ??
+          new File([blob], 'appel-2027-jy-serai-espace-layene.jpg', {
+            type: 'image/jpeg',
+          })
+        const outcome = await shareImageToGallery(file)
+        if (outcome === 'shared') {
+          setDownloaded(true)
+          return
+        }
+        if (outcome === 'cancelled') return
+        openGalleryPreviewModal(blob)
+        return
+      }
+
+      triggerDownload(blob, 'appel-2027-jy-serai-espace-layene.jpg')
+      setDownloaded(true)
+      return
+    }
+
+    // 3. Desktop: lossless PNG direct download
+    const blob = await getCanvasBlob('image/png')
     if (!blob) return
-    await triggerDownload(blob)
+    triggerDownload(blob, 'appel-2027-jy-serai-espace-layene.png')
     setDownloaded(true)
   }
 
@@ -692,7 +977,7 @@ export function PosterGenerator() {
               onDrop={(e) => {
                 e.preventDefault()
                 setIsDragOver(false)
-                loadFile(e.dataTransfer.files?.[0] ?? null)
+                void loadFile(e.dataTransfer.files?.[0] ?? null)
               }}
             >
               <canvas
@@ -878,9 +1163,23 @@ export function PosterGenerator() {
                     ) : (
                       <Download size={17} aria-hidden="true" />
                     )}
-                    <span>{downloaded ? t.downloadedLabel : t.downloadLabel}</span>
+                    <span>
+                      {downloaded
+                        ? isMobileOrTablet
+                          ? t.savedToGalleryLabel
+                          : t.downloadedLabel
+                        : isMobileOrTablet
+                          ? t.downloadGalleryLabel
+                          : t.downloadLabel}
+                    </span>
                   </button>
                 </div>
+
+                {isMobileOrTablet ? (
+                  <p className="poster-gallery-hint">
+                    {isIOS ? t.iosGalleryHint : t.androidGalleryHint}
+                  </p>
+                ) : null}
 
                 <p className="poster-privacy">
                   <Lock size={13} aria-hidden="true" />
@@ -919,9 +1218,76 @@ export function PosterGenerator() {
           ) : (
             <Download size={17} aria-hidden="true" />
           )}
-          <span>{downloaded ? t.downloadedLabel : t.downloadShort}</span>
+          <span>
+            {downloaded
+              ? isMobileOrTablet
+                ? t.savedToGalleryLabel
+                : t.downloadedLabel
+              : isMobileOrTablet
+                ? t.downloadGalleryShort
+                : t.downloadShort}
+          </span>
         </button>
       </div>
+
+      {galleryPreviewUrl && typeof document !== 'undefined'
+        ? createPortal(
+            <div
+              className="poster-gallery-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-label={t.galleryModalTitle}
+              onClick={closeGalleryModal}
+            >
+              <div
+                className="poster-gallery-modal-card"
+                dir={isArabic ? 'rtl' : 'ltr'}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="poster-gallery-modal-head">
+                  <h2>{t.galleryModalTitle}</h2>
+                  <button
+                    type="button"
+                    className="poster-gallery-modal-close"
+                    onClick={closeGalleryModal}
+                    aria-label={t.galleryModalClose}
+                  >
+                    <X size={18} aria-hidden="true" />
+                  </button>
+                </div>
+
+                <p className="poster-gallery-modal-hint">{t.galleryModalHint}</p>
+
+                <div className="poster-gallery-modal-preview">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={galleryPreviewUrl}
+                    alt={t.title}
+                    className="poster-gallery-modal-img"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  className="poster-tool-btn poster-gallery-modal-fallback"
+                  onClick={() => {
+                    if (galleryBlobRef.current) {
+                      triggerDownload(
+                        galleryBlobRef.current,
+                        'appel-2027-jy-serai-espace-layene.jpg',
+                      )
+                      setDownloaded(true)
+                    }
+                  }}
+                >
+                  <Download size={15} aria-hidden="true" />
+                  <span>{t.galleryModalFallbackBtn}</span>
+                </button>
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
     </div>
   )
 }

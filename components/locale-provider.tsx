@@ -24,14 +24,17 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<SiteLocale>('FR')
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY)
-      if (isValidLocale(saved)) {
-        setLocale(saved)
+    const raf = window.requestAnimationFrame(() => {
+      try {
+        const saved = window.localStorage.getItem(STORAGE_KEY)
+        if (isValidLocale(saved)) {
+          setLocale(saved)
+        }
+      } catch {
+        // Ignore storage access failures in restricted browsing modes.
       }
-    } catch {
-      // Ignore storage access failures in restricted browsing modes.
-    }
+    })
+    return () => window.cancelAnimationFrame(raf)
   }, [])
 
   useEffect(() => {

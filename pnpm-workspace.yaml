@@ -3,3 +3,6 @@ pmOnFail: ignore
 minimumReleaseAgeExclude:
   - '@next/*'
   - next
+
+overrides:
+  'semver@>=6.0.0 <6.3.2': '>=6.3.2'

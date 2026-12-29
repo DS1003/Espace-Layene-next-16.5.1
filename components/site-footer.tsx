@@ -24,7 +24,7 @@ type FooterCopy = {
 
 const footerCopy: Record<SiteLocale, FooterCopy> = {
   FR: {
-    tagline: 'Préserver la mémoire. Transmettre l’héritage. Rassembler les générations.',
+    tagline: 'Une vitrine du Mahdi et du Messie (PSE). Préserver la mémoire, transmettre l’héritage.',
     columns: [
       {
         title: 'Explorer',
@@ -40,7 +40,6 @@ const footerCopy: Record<SiteLocale, FooterCopy> = {
         links: [
           { label: 'Horaires de prière', href: '/horaires-priere' },
           { label: 'Calcul de la Zakat', href: '/zakat' },
-          { label: 'Biographie du Khalif', href: '/biographie-khalif' },
           { label: 'Lieux & Personnages', href: '/lieux-personnages' },
         ],
       },
@@ -56,7 +55,7 @@ const footerCopy: Record<SiteLocale, FooterCopy> = {
     backToTop: 'Retour en haut',
   },
   AR: {
-    tagline: 'نحفظ الذاكرة. ننقل الإرث. نجمع الأجيال.',
+    tagline: 'نافذة على المهدي والمسيح عليهما السلام. نحفظ الذاكرة وننقل الإرث.',
     columns: [
       {
         title: 'استكشف',
@@ -72,7 +71,6 @@ const footerCopy: Record<SiteLocale, FooterCopy> = {
         links: [
           { label: 'مواقيت الصلاة', href: '/horaires-priere' },
           { label: 'حساب الزكاة', href: '/zakat' },
-          { label: 'سيرة الخليفة', href: '/biographie-khalif' },
           { label: 'الأماكن والشخصيات', href: '/lieux-personnages' },
         ],
       },
@@ -88,7 +86,7 @@ const footerCopy: Record<SiteLocale, FooterCopy> = {
     backToTop: 'العودة إلى الأعلى',
   },
   WO: {
-    tagline: 'Aar xel mi. Jottali cosaan. Dajale ati ñépp.',
+    tagline: 'Nataalu Al Mahdi ak Al Massih (PSE). Aar xel mi, jottali cosaan.',
     columns: [
       {
         title: 'Seetal',
@@ -104,7 +102,6 @@ const footerCopy: Record<SiteLocale, FooterCopy> = {
         links: [
           { label: 'Waxtuy julli', href: '/horaires-priere' },
           { label: 'Sàkku Zakat', href: '/zakat' },
-          { label: 'Dundu Khalif', href: '/biographie-khalif' },
           { label: 'Béréb ak Kilifa yi', href: '/lieux-personnages' },
         ],
       },

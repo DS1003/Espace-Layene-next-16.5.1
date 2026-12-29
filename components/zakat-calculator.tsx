@@ -488,6 +488,17 @@ export function ZakatCalculator() {
 
       <main id="main-content" className="structured-main">
         <section className="structured-hero zakat-hero">
+          <div className="mahdi-hero-bg" aria-hidden="true">
+            <Image
+              src="/images/bg-horaires-mosquee.jpg"
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="mahdi-hero-bg-img"
+              style={{ objectPosition: 'center 42%' }}
+            />
+          </div>
           <div className="zakat-hero-watermark" aria-hidden="true">
             <Image
               src="/images/pattern-logo-layene.png"
@@ -505,18 +516,22 @@ export function ZakatCalculator() {
               </span>
               <span aria-current="page">{t.breadcrumbCurrent}</span>
             </nav>
-            <div className="zakat-hero-eyebrow-row">
-              <p className="eyebrow">
-                <span />
-                {t.eyebrow}
-              </p>
-              <span className="zakat-method-pill">
-                <ShieldCheck size={14} aria-hidden="true" />
-                {t.methodBadge}
-              </span>
+            <div className="zakat-hero-grid">
+              <div>
+                <p className="eyebrow">
+                  <span />
+                  {t.eyebrow}
+                </p>
+                <h1>{t.title}</h1>
+                <p className="structured-intro">{t.intro}</p>
+              </div>
+              <div className="zakat-hero-badge-wrap">
+                <span className="zakat-method-pill">
+                  <ShieldCheck size={14} aria-hidden="true" />
+                  <span>{t.methodBadge}</span>
+                </span>
+              </div>
             </div>
-            <h1>{t.title}</h1>
-            <p className="structured-intro">{t.intro}</p>
           </div>
         </section>
 

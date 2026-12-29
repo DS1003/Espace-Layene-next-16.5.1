@@ -45,7 +45,7 @@ const slidesByLocale: Record<
         id: 'transmission',
         image: '/images/hero-mosquee-cotiere.png',
         objectPosition: 'center 48%',
-        eyebrow: 'Une mémoire vivante, un héritage à transmettre',
+        eyebrow: 'Espace Layène · Une vitrine du Mahdi et du Messie (PSE)',
         title: 'La transmission,\nau cœur de notre histoire.',
         intro:
           'Espace Layène rassemble, préserve et partage les ressources de la communauté — pour que chaque génération puisse découvrir un héritage vivant.',
