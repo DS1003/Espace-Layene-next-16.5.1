@@ -20,7 +20,7 @@ import TextLoop from '@/components/TextLoop'
 
 const copy = {
   FR: {
-    eyebrow: 'Une mémoire vivante, un héritage à transmettre',
+    eyebrow: 'Espace Layène · Une vitrine du Mahdi et du Messie (PSE)',
     title: 'La transmission,\nau cœur de notre histoire.',
     intro: 'Espace Layène rassemble, préserve et partage les ressources de la communauté — pour que chaque génération puisse découvrir un héritage vivant.',
     explore: 'Découvrir Espace Layène',
@@ -28,9 +28,9 @@ const copy = {
     sectionLabel: 'ESPACE LAYÈNE · NOTRE RAISON D’ÊTRE',
     brandBadge: 'Espace Layène',
     sectionTitle: 'Espace Layène,\nla mémoire vivante de l’Appel.',
-    sectionBody: 'Pensé comme une vitrine du Mahdi et du Messie (PSL), Espace Layène rassemble en un même lieu les enseignements de Seydina Limamou Lahi al Mahdi (PSL), la mémoire des Khalifs, la bibliothèque numérique et les repères quotidiens de la communauté.',
+    sectionBody: 'Pensé comme une vitrine du Mahdi et du Messie (PSE), Espace Layène rassemble en un même lieu les enseignements de Seydina Limamou Lahi al Mahdi (PSL), la mémoire des Khalifs, la bibliothèque numérique et les repères quotidiens de la communauté.',
     posterAlt: 'Jeune fidèle layène vêtue de blanc devant une coupole de mosquée sous un ciel bleu — Espace Layène.',
-    missionCaptionEyebrow: 'VITRINE DU MAHDI (PSL)',
+    missionCaptionEyebrow: 'VITRINE DU MAHDI ET DU MESSIE (PSE)',
     missionCaption: 'Espace Layène',
     principles: [
       ['01', 'Préserver la mémoire', 'Archives, sermons, poésies et témoignages de la communauté réunis dans une bibliothèque numérique durable et sourcée.'],

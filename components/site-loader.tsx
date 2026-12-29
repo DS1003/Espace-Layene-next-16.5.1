@@ -20,15 +20,15 @@ const STROKE_EASE = [0.22, 1, 0.36, 1] as const
 const copy: Record<SiteLocale, { loadingLabel: string; motto: string }> = {
   FR: {
     loadingLabel: 'Chargement d’Espace Layène',
-    motto: 'الذاكرة · MÉMOIRE · JOTTALI',
+    motto: 'Une vitrine du Mahdi et du Messie (PSE)',
   },
   AR: {
     loadingLabel: 'جاري تحميل فضاء لايين',
-    motto: 'الذاكرة · MÉMOIRE · JOTTALI',
+    motto: 'نافذة على المهدي والمسيح عليهما السلام',
   },
   WO: {
     loadingLabel: 'Espace Layène ngi ubbiku',
-    motto: 'الذاكرة · MÉMOIRE · JOTTALI',
+    motto: 'Nataalu Al Mahdi ak Al Massih (PSE)',
   },
 }
 

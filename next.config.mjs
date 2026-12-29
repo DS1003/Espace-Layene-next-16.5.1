@@ -4,8 +4,10 @@ const cspDirectives = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isProd ? '' : " 'unsafe-eval'"}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self' data:",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' https://music.wixstatic.com",
+  "font-src 'self' data: blob:",
+  "worker-src 'self' blob:",
   "connect-src 'self' https://vitals.vercel-insights.com",
   "object-src 'none'",
   "base-uri 'self'",
@@ -14,9 +16,16 @@ const cspDirectives = [
   ...(isProd ? ['upgrade-insecure-requests'] : []),
 ]
 
+const noStoreHeaders = [
+  { key: 'Cache-Control', value: 'no-store, no-cache, must-revalidate, private' },
+  { key: 'Pragma', value: 'no-cache' },
+  { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+]
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  productionBrowserSourceMaps: false,
   experimental: {
     agentUpgrade: 'security',
   },
@@ -32,11 +41,35 @@ const nextConfig = {
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
+          { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+          { key: 'X-DNS-Prefetch-Control', value: 'off' },
+          { key: 'X-Permitted-Cross-Domain-Policies', value: 'none' },
+          ...(isProd
+            ? [{ key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' }]
+            : []),
           {
             key: 'Permissions-Policy',
             value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
           },
+        ],
+      },
+      {
+        source: '/admin/:path*',
+        headers: noStoreHeaders,
+      },
+      {
+        source: '/api/admin/:path*',
+        headers: noStoreHeaders,
+      },
+      {
+        source: '/api/contact',
+        headers: noStoreHeaders,
+      },
+      {
+        source: '/docs/:path*',
+        headers: [
+          { key: 'Content-Disposition', value: 'inline' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
         ],
       },
     ]

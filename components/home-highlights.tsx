@@ -29,7 +29,7 @@ const content: Record<SiteLocale, { eyebrow: string; title: string; intro: strin
     items: [
       { number: '01', tag: 'Outil pratique', title: 'Calcul de la Zakat', description: 'Des repères pour mieux comprendre la Zakat et les principes de son calcul.', action: 'Consulter la rubrique', href: '/zakat', icon: Calculator },
       { number: '02', tag: 'Repère quotidien', title: 'Horaires de prière', description: 'Retrouvez les informations et ressources consacrées aux horaires de prière.', action: 'Voir les repères', href: '/horaires-priere', icon: Clock3 },
-      { number: '03', tag: 'Patrimoine', title: 'Biographie du Khalif', description: 'Un espace dédié à la biographie et à la transmission de son héritage.', action: 'Découvrir son parcours', href: '/biographie-khalif', icon: BookOpen },
+      { number: '03', tag: 'Patrimoine', title: 'Les Khalifs généraux', description: 'Retrouvez la lignée complète et les biographies des Khalifs généraux depuis 1909.', action: 'Explorer la lignée', href: '/lieux-personnages/khalifs', icon: BookOpen },
     ],
   },
   AR: {
@@ -39,7 +39,7 @@ const content: Record<SiteLocale, { eyebrow: string; title: string; intro: strin
     items: [
       { number: '01', tag: 'أداة عملية', title: 'حساب الزكاة', description: 'معلومات تساعد على فهم الزكاة ومبادئ حسابها.', action: 'اطّلع على القسم', href: '/zakat', icon: Calculator },
       { number: '02', tag: 'مواقيت يومية', title: 'وقت الصلاة', description: 'معلومات وموارد مخصّصة لمواقيت الصلاة.', action: 'اكتشف المواقيت', href: '/horaires-priere', icon: Clock3 },
-      { number: '03', tag: 'سيرة وإرث', title: 'سيرة الخليفة', description: 'فضاء مخصّص للسيرة ونقل الإرث.', action: 'اكتشف المسيرة', href: '/biographie-khalif', icon: BookOpen },
+      { number: '03', tag: 'سيرة وإرث', title: 'الخلفاء العامّون', description: 'اكتشفوا سلسلة وسير الخلفاء العامين للجماعة منذ عام 1909.', action: 'تصفّح السير', href: '/lieux-personnages/khalifs', icon: BookOpen },
     ],
   },
   WO: {
@@ -49,7 +49,7 @@ const content: Record<SiteLocale, { eyebrow: string; title: string; intro: strin
     items: [
       { number: '01', tag: 'Jumtukaay', title: 'Sàkku Zakat', description: 'Jumtukaay yu tax nga gëna xam Zakat ak ni ñuy ko waññe.', action: 'Seetal sàrtin bi', href: '/zakat', icon: Calculator },
       { number: '02', tag: 'Waxtu bés bi', title: 'Waxtuy julli', description: 'Xibaar ak jumtukaay yu aju ci waxtuy julli.', action: 'Seetal waxtu yi', href: '/horaires-priere', icon: Clock3 },
-      { number: '03', tag: 'Cosaan', title: 'Dundu Khalif', description: 'Barab bu aju ci dundu Khalif ak cosaan wi mu jottali.', action: 'Xam dundu Khalif', href: '/biographie-khalif', icon: BookOpen },
+      { number: '03', tag: 'Cosaan', title: 'Khalif général yi', description: 'Seetal njabootug ak dundu Khalif général yi dale ci 1909 ba tey.', action: 'Xam dundu Khalif yi', href: '/lieux-personnages/khalifs', icon: BookOpen },
     ],
   },
 }

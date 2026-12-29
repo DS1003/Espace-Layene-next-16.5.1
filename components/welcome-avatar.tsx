@@ -3,13 +3,14 @@
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLocale } from '@/components/locale-provider'
 import { LOADER_DONE_EVENT } from '@/components/site-loader'
 import type { SiteLocale } from '@/components/site-architecture'
 
 const GREETING = 'Laye Laye, Laye Makhtar !'
 const AVATAR_NAME = 'Samba Laye'
+const AUTO_COMPACT_DELAY_MS = 3200
 
 const labels: Record<SiteLocale, { region: string; show: string; hide: string; replay: string; avatar: string }> = {
   FR: {
@@ -37,7 +38,8 @@ const labels: Record<SiteLocale, { region: string; show: string; hide: string; r
 
 /**
  * Welcoming Layène character with a single speech bubble greeting: "Laye Laye, Laye Makhtar !".
- * Clicking the character toggles the bubble; clicking the bubble replays the greeting.
+ * Appears full-size on arrival, then smoothly compacts after ~3s to free visual space.
+ * Clicking the character expands/collapses it; clicking the bubble replays the greeting.
  */
 export function WelcomeAvatar() {
   const { locale } = useLocale()
@@ -48,17 +50,39 @@ export function WelcomeAvatar() {
 
   const [ready, setReady] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
+  const [isCompact, setIsCompact] = useState(false)
+  const [isHovered, setIsHovered] = useState(false)
   const [hop, setHop] = useState(0)
+  const collapseTimerRef = useRef<number | null>(null)
+
+  const clearCollapseTimer = useCallback(() => {
+    if (collapseTimerRef.current !== null) {
+      window.clearTimeout(collapseTimerRef.current)
+      collapseTimerRef.current = null
+    }
+  }, [])
+
+  const scheduleAutoCompact = useCallback(() => {
+    clearCollapseTimer()
+    collapseTimerRef.current = window.setTimeout(() => {
+      setIsOpen(false)
+      setIsCompact(true)
+      collapseTimerRef.current = null
+    }, AUTO_COMPACT_DELAY_MS)
+  }, [clearCollapseTimer])
 
   useEffect(() => {
-    setReady(true)
+    const raf = window.requestAnimationFrame(() => setReady(true))
     let opened = false
     let timer: number | undefined
 
     const openGreeting = (delay = 380) => {
       if (opened) return
       opened = true
-      timer = window.setTimeout(() => setIsOpen(true), delay)
+      timer = window.setTimeout(() => {
+        setIsCompact(false)
+        setIsOpen(true)
+      }, delay)
     }
 
     const onLoaderDone = () => openGreeting(360)
@@ -66,16 +90,35 @@ export function WelcomeAvatar() {
     const fallback = window.setTimeout(() => openGreeting(0), 2800)
 
     return () => {
+      window.cancelAnimationFrame(raf)
       window.removeEventListener(LOADER_DONE_EVENT, onLoaderDone)
       window.clearTimeout(fallback)
       if (timer) window.clearTimeout(timer)
+      clearCollapseTimer()
     }
-  }, [])
+  }, [clearCollapseTimer])
+
+  // Auto-compact Samba Laye and hide bubble ~3.2s after opening, paused while hovered.
+  useEffect(() => {
+    if (!isOpen || isHovered) {
+      clearCollapseTimer()
+      return
+    }
+    scheduleAutoCompact()
+    return clearCollapseTimer
+  }, [isOpen, isHovered, hop, clearCollapseTimer, scheduleAutoCompact])
 
   if (!ready || pathname === '/jy-serai') return null
 
   function toggleBubble() {
-    setIsOpen((open) => !open)
+    clearCollapseTimer()
+    if (isOpen) {
+      setIsOpen(false)
+      setIsCompact(true)
+    } else {
+      setIsCompact(false)
+      setIsOpen(true)
+    }
     setHop((h) => h + 1)
   }
 
@@ -85,10 +128,12 @@ export function WelcomeAvatar() {
 
   return (
     <aside
-      className="welcome-avatar-dock"
+      className={`welcome-avatar-dock ${isCompact ? 'is-compact' : ''}`}
       lang={locale.toLowerCase()}
       dir={isArabic ? 'rtl' : 'ltr'}
       aria-label={t.region}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
       <div className="welcome-avatar-stage">
         <AnimatePresence>
@@ -101,7 +146,7 @@ export function WelcomeAvatar() {
               aria-label={t.replay}
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.6, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.7, y: 8 }}
+              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.72, y: 6 }}
               transition={{ type: 'spring', stiffness: 420, damping: 26 }}
             >
               <motion.span
@@ -126,7 +171,7 @@ export function WelcomeAvatar() {
         >
           <motion.span
             className="welcome-avatar-float"
-            animate={prefersReduced ? undefined : { y: [0, -4, 0] }}
+            animate={prefersReduced ? undefined : { y: isCompact ? [0, -2.5, 0] : [0, -4, 0] }}
             transition={prefersReduced ? undefined : { duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
           >
             <motion.span
@@ -149,7 +194,19 @@ export function WelcomeAvatar() {
               />
             </motion.span>
           </motion.span>
-          <span className="welcome-avatar-name">{AVATAR_NAME}</span>
+          <motion.span
+            className="welcome-avatar-name"
+            initial={false}
+            animate={
+              isCompact
+                ? { opacity: 0, height: 0, marginTop: 0, y: 4 }
+                : { opacity: 1, height: 'auto', marginTop: 4, y: 0 }
+            }
+            transition={{ duration: prefersReduced ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+            aria-hidden={isCompact}
+          >
+            {AVATAR_NAME}
+          </motion.span>
         </button>
       </div>
     </aside>

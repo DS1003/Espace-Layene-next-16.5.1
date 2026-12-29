@@ -23,7 +23,6 @@ export const siteArchitecture: SitePageNode[] = [
     children: [
       { slug: 'zakat', label: text('Calcul de la Zakat', 'حساب الزكاة', 'Sàkku Zakat') },
       { slug: 'horaires-priere', label: text('Horaires de prière', 'مواقيت الصلاة', 'Waxtuy julli') },
-      { slug: 'biographie-khalif', label: text('Biographie du Khalif', 'سيرة الخليفة', 'Dundu Khalif') },
     ],
   },
   { slug: 'a-propos', label: text('À-propos', 'من نحن', 'Ci sunu mbir') },
@@ -55,9 +54,26 @@ export const siteArchitecture: SitePageNode[] = [
     label: text('Poésies', 'القصائد', 'Taalif yi'),
     children: [
       { slug: 'diwanes-poetes', label: text('Diwanes des poètes layènes', 'دواوين الشعراء اللايينيين', 'Diwaan yu taalifkat Layen yi') },
+      { slug: 'libasse-niang', label: text('Diwane de Libasse Niang', 'ديوان لباس نيانغ', 'Diwaanu Libasse Niang') },
+      { slug: 'imam-sakhir-gaye', label: text('Diwane d’Imam Sakhir Gaye', 'ديوان الإمام صخير غاي', 'Diwaanu Imam Sakhir Gaye') },
+      { slug: 'mamadou-l-ndir', label: text('Diwane de Mamadou L. Ndir', 'ديوان مامادو ندير', 'Diwaanu Mamadou L. Ndir') },
+      { slug: 'serigne-ablaye', label: text('Diwane de Serigne Ablaye', 'ديوان سيرين أبلاي', 'Diwaanu Serigne Ablaye') },
+      { slug: 'cheikh-mbacke-laye', label: text('Diwane de Cheikh Mbacké Laye', 'ديوان الشيخ مباكي لاي', 'Diwaanu Cheikh Mbacké Laye') },
+      { slug: 'mamadou-bara-samb-laye', label: text('Diwane de Mamadou Bara Samb', 'ديوان مامادو بارا صامب', 'Diwaanu Mamadou Bara Samb') },
+      { slug: 'saliou-hane-laye', label: text('Diwane de Saliou Hane Laye', 'ديوان ساليو هان لاي', 'Diwaanu Saliou Hane Laye') },
+      { slug: 'assane-sylla', label: text('Poème du Pr. Assane Sylla', 'قصيدة الأستاذ أسان سيلا', 'Taalif bu Pr. Assane Sylla') },
     ],
   },
-  { slug: 'actualite', label: text('Actualité', 'الأخبار', 'Xibaar yi') },
+  {
+    slug: 'actualite',
+    label: text('Actualité', 'الأخبار', 'Xibaar yi'),
+    children: [
+      { slug: 'appel', label: text('Appel', 'النداء', 'Woote bi') },
+      { slug: 'gamou', label: text('Gamou', 'المولد النبوي', 'Gàmmu') },
+      { slug: 'niane', label: text('Niane', 'الدعاء والذكر', 'Ñaan') },
+      { slug: 'federation', label: text('Fédération', 'الفيدرالية', 'Fédération') },
+    ],
+  },
   {
     slug: 'lieux-personnages',
     label: text('Lieux & Personnages', 'الأماكن والشخصيات', 'Barab ak nit ñi'),
@@ -95,11 +111,18 @@ export function getNodeHref(node: SitePageNode, parentPath: string[] = []) {
   return getPageHref(node.slug ? [...parentPath, node.slug] : parentPath)
 }
 
-const DEDICATED_ROUTES = new Set(['zakat', 'horaires-priere', 'a-propos'])
+const DEDICATED_ROUTES = new Set(['zakat', 'horaires-priere', 'a-propos', 'actualite', 'contact'])
 
 export function getStaticSiteParams() {
   return Array.from(pageRoutes.values())
-    .filter((route) => route.path.length > 0 && !DEDICATED_ROUTES.has(route.path.join('/')))
+    .filter((route) => {
+      const joined = route.path.join('/')
+      return (
+        route.path.length > 0 &&
+        !DEDICATED_ROUTES.has(joined) &&
+        !joined.startsWith('actualite/')
+      )
+    })
     .map((route) => ({ slug: route.path }))
 }
 
@@ -153,7 +176,7 @@ export const siteNavigationCopy: Record<SiteLocale, {
   logoAlt: string
 }> = {
   FR: {
-    announcement: 'Une plateforme au service de la mémoire et de la transmission',
+    announcement: 'Espace Layène — Une vitrine du Mahdi et du Messie (PSE)',
     label: 'Navigation principale',
     overview: 'Vue d’ensemble',
     contact: 'Contact',
@@ -164,7 +187,7 @@ export const siteNavigationCopy: Record<SiteLocale, {
     logoAlt: 'Logo Espace Layène',
   },
   AR: {
-    announcement: 'منصة لخدمة الذاكرة ونقل الإرث',
+    announcement: 'فضاء لايين — نافذة على المهدي والمسيح عليهما السلام',
     label: 'التنقل الرئيسي',
     overview: 'نظرة عامة',
     contact: 'اتصل بنا',
@@ -175,7 +198,7 @@ export const siteNavigationCopy: Record<SiteLocale, {
     logoAlt: 'شعار فضاء لايين',
   },
   WO: {
-    announcement: 'Jumtukaay bu taxawu xel ak jottali',
+    announcement: 'Espace Layène — Nataalu Al Mahdi ak Al Massih (PSE)',
     label: 'Toppatoo bu mag',
     overview: 'Xët wi',
     contact: 'Jokkondoo',

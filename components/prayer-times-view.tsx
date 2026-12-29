@@ -16,6 +16,7 @@ import Sunrise from 'reicon-react/icons/Sunrise'
 import Sunset from 'reicon-react/icons/Sunset'
 import { useEffect, useState } from 'react'
 import { useLocale } from '@/components/locale-provider'
+import { usePrayerSchedule } from '@/components/prayer-schedule-provider'
 import {
   PRAYER_CITY_EVENT,
   PRAYER_CITY_STORAGE_KEY,
@@ -108,7 +109,7 @@ const prayerCopy: Record<SiteLocale, PrayerCopy> = {
     quoteAuthor: 'Seydina Limamou Lahi al Mahdi (PSL)',
     noteTitle: 'Précision et usage local',
     noteBody:
-      'Pour Yoff, Tisbar (15:00) et Takussan (17:30) suivent l’horaire habituel de la Grande Mosquée Layène. Les autres horaires sont calculés astronomiquement (rite malikite pour le Takussan) : référez-vous à l’appel local en cas de léger décalage.',
+      'Pour Yoff, les horaires affichés suivent la fiche officielle de la Grande Mosquée Layène (15 Ndeyi Koor 1448 · 25 décembre 2026) : Suba 06:49 (Salatou 06:34), Tisbar 15:00 (Appel 14:30), Takussan 17:30 (Appel 17:20), Timis 19:01 (Appel 18:56) et Guéé 20:03 (Appel 19:56). Les autres localités sont calculées astronomiquement (rite malikite pour le Takussan).',
   },
   AR: {
     breadcrumbHome: 'الرئيسية',
@@ -149,7 +150,7 @@ const prayerCopy: Record<SiteLocale, PrayerCopy> = {
     quoteAuthor: 'سيدنا الإمام المهدي (عليه السلام)',
     noteTitle: 'الدقة والاعتماد المحلي',
     noteBody:
-      'في يوف يُعتمد التوقيت الثابت لصلاة الظهر (15:00) والعصر (17:30) في الجامع الكبير اللاييني. وتُحسب بقية المواقيت فلكياً وفق المذهب المالكي لصلاة العصر، مع مراعاة أذان المسجد المحلي.',
+      'في يوف تُعتمد المواعيد الرسمية للجامع الكبير اللاييني (15 Ndeyi Koor 1448 · 25 ديسمبر 2026): الفجر 06:49، الظهر 15:00، العصر 17:30، المغرب 19:01، والعشاء 20:03. وتُحسب بقية المدن فلكياً وفق المذهب المالكي لصلاة العصر.',
   },
   WO: {
     breadcrumbHome: 'Dalal',
@@ -190,7 +191,7 @@ const prayerCopy: Record<SiteLocale, PrayerCopy> = {
     quoteAuthor: 'Seydina Limamou Lahi al Mahdi (PSL)',
     noteTitle: 'Seetlu ci jàkka yi',
     noteBody:
-      'Ci Yoff, Tisbar (15:00) ak Takussan (17:30) dañuy topp waxtuy Jàkka ju mag Layène. Yeneen waxtu yi dañu ko waññi ci xam-xamu asamaan : toppal noddu jàkka yi ci sa gox su amee lu wuute.',
+      'Ci Yoff, waxtu yi dañuy topp këyit bu bees bu Jàkka ju mag Layène (15 Ndeyi Koor 1448 · 25 décembre 2026) : Suba 06:49 (Salatou 06:34), Tisbar 15:00 (Appel 14:30), Takussan 17:30 (Appel 17:20), Timis 19:01 (Appel 18:56) ak Guéé 20:03 (Appel 19:56). Yeneen dëkk yi dañu leen waññi ci xam-xamu asamaan.',
   },
 }
 
@@ -277,6 +278,7 @@ function getPrayerIntervalProgress(
  */
 export function PrayerTimesView() {
   const { locale } = useLocale()
+  const schedule = usePrayerSchedule()
   const t = prayerCopy[locale]
   const isArabic = locale === 'AR'
 
@@ -286,14 +288,17 @@ export function PrayerTimesView() {
   const [now, setNow] = useState<Date | null>(null)
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(PRAYER_CITY_STORAGE_KEY)
-      if (saved && PRAYER_CITIES.some((c) => c.id === saved)) {
-        setCityId(saved)
+    const raf = window.requestAnimationFrame(() => {
+      try {
+        const saved = window.localStorage.getItem(PRAYER_CITY_STORAGE_KEY)
+        if (saved && PRAYER_CITIES.some((c) => c.id === saved)) {
+          setCityId(saved)
+        }
+      } catch {
+        // Ignore storage access errors.
       }
-    } catch {
-      // Ignore storage access errors.
-    }
+      setNow(new Date())
+    })
 
     const syncCity = (event: Event) => {
       const custom = event as CustomEvent<string>
@@ -303,9 +308,9 @@ export function PrayerTimesView() {
     }
 
     window.addEventListener(PRAYER_CITY_EVENT, syncCity)
-    setNow(new Date())
     const timer = window.setInterval(() => setNow(new Date()), 30000)
     return () => {
+      window.cancelAnimationFrame(raf)
       window.removeEventListener(PRAYER_CITY_EVENT, syncCity)
       window.clearInterval(timer)
     }
@@ -325,12 +330,13 @@ export function PrayerTimesView() {
 
   const baseDate = now
     ? getNowMinutesInTimeZone(now, city.timeZone)
-    : { year: 2026, month: 12, day: 17, minutes: 0 }
+    : { year: 2026, month: 12, day: 25, minutes: 0 }
 
   const viewDate = addDays(baseDate.year, baseDate.month, baseDate.day, dayOffset)
   const times = applyYoffMosqueSchedule(
     city.id,
     computePrayerTimes(city, viewDate.year, viewDate.month, viewDate.day, methodId),
+    schedule,
   )
   const fajrEntry = times.find((item) => item.key === 'fajr')
   const maghribEntry = times.find((item) => item.key === 'maghrib')
@@ -637,7 +643,13 @@ export function PrayerTimesView() {
                 <InfoCircle size={17} className="prayer-note-icon" aria-hidden="true" />
                 <div>
                   <h2>{t.noteTitle}</h2>
-                  <p>{t.noteBody}</p>
+                  <p>
+                    {locale === 'AR'
+                      ? `في يوف تُعتمد المواعيد الرسمية للجامع الكبير اللاييني (${schedule.hijriWolof} · ${schedule.gregorian}): الفجر ${schedule.fajr.time}، الظهر ${schedule.dhuhr.time}، العصر ${schedule.asr.time}، المغرب ${schedule.maghrib.time}، والعشاء ${schedule.isha.time}. وتُحسب بقية المدن فلكياً وفق المذهب المالكي لصلاة العصر.`
+                      : locale === 'WO'
+                        ? `Ci Yoff, waxtu yi dañuy topp këyit bu bees bu Jàkka ju mag Layène (${schedule.hijriWolof} · ${schedule.gregorian}) : Suba ${schedule.fajr.time} (Salatou ${schedule.fajr.call}), Tisbar ${schedule.dhuhr.time} (Appel ${schedule.dhuhr.call}), Takussan ${schedule.asr.time} (Appel ${schedule.asr.call}), Timis ${schedule.maghrib.time} (Appel ${schedule.maghrib.call}) ak Guéé ${schedule.isha.time} (Appel ${schedule.isha.call}). Yeneen dëkk yi dañu leen waññi ci xam-xamu asamaan.`
+                        : `Pour Yoff, les horaires affichés suivent la fiche officielle de la Grande Mosquée Layène (${schedule.hijriWolof} · ${schedule.gregorian}) : Suba ${schedule.fajr.time} (Salatou ${schedule.fajr.call}), Tisbar ${schedule.dhuhr.time} (Appel ${schedule.dhuhr.call}), Takussan ${schedule.asr.time} (Appel ${schedule.asr.call}), Timis ${schedule.maghrib.time} (Appel ${schedule.maghrib.call}) et Guéé ${schedule.isha.time} (Appel ${schedule.isha.call}). Les autres localités sont calculées astronomiquement (rite malikite pour le Takussan).`}
+                  </p>
                 </div>
               </aside>
             </div>

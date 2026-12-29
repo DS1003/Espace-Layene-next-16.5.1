@@ -311,19 +311,69 @@ export function getNowMinutesInTimeZone(date: Date, timeZone: string): {
   }
 }
 
+export type PrayerScheduleSlot = {
+  time: string
+  call: string
+}
+
+export type YoffPrayerSchedule = {
+  cityId: string
+  mosqueLabel: string
+  gregorian: string
+  hijriWolof: string
+  fajr: PrayerScheduleSlot
+  dhuhr: PrayerScheduleSlot
+  asr: PrayerScheduleSlot
+  maghrib: PrayerScheduleSlot
+  isha: PrayerScheduleSlot
+  updatedAt?: string | null
+}
+
+const CLOCK_TIME_RE = /^([01]\d|2[0-3]):([0-5]\d)$/
+
+export function isValidClockTime(value: string): boolean {
+  return CLOCK_TIME_RE.test(value)
+}
+
+export function clockTimeToMinutes(value: string): number {
+  const match = value.match(CLOCK_TIME_RE)
+  if (!match) return 0
+  return Number.parseInt(match[1], 10) * 60 + Number.parseInt(match[2], 10)
+}
+
+export const YOFF_OFFICIAL_SCHEDULE_REF: YoffPrayerSchedule = {
+  cityId: 'yoff',
+  mosqueLabel: 'Grande Mosquée Layène (Yoff)',
+  gregorian: '25 décembre 2026',
+  hijriWolof: '15 Ndeyi Koor 1448',
+  fajr: { time: '06:49', call: '06:34' },
+  dhuhr: { time: '15:00', call: '14:30' },
+  asr: { time: '17:30', call: '17:20' },
+  maghrib: { time: '19:01', call: '18:56' },
+  isha: { time: '20:03', call: '19:56' },
+  updatedAt: null,
+}
+
 /**
- * Applies the official Grande Mosquée Layène (Yoff) fixed jama'ah schedule for Tisbar (15:00) & Takussan (17:30).
+ * Applies the official Grande Mosquée Layène (Yoff) schedule (dynamic DB override when provided,
+ * otherwise the built-in official reference schedule).
  */
-export function applyYoffMosqueSchedule(cityId: string, entries: PrayerTimeEntry[]): PrayerTimeEntry[] {
+export function applyYoffMosqueSchedule(
+  cityId: string,
+  entries: PrayerTimeEntry[],
+  override?: YoffPrayerSchedule | null,
+): PrayerTimeEntry[] {
   if (cityId !== 'yoff') return entries
+  const schedule = override ?? YOFF_OFFICIAL_SCHEDULE_REF
   return entries.map((entry) => {
-    if (entry.key === 'dhuhr') {
-      return { ...entry, minutes: 15 * 60, formatted: '15:00', callFormatted: '14:30' }
+    if (entry.key === 'sunrise') return entry
+    const slot = schedule[entry.key]
+    return {
+      ...entry,
+      minutes: clockTimeToMinutes(slot.time),
+      formatted: slot.time,
+      callFormatted: slot.call,
     }
-    if (entry.key === 'asr') {
-      return { ...entry, minutes: 17 * 60 + 30, formatted: '17:30', callFormatted: '17:20' }
-    }
-    return entry
   })
 }
 

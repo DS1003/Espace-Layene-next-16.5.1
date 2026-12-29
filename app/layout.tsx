@@ -1,17 +1,15 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { LocaleProvider } from '@/components/locale-provider'
-import { MobileBottomNav } from '@/components/mobile-bottom-nav'
-import { SiteLoader } from '@/components/site-loader'
-import { SmoothScrollProvider } from '@/components/smooth-scroll'
-import { WelcomeAvatar } from '@/components/welcome-avatar'
+import { PrayerScheduleProvider } from '@/components/prayer-schedule-provider'
+import { PublicChrome } from '@/components/public-chrome'
 import './fonts.css'
 import './globals.css'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://espacelayene.org'
-const siteTitle = 'Espace Layène — Préserver la mémoire, transmettre l’héritage'
+const siteTitle = 'Espace Layène — Une vitrine du Mahdi et du Messie (PSE)'
 const siteDescription =
-  'Espace Layène rassemble, préserve et partage les ressources de la communauté pour transmettre un héritage vivant aux générations présentes et futures.'
+  'Espace Layène — Une vitrine du Mahdi et du Messie (PSE). Préserver la mémoire, transmettre l’héritage et rassembler la communauté layène.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -19,8 +17,9 @@ export const metadata: Metadata = {
   description: siteDescription,
   generator: 'Espace Layène',
   openGraph: {
-    title: 'Espace Layène — Une mémoire vivante',
-    description: 'Préserver la mémoire et transmettre l’héritage aux générations présentes et futures.',
+    title: 'Espace Layène — Une vitrine du Mahdi et du Messie (PSE)',
+    description:
+      'Une vitrine du Mahdi et du Messie (PSE) : enseignements, bibliothèque, poésies, lieux saints et repères quotidiens.',
     locale: 'fr_SN',
     type: 'website',
     images: [
@@ -32,8 +31,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Espace Layène — Une mémoire vivante',
-    description: 'Préserver la mémoire et transmettre l’héritage aux générations présentes et futures.',
+    title: 'Espace Layène — Une vitrine du Mahdi et du Messie (PSE)',
+    description:
+      'Une vitrine du Mahdi et du Messie (PSE) : enseignements, bibliothèque, poésies, lieux saints et repères quotidiens.',
     images: ['/images/hero-mosquee-cotiere.png'],
   },
   icons: {
@@ -58,11 +58,10 @@ export default function RootLayout({
     <html lang="fr">
       <body className="antialiased">
         <LocaleProvider>
-          <SmoothScrollProvider />
-          <SiteLoader />
-          {children}
-          <MobileBottomNav />
-          <WelcomeAvatar />
+          <PrayerScheduleProvider>
+            <PublicChrome />
+            {children}
+          </PrayerScheduleProvider>
         </LocaleProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
