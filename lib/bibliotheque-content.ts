@@ -28,20 +28,103 @@ export type BiblioSermon = {
 
 export type EnseignementCategory =
   | 'all'
-  | 'reformes'
-  | 'spiritualite'
-  | 'histoire'
-  | 'doctrine'
+  | 'purification'
+  | 'priere'
+  | 'wird'
+  | 'sourates'
+
+export type InvocationBlock = {
+  id: string
+  label?: string
+  note?: string
+  repeat?: number
+  repeatLabel?: string
+  arabic?: string
+  phonetic: string
+}
+
+export type RitualStepItem = {
+  id: string
+  text: string
+  repeat?: number
+  repeatLabel?: string
+}
+
+export type PrayerHourRef = {
+  id: string
+  wolof: string
+  translit: string
+  arabic: string
+}
+
+export type DayRef = {
+  id: string
+  french: string
+  translit: string
+  arabic: string
+}
+
+export type PrayerRakkaSpec = {
+  id: string
+  name: string
+  group: 'obligatoire' | 'chafa-witr' | 'surerogatoire'
+  timing?: string
+  rakkas: {
+    label: string
+    recitation: string
+  }[]
+  verses?: {
+    id: string
+    ref: string
+    arabic: string
+    phonetic: string
+  }[]
+}
+
+export type SurahItem = {
+  id: string
+  number?: number
+  name: string
+  kind: 'sourate' | 'salat'
+  basmala?: string
+  verses?: string[]
+  arabic?: string
+  phonetic?: string
+}
+
+export type TasbihStep = {
+  id: string
+  label: string
+  arabic?: string
+  phonetic: string
+  target: number
+}
+
+export type GuideBlock =
+  | { kind: 'heading'; id?: string; text: string; subtitle?: string }
+  | { kind: 'steps'; id?: string; title?: string; items: RitualStepItem[]; checklist?: boolean }
+  | { kind: 'invocation'; item: InvocationBlock }
+  | { kind: 'invocations'; title?: string; items: InvocationBlock[] }
+  | { kind: 'note'; tone: 'info' | 'gold' | 'warning'; title?: string; text: string }
+  | { kind: 'quote'; author?: string; text: string }
+  | { kind: 'list'; tone?: 'neutral' | 'caution'; title: string; items: string[] }
+  | { kind: 'intention-builder'; hours: PrayerHourRef[]; days: DayRef[] }
+  | { kind: 'tasbih'; id: string; title: string; intro?: string; steps: TasbihStep[]; closing?: InvocationBlock }
+  | { kind: 'prayer-schedules'; prayers: PrayerRakkaSpec[] }
+  | { kind: 'surah-browser'; surahs: SurahItem[] }
+  | { kind: 'recitation-badges'; title?: string; items: { label: string; count: string }[] }
 
 export type BiblioEnseignement = {
   id: string
   number: string
   category: Exclude<EnseignementCategory, 'all'>
   title: string
-  author: string
-  readingMinutes: number
-  excerpt: string
-  text: string
+  shortTitle: string
+  subtitle: string
+  badge: string
+  keywords: string[]
+  quickLinks?: { id: string; label: string }[]
+  blocks: GuideBlock[]
 }
 
 export type BookFilter = 'all' | 'layene' | 'sources' | 'downloadable'
@@ -161,14 +244,14 @@ export const BIBLIO_SECTIONS: BiblioSectionMeta[] = [
     heroImage: '/images/hero-unite-blanc.jpg',
     heroPosition: 'center 42%',
     eyebrow: {
-      FR: 'Bibliothèque · 03 · Études & transmission',
-      AR: 'المكتبة · 03 · الدراسات والتعاليم',
-      WO: 'Jumtukaay yi · 03 · Njàngale ak xam-xam',
+      FR: 'Bibliothèque · 03 · Guide pratique de culte',
+      AR: 'المكتبة · 03 · الدليل العملي للعبادات',
+      WO: 'Jumtukaay yi · 03 · Gindikaayu jaamu Yàlla',
     },
     title: {
-      FR: 'Enseignements, réformes & études layènes',
-      AR: 'التعاليم والإصلاحات والدراسات اللايينية',
-      WO: 'Njàngale yi, soppi yi ak xam-xam',
+      FR: 'Enseignements pratiques : ablutions, prière & wird',
+      AR: 'التعاليم العملية: الوضوء والصلاة والورد',
+      WO: 'Njàngale yu jëf : njàpp, julli ak wird',
     },
     shortLabel: {
       FR: 'Enseignements',
@@ -176,19 +259,19 @@ export const BIBLIO_SECTIONS: BiblioSectionMeta[] = [
       WO: 'Njàngale yi',
     },
     lead: {
-      FR: 'Quatorze études approfondies rédigées par les chercheurs et la Commission Scientifique : réformes sociales du Mahdi (PSL), amour et paix, invocations de Achoura, exils de Gorée et Nguédiaga, et figures fondatrices.',
-      AR: 'أربع عشرة دراسة معمّقة حول إصلاحات سيدنا الإمام المهدي عليه السلام، والمحبة والسلام، وأدعية عاشوراء، وسيرة أعلام الجماعة.',
-      WO: 'Fukki njàngale ak ñeent yu xóot ci soppi yu Seydina Limamou (PSL), jàmm ak mbëggeel, ñaanu Tamxarit ak taariixu kilifa yi.',
+      FR: 'Guide complet pour la pratique quotidienne : ablutions mineures (Njapp), grande ablution (Sangou Janaba), prière (Joulli), Tassab, Xunuut, Wird Layène, formules du quotidien, 10 sourates et Çalatoul Fatiha en arabe vocalisé et phonétique.',
+      AR: 'دليل عملي شامل للوضوء الأصغر والغسل الأكبر والصلاة والتسبيح والقنوت والورد اللاييني والأذكار اليومية والسور العشر وصلاة الفاتح بالعربية المشكّلة والكتابة الصوتية.',
+      WO: 'Gindikaay bu mat ngir njàpp, sangu janaba, julli, tassab, xunuut, wird layène, ñaan yu bés bu nekk, 10 saar yi ak Çalatoul Fatiha ci araab ak fonetik.',
     },
     cardSummary: {
-      FR: 'Réformes, spiritualité, histoire de l’Appel et études doctrinales classées par thématique et lisibles en intégralité.',
-      AR: 'الإصلاحات والروحانيات وتاريخ الدعوة والدراسات العقدية مصنّفة ومقروءة بالكامل.',
-      WO: 'Soppi yi, diine, taariixu Woote bi ak xam-xam yu mat.',
+      FR: 'Étapes guidées des ablutions, déroulement de la prière avec générateur d’intention, compteurs Tasbih (Tassab, Wird, Yoor-Yoor) et sourates essentielles.',
+      AR: 'خطوات الوضوء والغسل، وصفة الصلاة مع صياغة النية، ومسبحة تفاعلية للتسبيح والورد والسور الأساسية.',
+      WO: 'Njàpp, sangu janaba, julli ak nittéem, compteurs Tasbih (Tassab, Wird, Yoor-Yoor) ak saar yu am solo.',
     },
     badges: {
-      FR: ['14 textes complets', '4 thématiques'],
-      AR: ['14 دراسة كاملة', '4 محاور'],
-      WO: ['14 mbind yu mat', '4 pàcc'],
+      FR: ['9 chapitres guidés', 'Arabe & phonétique', 'Tasbih intégré'],
+      AR: ['9 فصول عملية', 'عربي وصوتي', 'مسبحة تفاعلية'],
+      WO: ['9 pàcc yu mat', 'Araab & fonetik', 'Tasbih bu nekk ci biir'],
     },
   },
   {
@@ -472,9 +555,9 @@ export const BIBLIO_BOOKS: BiblioBookItem[] = [
     },
     internalHref: '/bibliotheque/enseignements',
     internalCta: {
-      FR: 'Lire les études biographiques',
-      AR: 'قراءة الدراسات السيرية',
-      WO: 'Jàng ci njàngale yi',
+      FR: 'Ouvrir le guide pratique',
+      AR: 'فتح الدليل العملي',
+      WO: 'Ubbi gindikaay bi',
     },
   },
   {
@@ -604,7 +687,7 @@ export const BIBLIO_UI_COPY: Record<
     overviewLead:
       'Sermons intégraux et lectures audio de Seydinâ Limâmou Lâhi (PSL) et de Seydina Issa Rohou Lahi (PSL), études doctrinales, ouvrages de référence et recueils PDF téléchargeables.',
     overviewIntro: [
-      'La bibliothèque d’Espace Layène rassemble en un seul espace clair et vérifié les textes fondateurs de l’Appel : les six sermons du Mahdi (PSL) et les deux sermons du Messie (PSL) avec leurs enregistrements audio, quatorze études sur les réformes et l’histoire layène, ainsi que les ouvrages de référence.',
+      'La bibliothèque d’Espace Layène rassemble en un seul espace clair et vérifié les textes fondateurs de l’Appel : les six sermons du Mahdi (PSL) et les deux sermons du Messie (PSL) avec leurs enregistrements audio, le guide pratique des enseignements (ablutions, prière, Tassab, Wird Layène et sourates), ainsi que les ouvrages de référence.',
       'Tous les textes sont directement lisibles avec confort typographique (réglage de taille, copie et affichage arabe RTL) et les recueils PDF disponibles se téléchargent sans quitter la plateforme.',
     ],
     overviewCalloutTitle: 'Sermons, études & ouvrages',
@@ -647,11 +730,11 @@ export const BIBLIO_UI_COPY: Record<
     arabicPdfBannerTitle: 'Édition arabe complète des sermons (PDF)',
     arabicPdfBannerSub: 'خطب سيدنا إمام الله المهدي — Version intégrale téléchargeable (1,9 Mo)',
     categories: {
-      all: 'Tous',
-      reformes: 'Réformes & Éthique',
-      spiritualite: 'Spiritualité & Paix',
-      histoire: 'Histoire & Figures',
-      doctrine: 'Études Doctrinales',
+      all: 'Tout le guide',
+      purification: 'Purification',
+      priere: 'Prière (Joulli)',
+      wird: 'Wird & Tassab',
+      sourates: 'Sourates',
     },
     bookFilters: {
       all: 'Tous les ouvrages',
@@ -665,12 +748,12 @@ export const BIBLIO_UI_COPY: Record<
       'Les sermons, études et ouvrages sont présentés dans le respect de leurs traductions communautaires (Imam Mouhamadou Sakhir Gaye, Pr. Assane Sylla, Cheikh Makhtar Lô et Commission Scientifique Layène).',
     stats: [
       { value: '8', label: 'Sermons + 8 audios' },
-      { value: '14', label: 'Études & enseignements' },
+      { value: '9', label: 'Chapitres pratiques' },
       { value: '10', label: 'Ouvrages & 3 PDF' },
     ],
     sermonUnit: 'textes',
     audioUnit: 'audios',
-    studyUnit: 'études',
+    studyUnit: 'chapitres',
     bookUnit: 'ouvrages',
   },
   AR: {
@@ -682,7 +765,7 @@ export const BIBLIO_UI_COPY: Record<
     overviewLead:
       'خطب سيدنا الإمام المهدي عليه السلام وسيدنا عيسى روح الله عليه السلام كاملة مع الاستماع الصوتي، ودراسات في الإصلاحات والتاريخ، ومؤلفات مرجعية وملفات PDF مباشرة.',
     overviewIntro: [
-      'تجمع مكتبة فضاء لايين في مكان واحد النصوص التأسيسية للدعوة: الخطب الست للمهدي عليه السلام وخطبتا المسيح عليه السلام مع التسجيلات الصوتية، وأربع عشرة دراسة متعمقة، وعشرة كتب ومراجع أساسية.',
+      'تجمع مكتبة فضاء لايين في مكان واحد النصوص التأسيسية للدعوة: الخطب الست للمهدي عليه السلام وخطبتا المسيح عليه السلام مع التسجيلات الصوتية، والدليل العملي للوضوء والصلاة والورد والسور، وعشرة كتب ومراجع أساسية.',
       'جميع النصوص متاحة للقراءة المريحة مباشرة على الصفحة مع التحكم في حجم الخط والنسخ وتحميل ملفات PDF المتاحة.',
     ],
     overviewCalloutTitle: 'قراءة واستماع وتحميل',
@@ -725,11 +808,11 @@ export const BIBLIO_UI_COPY: Record<
     arabicPdfBannerTitle: 'النسخة العربية الكاملة للخطب (PDF)',
     arabicPdfBannerSub: 'خطب سيدنا إمام الله المهدي عليه السلام — نسخة كاملة للتحميل (1.9 Mo)',
     categories: {
-      all: 'الكل',
-      reformes: 'الإصلاحات والأخلاق',
-      spiritualite: 'الروحانية والسلام',
-      histoire: 'التاريخ والأعلام',
-      doctrine: 'دراسات عقدية',
+      all: 'الدليل كاملاً',
+      purification: 'الطهارة والوضوء',
+      priere: 'الصلاة',
+      wird: 'الورد والتسبيح',
+      sourates: 'السور',
     },
     bookFilters: {
       all: 'جميع الكتب',
@@ -743,12 +826,12 @@ export const BIBLIO_UI_COPY: Record<
       'تُعرض الخطب والدراسات والمؤلفات وفق النصوص والترجمات المعتمدة لدى علماء الجماعة اللايينية واللجنة العلمية.',
     stats: [
       { value: '8', label: 'خطب و8 صوتيات' },
-      { value: '14', label: 'دراسة وتعليماً' },
+      { value: '9', label: 'فصول عملية' },
       { value: '10', label: 'كتب و3 PDF' },
     ],
     sermonUnit: 'نصوص',
     audioUnit: 'صوتيات',
-    studyUnit: 'دراسات',
+    studyUnit: 'فصول',
     bookUnit: 'مؤلفات',
   },
   WO: {
@@ -760,7 +843,7 @@ export const BIBLIO_UI_COPY: Record<
     overviewLead:
       'Xutba yu mat ak audio yu Seydina Limamou Lahi (PSL) ak Seydina Issa Rohou Lahi (PSL), njàngale yu xóot, téere yu mag ak PDF yi nga man a téléchargé.',
     overviewIntro: [
-      'Bibliothèque bu Espace Layène dajale na ci benn barab mbind yu mag yu Woote bi : juróom-benni xutbay Mahdi (PSL) ak ñaari xutbay Issa (PSL) ak seen audio, 14 njàngale ak 10 téere yu mag.',
+      'Bibliothèque bu Espace Layène dajale na ci benn barab mbind yu mag yu Woote bi : juróom-benni xutbay Mahdi (PSL) ak ñaari xutbay Issa (PSL) ak seen audio, gindikaayu njàpp, julli, Tassab, Wird ak saar yi, ak 10 téere yu mag.',
       'Mbind yépp ñu ngi fi ngir jàng ci teey (yokku mbind mi, duppi ko) te PDF yi nga man leen a téléchargé fii ci barab bi.',
     ],
     overviewCalloutTitle: 'Jàng, déglu te téléchargé',
@@ -803,11 +886,11 @@ export const BIBLIO_UI_COPY: Record<
     arabicPdfBannerTitle: 'Xutba yépp ci araab (PDF)',
     arabicPdfBannerSub: 'خطب سيدنا إمام الله المهدي — Téere bu mat (1,9 Mo)',
     categories: {
-      all: 'Yépp',
-      reformes: 'Soppi ak yar',
-      spiritualite: 'Diine ak jàmm',
-      histoire: 'Taariix ak kilifa yi',
-      doctrine: 'Xam-xam ak seede',
+      all: 'Gindikaay bépp',
+      purification: 'Setal & Njàpp',
+      priere: 'Julli',
+      wird: 'Wird & Tassab',
+      sourates: 'Saar yi',
     },
     bookFilters: {
       all: 'Téere yépp',
@@ -821,12 +904,12 @@ export const BIBLIO_UI_COPY: Record<
       'Xutba yi, njàngale yi ak téere yi ñu ngi leen bàyyi ci seen firi yu wóor yu Imam Sakhir Gaye, Pr. Assane Sylla, Cheikh Makhtar Lô ak Commission Scientifique Layène.',
     stats: [
       { value: '8', label: 'Xutba + 8 audio' },
-      { value: '14', label: 'Njàngale yu mat' },
+      { value: '9', label: 'Pàcc yu jëf' },
       { value: '10', label: 'Téere + 3 PDF' },
     ],
     sermonUnit: 'mbind',
     audioUnit: 'audio',
-    studyUnit: 'njàngale',
+    studyUnit: 'pàcc',
     bookUnit: 'téere',
   },
 }

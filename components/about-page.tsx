@@ -22,6 +22,7 @@ import { MotionReveal, MotionStagger, MotionStaggerItem } from '@/components/mot
 import type { SiteLocale } from '@/components/site-architecture'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteNavigation } from '@/components/site-navigation'
+import { TeamSection } from '@/components/team-section'
 
 type IconItem = {
   number: string
@@ -754,6 +755,8 @@ export function AboutPage() {
             </div>
           </div>
         </section>
+
+        <TeamSection locale={locale} variant="full" />
 
         <section className="about-cta-band" aria-labelledby="about-cta-title">
           <div className="about-inner about-cta-inner">

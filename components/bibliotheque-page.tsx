@@ -8,9 +8,7 @@ import ArrowRight from 'reicon-react/icons/ArrowRight'
 import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
 import Book from 'reicon-react/icons/Book'
 import Check from 'reicon-react/icons/Check'
-import Clock from 'reicon-react/icons/Clock'
 import Copy from 'reicon-react/icons/Copy'
-import DocumentText from 'reicon-react/icons/DocumentText'
 import Download from 'reicon-react/icons/Download'
 import FilePdf from 'reicon-react/icons/FilePdf'
 import Headphone from 'reicon-react/icons/Headphone'
@@ -19,9 +17,9 @@ import Minus from 'reicon-react/icons/Minus'
 import Pause from 'reicon-react/icons/Pause'
 import Play from 'reicon-react/icons/Play'
 import Plus from 'reicon-react/icons/Plus'
-import Search from 'reicon-react/icons/Search'
 import Volume from 'reicon-react/icons/Volume'
 import { EditorialProse } from '@/components/editorial-text'
+import { EnseignementsGuide } from '@/components/enseignements-guide'
 import { useLocale } from '@/components/locale-provider'
 import { MotionReveal, MotionStagger, MotionStaggerItem } from '@/components/motion-reveal'
 import { PdfReaderModal, type PdfReaderDocument } from '@/components/pdf-reader'
@@ -36,7 +34,6 @@ import {
   type BiblioSermon,
   type BiblioSlug,
   type BookFilter,
-  type EnseignementCategory,
   type SermonAudioTrack,
 } from '@/lib/bibliotheque-content'
 
@@ -250,11 +247,6 @@ export function BibliothequePage({
   // Sermons state
   const [activeSermonId, setActiveSermonId] = useState<string>(() => sermons[0]?.id ?? '')
 
-  // Enseignements state
-  const [categoryFilter, setCategoryFilter] = useState<EnseignementCategory>('all')
-  const [searchQuery, setSearchQuery] = useState('')
-  const [activeStudyId, setActiveStudyId] = useState<string>(() => enseignements[0]?.id ?? '')
-
   // Livres & PDF Reader state
   const [bookFilter, setBookFilter] = useState<BookFilter>('all')
   const [activePdf, setActivePdf] = useState<PdfReaderDocument | null>(null)
@@ -262,8 +254,6 @@ export function BibliothequePage({
   useEffect(() => {
     const raf = window.requestAnimationFrame(() => {
       setCopiedId(null)
-      setSearchQuery('')
-      setCategoryFilter('all')
       setBookFilter('all')
       setActivePdf(null)
 
@@ -275,13 +265,6 @@ export function BibliothequePage({
         setActiveSermonId(matched ? matched.id : sermons[0].id)
       } else {
         setActiveSermonId('')
-      }
-
-      if (enseignements.length > 0) {
-        const matched = hashId ? enseignements.find((e) => e.id === hashId) : undefined
-        setActiveStudyId(matched ? matched.id : enseignements[0].id)
-      } else {
-        setActiveStudyId('')
       }
     })
     return () => window.cancelAnimationFrame(raf)
@@ -296,33 +279,6 @@ export function BibliothequePage({
   const activeSermon = sermons[activeSermonIdx]
   const prevSermon = activeSermonIdx > 0 ? sermons[activeSermonIdx - 1] : null
   const nextSermon = activeSermonIdx < sermons.length - 1 ? sermons[activeSermonIdx + 1] : null
-
-  const filteredStudies = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase()
-    return enseignements.filter((item) => {
-      if (categoryFilter !== 'all' && item.category !== categoryFilter) return false
-      if (!q) return true
-      return (
-        item.title.toLowerCase().includes(q) ||
-        item.author.toLowerCase().includes(q) ||
-        item.excerpt.toLowerCase().includes(q)
-      )
-    })
-  }, [enseignements, categoryFilter, searchQuery])
-
-  const activeStudy = useMemo(() => {
-    const found = filteredStudies.find((s) => s.id === activeStudyId)
-    return found ?? filteredStudies[0]
-  }, [filteredStudies, activeStudyId])
-
-  const activeStudyIdx = activeStudy
-    ? filteredStudies.findIndex((s) => s.id === activeStudy.id)
-    : -1
-  const prevStudy = activeStudyIdx > 0 ? filteredStudies[activeStudyIdx - 1] : null
-  const nextStudy =
-    activeStudyIdx >= 0 && activeStudyIdx < filteredStudies.length - 1
-      ? filteredStudies[activeStudyIdx + 1]
-      : null
 
   const filteredBooks = useMemo(() => {
     return BIBLIO_BOOKS.filter((book) => {
@@ -353,17 +309,6 @@ export function BibliothequePage({
 
   const selectSermon = (id: string, scroll = false) => {
     setActiveSermonId(id)
-    setCopiedId(null)
-    if (typeof window !== 'undefined') {
-      window.history.replaceState(null, '', `#${id}`)
-      if (scroll && window.innerWidth < 1080 && stageRef.current) {
-        stageRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }
-    }
-  }
-
-  const selectStudy = (id: string, scroll = false) => {
-    setActiveStudyId(id)
     setCopiedId(null)
     if (typeof window !== 'undefined') {
       window.history.replaceState(null, '', `#${id}`)
@@ -471,7 +416,7 @@ export function BibliothequePage({
                     <span>{ui.sectionsEyebrow}</span>
                   </div>
                   <div className="mahdi-hero-metric">
-                    <strong>FR · AR</strong>
+                    <strong>AR · PH</strong>
                     <span>{ui.breadcrumbRoot}</span>
                   </div>
                 </div>
@@ -899,255 +844,12 @@ export function BibliothequePage({
             {/* ==================== ENSEIGNEMENTS ==================== */}
             {isEnseignements ? (
               <div className="poesies-reader-section">
-                <div className="biblio-filter-bar" role="tablist" aria-label={ui.sectionsEyebrow}>
-                  {(
-                    ['all', 'reformes', 'spiritualite', 'histoire', 'doctrine'] as EnseignementCategory[]
-                  ).map((cat) => {
-                    const count =
-                      cat === 'all'
-                        ? enseignements.length
-                        : enseignements.filter((e) => e.category === cat).length
-                    const active = categoryFilter === cat
-                    return (
-                      <button
-                        key={cat}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        className={`biblio-filter-chip ${active ? 'is-active' : ''}`}
-                        onClick={() => setCategoryFilter(cat)}
-                      >
-                        <span>{ui.categories[cat]}</span>
-                        <span className="biblio-filter-count">{count}</span>
-                      </button>
-                    )
-                  })}
-                </div>
-
-                <div className="poesies-mobile-search">
-                  <Search size={15} aria-hidden="true" />
-                  <input
-                    type="search"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder={ui.searchPlaceholder}
-                    aria-label={ui.searchPlaceholder}
-                  />
-                </div>
-
-                {filteredStudies.length > 0 ? (
-                  <div
-                    className="poesies-mobile-picker"
-                    role="tablist"
-                    aria-label={section?.title[locale]}
-                    data-lenis-prevent
-                  >
-                    {filteredStudies.map((item) => {
-                      const active = activeStudy?.id === item.id
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={active}
-                          className={`poesies-mobile-pill ${active ? 'is-active' : ''}`}
-                          onClick={() => selectStudy(item.id, false)}
-                        >
-                          <span className="poesies-mobile-pill-num">{item.number}</span>
-                          <span className="poesies-mobile-pill-title">{item.title}</span>
-                        </button>
-                      )
-                    })}
-                  </div>
-                ) : null}
-
-                <div className="poesies-reader">
-                  <aside className="poesies-toc" aria-label={section?.title[locale]}>
-                    <div className="poesies-toc-search">
-                      <Search size={15} aria-hidden="true" />
-                      <input
-                        type="search"
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder={ui.searchPlaceholder}
-                        aria-label={ui.searchPlaceholder}
-                      />
-                    </div>
-
-                    <div className="poesies-toc-list" data-lenis-prevent>
-                      {filteredStudies.length === 0 ? (
-                        <p className="poesies-toc-empty">{ui.noResults}</p>
-                      ) : (
-                        filteredStudies.map((item) => {
-                          const active = activeStudy?.id === item.id
-                          return (
-                            <button
-                              key={item.id}
-                              type="button"
-                              className={`poesies-toc-item ${active ? 'is-active' : ''}`}
-                              aria-current={active ? 'true' : undefined}
-                              onClick={() => selectStudy(item.id, true)}
-                            >
-                              <span className="poesies-toc-num">{item.number}</span>
-                              <span className="biblio-toc-stack">
-                                <span className="poesies-toc-title">{item.title}</span>
-                                <span className="biblio-toc-meta">
-                                  {item.readingMinutes} min
-                                </span>
-                              </span>
-                            </button>
-                          )
-                        })
-                      )}
-                    </div>
-                  </aside>
-
-                  {activeStudy ? (
-                    <article ref={stageRef} className="poesies-stage">
-                      <header className="poesies-stage-header">
-                        <div className="poesies-stage-title-wrap">
-                          <div className="biblio-study-kicker">
-                            <span className="poesies-stage-counter">
-                              {ui.categories[activeStudy.category]}
-                            </span>
-                            <span className="biblio-reading-pill">
-                              <Clock size={12} aria-hidden="true" />
-                              <span>
-                                {activeStudy.readingMinutes} {ui.readingTimeSuffix}
-                              </span>
-                            </span>
-                          </div>
-                          <h3>{activeStudy.title}</h3>
-                          <p className="biblio-stage-subtitle">{activeStudy.author}</p>
-                        </div>
-
-                        <div className="poesies-stage-tools">
-                          <div
-                            className="editorial-font-toggle"
-                            role="group"
-                            aria-label={ui.fontFamilyLabel}
-                          >
-                            <button
-                              type="button"
-                              className={fontFamily === 'serif' ? 'is-active' : ''}
-                              aria-pressed={fontFamily === 'serif'}
-                              onClick={() => setFontFamily('serif')}
-                            >
-                              {ui.fontSerif}
-                            </button>
-                            <button
-                              type="button"
-                              className={fontFamily === 'sans' ? 'is-active' : ''}
-                              aria-pressed={fontFamily === 'sans'}
-                              onClick={() => setFontFamily('sans')}
-                            >
-                              {ui.fontSans}
-                            </button>
-                          </div>
-
-                          <div
-                            className="poesies-font-stepper"
-                            role="group"
-                            aria-label={ui.textSizeLabel}
-                          >
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setFontStep((s) => (s > 0 ? ((s - 1) as 0 | 1 | 2) : 0))
-                              }
-                              disabled={fontStep === 0}
-                              aria-label={ui.decreaseText}
-                            >
-                              <Minus size={13} aria-hidden="true" />
-                            </button>
-                            <span aria-hidden="true">Aa</span>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setFontStep((s) => (s < 2 ? ((s + 1) as 0 | 1 | 2) : 2))
-                              }
-                              disabled={fontStep === 2}
-                              aria-label={ui.increaseText}
-                            >
-                              <Plus size={13} aria-hidden="true" />
-                            </button>
-                          </div>
-
-                          <button
-                            type="button"
-                            className={`poesies-copy-btn ${
-                              copiedId === activeStudy.id ? 'is-copied' : ''
-                            }`}
-                            onClick={() =>
-                              handleCopyText(
-                                activeStudy.id,
-                                activeStudy.title,
-                                activeStudy.text,
-                              )
-                            }
-                          >
-                            {copiedId === activeStudy.id ? (
-                              <Check size={14} aria-hidden="true" />
-                            ) : (
-                              <Copy size={14} aria-hidden="true" />
-                            )}
-                            <span>
-                              {copiedId === activeStudy.id ? ui.copiedText : ui.copyText}
-                            </span>
-                          </button>
-                        </div>
-                      </header>
-
-                      <EditorialProse
-                        notesLabel={ui.notesLabel}
-                        text={activeStudy.text}
-                        fontSize={fontSizeKey}
-                        fontFamily={fontFamily}
-                      />
-
-                      {filteredStudies.length > 1 ? (
-                        <div className="poesies-poem-nav">
-                          {prevStudy ? (
-                            <button
-                              type="button"
-                              className="poesies-poem-nav-btn is-prev"
-                              onClick={() => selectStudy(prevStudy.id, true)}
-                            >
-                              <span className="poesies-poem-nav-kicker">
-                                <ArrowLeft size={13} aria-hidden="true" />
-                                <span>{ui.prevItem}</span>
-                              </span>
-                              <strong>{prevStudy.title}</strong>
-                            </button>
-                          ) : (
-                            <span />
-                          )}
-
-                          {nextStudy ? (
-                            <button
-                              type="button"
-                              className="poesies-poem-nav-btn is-next"
-                              onClick={() => selectStudy(nextStudy.id, true)}
-                            >
-                              <span className="poesies-poem-nav-kicker">
-                                <span>{ui.nextItem}</span>
-                                <ArrowRight size={13} aria-hidden="true" />
-                              </span>
-                              <strong>{nextStudy.title}</strong>
-                            </button>
-                          ) : null}
-                        </div>
-                      ) : null}
-                    </article>
-                  ) : (
-                    <div className="poesies-empty-card">
-                      <span className="poesies-empty-icon" aria-hidden="true">
-                        <DocumentText size={22} />
-                      </span>
-                      <p>{ui.noResults}</p>
-                    </div>
-                  )}
-                </div>
+                <EnseignementsGuide
+                  chapters={enseignements}
+                  locale={locale}
+                  categoriesLabels={ui.categories}
+                  sectionAriaLabel={section?.title[locale] ?? ui.breadcrumbRoot}
+                />
               </div>
             ) : null}
 

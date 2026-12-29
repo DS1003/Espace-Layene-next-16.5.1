@@ -6,6 +6,7 @@ import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
 import { CampaignJourney, TransmissionFormats } from '@/components/campaign-sections'
 import { FivePillars } from '@/components/five-pillars'
 import { HeroSlider } from '@/components/hero-slider'
+import { HomeActualiteSection } from '@/components/home-actualite-section'
 import { HomeHighlights } from '@/components/home-highlights'
 import { HomePrayerSection } from '@/components/home-prayer-section'
 import { KhalifBiography } from '@/components/khalif-biography'
@@ -14,6 +15,8 @@ import { MotionReveal, MotionStagger, MotionStaggerItem } from '@/components/mot
 import { SiteFooter } from '@/components/site-footer'
 import { SiteNavigation } from '@/components/site-navigation'
 import { StatisticsStrip } from '@/components/statistics-strip'
+import { TeamSection } from '@/components/team-section'
+import type { ArticleSummary } from '@/lib/articles-types'
 import ScrollFloat from '@/components/ScrollFloat'
 import ScrollReveal from '@/components/ScrollReveal'
 import TextLoop from '@/components/TextLoop'
@@ -144,10 +147,16 @@ const copy = {
   },
 }
 
+const EMPTY_ARTICLES: ArticleSummary[] = []
+
 /**
  * Main landing page for Espace Layène with persistent multilingual support and semantic landmarks.
  */
-export function HomePage() {
+export function HomePage({
+  latestArticles = EMPTY_ARTICLES,
+}: {
+  latestArticles?: ArticleSummary[]
+}) {
   const { locale } = useLocale()
   const t = copy[locale]
   const isArabic = locale === 'AR'
@@ -365,6 +374,10 @@ export function HomePage() {
             </Link>
           </div>
         </section>
+
+        <HomeActualiteSection locale={locale} articles={latestArticles} />
+
+        <TeamSection locale={locale} variant="home" />
 
         <section className="event-section section-pad" id="actualites">
           <div className="event-bg" aria-hidden="true">
