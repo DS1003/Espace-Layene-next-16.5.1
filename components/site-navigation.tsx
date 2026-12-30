@@ -69,8 +69,29 @@ export function SiteNavigation({ locale: propLocale, onLocaleChange }: SiteNavig
   const headerRef = useRef<HTMLElement>(null)
   const drawerRef = useRef<HTMLElement>(null)
   const menuToggleRef = useRef<HTMLButtonElement>(null)
+  const closeTimerRef = useRef<number | null>(null)
   const copy = siteNavigationCopy[locale]
   const isArabic = locale === 'AR'
+
+  const clearCloseTimer = useCallback(() => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current)
+      closeTimerRef.current = null
+    }
+  }, [])
+
+  const scheduleCloseDropdown = useCallback(
+    (key: string) => {
+      clearCloseTimer()
+      closeTimerRef.current = window.setTimeout(() => {
+        setOpenDropdown((prev) => (prev === key ? null : prev))
+        closeTimerRef.current = null
+      }, 220)
+    },
+    [clearCloseTimer],
+  )
+
+  useEffect(() => () => clearCloseTimer(), [clearCloseTimer])
 
   const navNodes = siteArchitecture.filter((node) => node.slug !== 'contact')
 
@@ -94,10 +115,11 @@ export function SiteNavigation({ locale: propLocale, onLocaleChange }: SiteNavig
 
   const targetKey = hoveredKey ?? openDropdown ?? activeKey
 
-  function closeNavigation() {
+  const closeNavigation = useCallback(() => {
+    clearCloseTimer()
     setMenuOpen(false)
     setOpenDropdown(null)
-  }
+  }, [clearCloseTimer])
 
   useEffect(() => {
     const raf = window.requestAnimationFrame(() => setScrolled(window.scrollY > 16))
@@ -143,7 +165,7 @@ export function SiteNavigation({ locale: propLocale, onLocaleChange }: SiteNavig
       document.removeEventListener('keydown', handleKeyDown)
       document.removeEventListener('pointerdown', handlePointerDown)
     }
-  }, [menuOpen, openDropdown])
+  }, [closeNavigation, menuOpen, openDropdown])
 
   return (
     <MotionConfig reducedMotion="user">
@@ -436,11 +458,12 @@ export function SiteNavigation({ locale: propLocale, onLocaleChange }: SiteNavig
                     className={`nav-group ${groupActive ? 'is-active' : ''} ${isOpen ? 'is-open' : ''} ${isHighlighted ? 'is-pill-target' : ''}`}
                     key={node.slug}
                     onMouseEnter={() => {
+                      clearCloseTimer()
                       setHoveredKey(key)
                       setOpenDropdown(key)
                     }}
                     onMouseLeave={() => {
-                      setOpenDropdown((prev) => (prev === key ? null : prev))
+                      scheduleCloseDropdown(key)
                     }}
                   >
                     <div className="nav-group-trigger">
@@ -487,6 +510,8 @@ export function SiteNavigation({ locale: propLocale, onLocaleChange }: SiteNavig
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -4 }}
                           transition={DROPDOWN_TRANSITION}
+                          onMouseEnter={clearCloseTimer}
+                          onMouseLeave={() => scheduleCloseDropdown(key)}
                         >
                           <Link
                             className={`nav-overview ${isRouteActive(nodeHref, true) ? 'is-active' : ''}`}
@@ -522,7 +547,11 @@ export function SiteNavigation({ locale: propLocale, onLocaleChange }: SiteNavig
                     key={node.slug || 'accueil'}
                     href={nodeHref}
                     aria-current={groupActive ? 'page' : undefined}
-                    onMouseEnter={() => setHoveredKey(key)}
+                    onMouseEnter={() => {
+                      clearCloseTimer()
+                      setHoveredKey(key)
+                      setOpenDropdown(null)
+                    }}
                     onClick={closeNavigation}
                   >
                     {isHighlighted ? (

@@ -574,6 +574,16 @@ summary:focus-visible {
   }
 }
 
+.nav-group.is-open::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  inset-inline-start: -14px;
+  inset-inline-end: -14px;
+  height: 18px;
+  z-index: 40;
+}
+
 .nav-submenu {
   min-width: 245px;
   max-height: min(70vh, 520px);
@@ -582,7 +592,7 @@ summary:focus-visible {
   gap: 2px;
   overflow-y: auto;
   position: absolute;
-  top: calc(100% + 14px);
+  top: calc(100% + 10px);
   inset-inline-start: 0;
   z-index: 50;
   padding: 10px;
@@ -9401,6 +9411,7 @@ summary:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .welcome-avatar-dock,
   .welcome-avatar-character,
   .welcome-avatar-float {
@@ -14875,7 +14886,7 @@ summary:focus-visible {
   display: none;
 }
 
-.ens-quick-links > span {
+.ens-quick-links>span {
   flex-shrink: 0;
   color: var(--text-muted);
   font-size: 11.5px;
@@ -16068,6 +16079,7 @@ summary:focus-visible {
 }
 
 @media (min-width: 1080px) {
+
   .ens-mobile-controls,
   .ens-drawer-backdrop {
     display: none;
