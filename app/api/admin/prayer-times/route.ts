@@ -72,6 +72,7 @@ export async function PUT(request: Request) {
 
     revalidatePath('/')
     revalidatePath('/horaires-priere')
+    revalidatePath('/api/prayer-times')
     revalidatePath('/admin/horaires-priere')
 
     return jsonNoStore({ schedule })

@@ -17,9 +17,24 @@ export async function GET(
 
     const article = await getPublishedArticleBySlug(slug)
     if (!article) {
-      return NextResponse.json({ error: 'Article introuvable.' }, { status: 404 })
+      return NextResponse.json(
+        { error: 'Article introuvable.' },
+        {
+          status: 404,
+          headers: {
+            'Cache-Control': 'public, s-maxage=30, stale-while-revalidate=60',
+          },
+        },
+      )
     }
-    return NextResponse.json({ article })
+    return NextResponse.json(
+      { article },
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+        },
+      },
+    )
   } catch (err) {
     console.error('[GET /api/articles/[slug]]', err)
     return NextResponse.json(

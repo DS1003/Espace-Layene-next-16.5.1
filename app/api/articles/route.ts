@@ -25,7 +25,14 @@ export async function GET(request: Request) {
       offset: Math.min(Math.max(offsetNum, 0), 5000),
     })
 
-    return NextResponse.json({ articles, count: articles.length })
+    return NextResponse.json(
+      { articles, count: articles.length },
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+        },
+      },
+    )
   } catch (err) {
     console.error('[GET /api/articles]', err)
     return NextResponse.json(

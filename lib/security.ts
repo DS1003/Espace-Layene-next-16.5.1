@@ -35,10 +35,11 @@ export function hashSensitiveKey(value: string): string {
  */
 export function getClientIpHash(request: Request): string {
   const vercelIp = request.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim()
+  const cfIp = request.headers.get('cf-connecting-ip')?.trim()
   const realIp = request.headers.get('x-real-ip')?.trim()
   const forwarded = request.headers.get('x-forwarded-for')
   const firstForwarded = forwarded?.split(',')[0]?.trim()
-  const rawIp = vercelIp || realIp || firstForwarded || 'direct-client'
+  const rawIp = vercelIp || cfIp || realIp || firstForwarded || 'direct-client'
   return hashSensitiveKey(rawIp)
 }
 
@@ -128,13 +129,34 @@ export async function readJsonBodyWithLimit<T = Record<string, unknown>>(
   }
 
   try {
-    const text = await request.text()
-    const byteLen = Buffer.byteLength(text, 'utf8')
-    if (byteLen > maxBytes) {
-      return {
-        ok: false,
-        status: 413,
-        error: 'Corps de requête trop volumineux.',
+    let text = ''
+    if (request.body) {
+      const reader = request.body.getReader()
+      const decoder = new TextDecoder('utf-8', { fatal: false })
+      let received = 0
+      while (true) {
+        const { done, value } = await reader.read()
+        if (done) break
+        received += value.byteLength
+        if (received > maxBytes) {
+          void reader.cancel().catch(() => {})
+          return {
+            ok: false,
+            status: 413,
+            error: 'Corps de requête trop volumineux.',
+          }
+        }
+        text += decoder.decode(value, { stream: true })
+      }
+      text += decoder.decode()
+    } else {
+      text = await request.text()
+      if (Buffer.byteLength(text, 'utf8') > maxBytes) {
+        return {
+          ok: false,
+          status: 413,
+          error: 'Corps de requête trop volumineux.',
+        }
       }
     }
     if (!text.trim()) {

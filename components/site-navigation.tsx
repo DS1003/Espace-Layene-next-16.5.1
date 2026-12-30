@@ -435,15 +435,15 @@ export function SiteNavigation({ locale: propLocale, onLocaleChange }: SiteNavig
                   <div
                     className={`nav-group ${groupActive ? 'is-active' : ''} ${isOpen ? 'is-open' : ''} ${isHighlighted ? 'is-pill-target' : ''}`}
                     key={node.slug}
-                    onMouseEnter={() => setHoveredKey(key)}
+                    onMouseEnter={() => {
+                      setHoveredKey(key)
+                      setOpenDropdown(key)
+                    }}
+                    onMouseLeave={() => {
+                      setOpenDropdown((prev) => (prev === key ? null : prev))
+                    }}
                   >
-                    <button
-                      type="button"
-                      className="nav-group-trigger"
-                      aria-expanded={isOpen}
-                      aria-haspopup="true"
-                      onClick={() => setOpenDropdown((prev) => (prev === key ? null : key))}
-                    >
+                    <div className="nav-group-trigger">
                       {isHighlighted ? (
                         <motion.span
                           layoutId="header-nav-pill"
@@ -452,16 +452,32 @@ export function SiteNavigation({ locale: propLocale, onLocaleChange }: SiteNavig
                           aria-hidden="true"
                         />
                       ) : null}
-                      <span className="nav-item-label">{node.label[locale]}</span>
-                      <motion.span
-                        className="nav-chevron"
-                        animate={{ rotate: isOpen ? 180 : 0 }}
-                        transition={PILL_SPRING}
-                        aria-hidden="true"
+                      <Link
+                        href={nodeHref}
+                        className="nav-item-label nav-group-link"
+                        aria-current={isRouteActive(nodeHref, true) ? 'page' : undefined}
+                        onClick={closeNavigation}
                       >
-                        <ChevronDown size={14} />
-                      </motion.span>
-                    </button>
+                        {node.label[locale]}
+                      </Link>
+                      <button
+                        type="button"
+                        className="nav-group-toggle"
+                        aria-label={node.label[locale]}
+                        aria-expanded={isOpen}
+                        aria-haspopup="true"
+                        onClick={() => setOpenDropdown((prev) => (prev === key ? null : key))}
+                      >
+                        <motion.span
+                          className="nav-chevron"
+                          animate={{ rotate: isOpen ? 180 : 0 }}
+                          transition={PILL_SPRING}
+                          aria-hidden="true"
+                        >
+                          <ChevronDown size={14} />
+                        </motion.span>
+                      </button>
+                    </div>
 
                     <AnimatePresence>
                       {isOpen ? (

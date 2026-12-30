@@ -6,7 +6,7 @@ import { buildPageMetadata } from '@/lib/seo/metadata'
 import { getSeoSettings } from '@/lib/seo/settings-db'
 import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '@/lib/seo/structured-data'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 60
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({ path: '/actualite' })

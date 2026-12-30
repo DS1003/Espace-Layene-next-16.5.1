@@ -4,7 +4,11 @@ import { JsonLd } from '@/components/json-ld'
 import { listPublishedArticles } from '@/lib/articles'
 import { buildPageMetadata } from '@/lib/seo/metadata'
 import { getSeoSettings } from '@/lib/seo/settings-db'
-import { buildAppel2027EventJsonLd, buildWebPageJsonLd } from '@/lib/seo/structured-data'
+import {
+  buildAppel2027EventJsonLd,
+  buildSiteNavigationJsonLd,
+  buildWebPageJsonLd,
+} from '@/lib/seo/structured-data'
 import { getFallbackPublicTeam } from '@/lib/team-content'
 import { listPublicTeam } from '@/lib/team-db'
 
@@ -34,6 +38,7 @@ export default async function Page() {
       name: `${settings.siteName} — ${settings.siteTagline}`,
       description: settings.defaultDescription,
     }),
+    buildSiteNavigationJsonLd(settings),
     buildAppel2027EventJsonLd({ settings, path: '/actualite/appel' }),
   ]
 

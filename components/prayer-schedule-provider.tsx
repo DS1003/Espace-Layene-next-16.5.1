@@ -5,6 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from 'react'
@@ -14,10 +15,11 @@ import {
 } from '@/lib/prayer-times'
 
 export const PRAYER_SCHEDULE_UPDATED_EVENT = 'espace-layene-prayer-schedule-updated'
+const VISIBILITY_REFRESH_THROTTLE_MS = 2 * 60 * 1000 // 2 minutes
 
 type PrayerScheduleContextValue = {
   schedule: YoffPrayerSchedule
-  refreshSchedule: () => Promise<void>
+  refreshSchedule: (force?: boolean) => Promise<void>
 }
 
 const PrayerScheduleContext = createContext<PrayerScheduleContextValue>({
@@ -35,10 +37,19 @@ export function PrayerScheduleProvider({
   const [schedule, setSchedule] = useState<YoffPrayerSchedule>(
     initialSchedule ?? YOFF_OFFICIAL_SCHEDULE_REF,
   )
+  const lastFetchedAtRef = useRef(0)
 
-  const refreshSchedule = useCallback(async () => {
+  const refreshSchedule = useCallback(async (force = false) => {
+    const now = Date.now()
+    if (!force && now - lastFetchedAtRef.current < VISIBILITY_REFRESH_THROTTLE_MS) {
+      return
+    }
+    lastFetchedAtRef.current = now
+
     try {
-      const res = await fetch('/api/prayer-times', { cache: 'no-store' })
+      const res = await fetch('/api/prayer-times', {
+        cache: force ? 'no-store' : 'default',
+      })
       if (!res.ok) return
       const payload = (await res.json()) as { schedule?: YoffPrayerSchedule }
       if (payload.schedule && payload.schedule.fajr?.time) {
@@ -51,21 +62,22 @@ export function PrayerScheduleProvider({
 
   useEffect(() => {
     const raf = window.requestAnimationFrame(() => {
-      void refreshSchedule()
+      void refreshSchedule(false)
     })
 
     const onUpdated = (event: Event) => {
       const custom = event as CustomEvent<YoffPrayerSchedule>
+      lastFetchedAtRef.current = Date.now()
       if (custom.detail && custom.detail.fajr?.time) {
         setSchedule(custom.detail)
       } else {
-        void refreshSchedule()
+        void refreshSchedule(true)
       }
     }
 
     const onVisibility = () => {
       if (document.visibilityState === 'visible') {
-        void refreshSchedule()
+        void refreshSchedule(false)
       }
     }
 

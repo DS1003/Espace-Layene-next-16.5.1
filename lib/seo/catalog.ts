@@ -41,7 +41,7 @@ export function getPublicSeoCatalog(): SeoRouteCatalogEntry[] {
       defaultImage: '/images/og-espace-layene.jpg',
       defaultImageAlt: 'Espace Layène — À-propos et équipe',
       changeFrequency: 'monthly',
-      priority: 0.85,
+      priority: 0.95,
     },
     {
       path: '/horaires-priere',
@@ -53,7 +53,7 @@ export function getPublicSeoCatalog(): SeoRouteCatalogEntry[] {
       defaultImage: '/images/bg-horaires-mosquee.jpg',
       defaultImageAlt: 'Grande Mosquée Layène de Yoff — Horaires de prière',
       changeFrequency: 'daily',
-      priority: 0.9,
+      priority: 0.95,
     },
     {
       path: '/zakat',
@@ -89,7 +89,7 @@ export function getPublicSeoCatalog(): SeoRouteCatalogEntry[] {
       defaultImage: '/images/bg-horaires-mosquee.jpg',
       defaultImageAlt: 'Mosquée layène à Yoff — Contacter Espace Layène',
       changeFrequency: 'monthly',
-      priority: 0.8,
+      priority: 0.9,
     },
   ]
 
@@ -104,7 +104,7 @@ export function getPublicSeoCatalog(): SeoRouteCatalogEntry[] {
       defaultImage: '/images/bg-event-appel.jpg',
       defaultImageAlt: 'Rassemblement communautaire layène — Actualités',
       changeFrequency: 'daily',
-      priority: 0.9,
+      priority: 0.95,
     },
     ...ACTUALITE_RUBRICS.map((rubric) => ({
       path: rubric.href,
@@ -133,7 +133,7 @@ export function getPublicSeoCatalog(): SeoRouteCatalogEntry[] {
     defaultImage: page.heroImage,
     defaultImageAlt: `${page.content.FR.title} — Espace Layène`,
     changeFrequency: 'monthly',
-    priority: page.slug === '' ? 0.9 : 0.8,
+    priority: page.slug === '' ? 0.95 : 0.8,
   }))
 
   const biblioUi = BIBLIO_UI_COPY.FR
@@ -147,7 +147,7 @@ export function getPublicSeoCatalog(): SeoRouteCatalogEntry[] {
       defaultImage: '/images/bibliotheque-espace-layene.jpg',
       defaultImageAlt: 'Fidèle layène en prière — Bibliothèque numérique Espace Layène',
       changeFrequency: 'monthly',
-      priority: 0.9,
+      priority: 0.95,
     },
     ...BIBLIO_SECTIONS.map((section) => {
       const overridesBySlug: Record<string, { title: string; desc: string }> = {

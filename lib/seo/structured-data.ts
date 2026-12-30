@@ -16,13 +16,24 @@ export function buildOrganizationJsonLd(settings: SeoSettings) {
     '@type': 'Organization',
     '@id': `${baseUrl}/#organization`,
     name: settings.siteName,
-    url: baseUrl,
+    alternateName: ['Espace Layene', 'espacelayene.com', 'فضاء لايين'],
+    url: `${baseUrl}/`,
     logo: {
       '@type': 'ImageObject',
       url: resolveAbsoluteAssetUrl(baseUrl, '/images/logo-espace-layene-header.png'),
+      width: 512,
+      height: 512,
     },
+    image: resolveAbsoluteAssetUrl(baseUrl, '/images/og-espace-layene.jpg'),
     description: settings.defaultDescription,
     telephone: CONTACT_PHONE_TEL.replace(/^tel:/, ''),
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: CONTACT_PHONE_TEL.replace(/^tel:/, ''),
+      contactType: 'editorial',
+      availableLanguage: ['French', 'Arabic', 'Wolof'],
+      areaServed: ['SN', 'Worldwide'],
+    },
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Yoff, Dakar',
@@ -41,10 +52,76 @@ export function buildWebSiteJsonLd(settings: SeoSettings) {
     '@type': 'WebSite',
     '@id': `${baseUrl}/#website`,
     name: settings.siteName,
+    alternateName: ['Espace Layene', 'espacelayene.com', 'فضاء لايين'],
     description: settings.defaultDescription,
-    url: baseUrl,
+    url: `${baseUrl}/`,
     inLanguage: 'fr',
     publisher: { '@id': `${baseUrl}/#organization` },
+  }
+}
+
+export function buildSiteNavigationJsonLd(settings: SeoSettings) {
+  const baseUrl = settings.siteUrl.replace(/\/+$/, '')
+  const items = [
+    {
+      name: 'À-propos',
+      description: 'Mission, charte éditoriale et équipe d’Espace Layène.',
+      path: '/a-propos',
+    },
+    {
+      name: 'Le Mahdi (PSL)',
+      description: 'Dossier doctrinal sur Seydina Limamou Lahi (PSL) et Issa (PSL).',
+      path: '/le-mahdi',
+    },
+    {
+      name: 'Bibliothèque',
+      description: 'Sermons, enseignements pratiques, livres et PDF de référence.',
+      path: '/bibliotheque',
+    },
+    {
+      name: 'Poésies',
+      description: 'Poésies, khassaïdes et diwanes des poètes layènes.',
+      path: '/poesies',
+    },
+    {
+      name: 'Actualité',
+      description: 'Actualités de la communauté, Appel, Gamou, Niane et Fédération.',
+      path: '/actualite',
+    },
+    {
+      name: 'Lieux & Personnages',
+      description: 'Lieux saints, Khalifs généraux et compagnons historiques.',
+      path: '/lieux-personnages',
+    },
+    {
+      name: 'Horaires de prière',
+      description: 'Horaires quotidiens officiels pour Yoff, Cambérène, Ngor et Dakar.',
+      path: '/horaires-priere',
+    },
+    {
+      name: 'Calcul de la Zakat',
+      description: 'Outil de calcul de la Zakat al-Mal et de la Zakat al-Fitr.',
+      path: '/zakat',
+    },
+    {
+      name: 'Contact',
+      description: 'Contacter la rédaction d’Espace Layène.',
+      path: '/contact',
+    },
+  ]
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${baseUrl}/#navigation`,
+    name: 'Navigation principale — Espace Layène',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'SiteNavigationElement',
+      position: idx + 1,
+      name: item.name,
+      description: item.description,
+      url: resolveCanonicalUrl(baseUrl, item.path),
+    })),
   }
 }
 

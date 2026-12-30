@@ -17,6 +17,11 @@ function normalizeConnectionString(raw: string): string {
   }
 }
 
+function getPoolMax(): number {
+  const raw = Number.parseInt(process.env.PG_POOL_MAX ?? '10', 10)
+  return Number.isFinite(raw) && raw >= 1 && raw <= 30 ? raw : 10
+}
+
 function createPool(): Pool {
   const rawUrl = process.env.DATABASE_URL
   if (!rawUrl) {
@@ -27,9 +32,17 @@ function createPool(): Pool {
 
   const pool = new Pool({
     connectionString: normalizeConnectionString(rawUrl),
-    max: 10,
-    idleTimeoutMillis: 10_000,
-    connectionTimeoutMillis: 10_000,
+    max: getPoolMax(),
+    idleTimeoutMillis: 15_000,
+    connectionTimeoutMillis: 5_000,
+    statement_timeout: 5_000,
+    query_timeout: 6_000,
+    allowExitOnIdle: true,
+  })
+
+  // Prevent unhandled idle socket errors (e.g. Neon scale-to-zero reset) from crashing Node
+  pool.on('error', (err) => {
+    console.error('[pg:pool] idle client error:', err.message)
   })
 
   // Neon + Vercel Fluid Compute best practice: cleanly recycle pooled connections across invocations

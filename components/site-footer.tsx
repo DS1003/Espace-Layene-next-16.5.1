@@ -20,6 +20,7 @@ type FooterCopy = {
   tagline: string
   columns: FooterColumn[]
   location: string
+  rightsReserved: string
   backToTop: string
 }
 
@@ -48,11 +49,13 @@ const footerCopy: Record<SiteLocale, FooterCopy> = {
         title: 'Communauté',
         links: [
           { label: 'Poésies', href: '/poesies' },
+          { label: 'Affiche Appel 2027', href: '/jy-serai' },
           { label: 'Contact', href: '/contact' },
         ],
       },
     ],
     location: 'Yoff · Dakar, Sénégal',
+    rightsReserved: 'Tous droits réservés.',
     backToTop: 'Retour en haut',
   },
   AR: {
@@ -79,11 +82,13 @@ const footerCopy: Record<SiteLocale, FooterCopy> = {
         title: 'الجماعة',
         links: [
           { label: 'القصائد', href: '/poesies' },
+          { label: 'ملصق النداء 2027', href: '/jy-serai' },
           { label: 'اتصل بنا', href: '/contact' },
         ],
       },
     ],
     location: 'يوف · داكار، السنغال',
+    rightsReserved: 'جميع الحقوق محفوظة.',
     backToTop: 'العودة إلى الأعلى',
   },
   WO: {
@@ -110,11 +115,13 @@ const footerCopy: Record<SiteLocale, FooterCopy> = {
         title: 'Mbooloo mi',
         links: [
           { label: 'Xasida yi', href: '/poesies' },
+          { label: 'Affiche Appel 2027', href: '/jy-serai' },
           { label: 'Jokkondoo', href: '/contact' },
         ],
       },
     ],
     location: 'Yoff · Dakar, Senegaal',
+    rightsReserved: 'Sàñ-sàñ yépp dañu leen aar.',
     backToTop: 'Dellu kaw',
   },
 }
@@ -126,6 +133,9 @@ export function SiteFooter() {
   const { locale } = useLocale()
   const t = footerCopy[locale]
   const navCopy = siteNavigationCopy[locale]
+
+  const currentYear = new Date().getFullYear()
+  const brandName = locale === 'AR' ? 'فضاء لايين' : 'Espace Layène'
 
   return (
     <footer className="site-footer section-pad" id="espace">
@@ -168,9 +178,16 @@ export function SiteFooter() {
       </div>
 
       <div className="footer-bottom">
-        <span className="footer-copyright" suppressHydrationWarning>
-          © {new Date().getFullYear()} ESPACE LAYÈNE
-        </span>
+        <div className="footer-legal">
+          <small className="footer-copyright" suppressHydrationWarning>
+            <span className="footer-copyright-mark">©</span>{' '}
+            <time dateTime={String(currentYear)}>{currentYear}</time>{' '}
+            <Link href="/" className="footer-copyright-brand">
+              {brandName}
+            </Link>
+            . {t.rightsReserved}
+          </small>
+        </div>
         <a className="footer-back-to-top" href="#top">
           <span>{t.backToTop}</span>
           <ArrowUp size={14} aria-hidden="true" />
