@@ -9411,7 +9411,6 @@ summary:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .welcome-avatar-dock,
   .welcome-avatar-character,
   .welcome-avatar-float {
@@ -14886,7 +14885,7 @@ summary:focus-visible {
   display: none;
 }
 
-.ens-quick-links>span {
+.ens-quick-links > span {
   flex-shrink: 0;
   color: var(--text-muted);
   font-size: 11.5px;
@@ -16079,7 +16078,6 @@ summary:focus-visible {
 }
 
 @media (min-width: 1080px) {
-
   .ens-mobile-controls,
   .ens-drawer-backdrop {
     display: none;
