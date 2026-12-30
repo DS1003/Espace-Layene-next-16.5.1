@@ -1,18 +1,46 @@
 import type { Metadata } from 'next'
 import { AboutPage } from '@/components/about-page'
+import { JsonLd } from '@/components/json-ld'
+import { buildPageMetadata } from '@/lib/seo/metadata'
+import { getSeoSettings } from '@/lib/seo/settings-db'
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '@/lib/seo/structured-data'
+import { getFallbackPublicTeam } from '@/lib/team-content'
+import { listPublicTeam } from '@/lib/team-db'
 
-export const metadata: Metadata = {
-  title: 'À-propos — Espace Layène · Une vitrine du Mahdi et du Messie (PSE)',
-  description:
-    'Découvrez la mission, les engagements éditoriaux et les ressources numériques d’Espace Layène : préserver la mémoire, transmettre l’héritage du Mahdi (PSL) et rassembler la communauté en français, arabe et wolof.',
-  openGraph: {
-    title: 'À-propos d’Espace Layène',
-    description:
-      'Préserver la mémoire. Transmettre l’héritage. Rassembler les générations au Sénégal et dans la diaspora.',
-    images: ['/images/hero-mosquee-cotiere.png'],
-  },
+export const revalidate = 60
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({ path: '/a-propos' })
 }
 
-export default function AboutRoute() {
-  return <AboutPage />
+export default async function AboutRoute() {
+  const [team, settings] = await Promise.all([
+    listPublicTeam().catch((err) => {
+      console.error('[AboutRoute] Failed to load team members:', err)
+      return getFallbackPublicTeam()
+    }),
+    getSeoSettings(),
+  ])
+
+  return (
+    <>
+      <JsonLd
+        data={[
+          buildWebPageJsonLd({
+            settings,
+            path: '/a-propos',
+            name: 'À-propos et équipe — Espace Layène',
+            description:
+              'Mission, charte éditoriale, formats et équipe d’Espace Layène au service de la mémoire et de la transmission de l’Appel.',
+            pageType: 'AboutPage',
+          }),
+          buildBreadcrumbJsonLd(settings.siteUrl, [
+            { name: 'Accueil', path: '/' },
+            { name: 'À-propos', path: '/a-propos' },
+          ]),
+        ]}
+      />
+      <AboutPage team={team} />
+    </>
+  )
 }

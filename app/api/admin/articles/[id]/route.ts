@@ -76,9 +76,11 @@ export async function PATCH(
       return jsonNoStore({ error: 'Article introuvable.' }, { status: 404 })
     }
 
+    revalidatePath('/')
     revalidatePath('/actualite')
     revalidatePath(`/actualite/${existing.slug}`)
     revalidatePath(`/actualite/${updated.slug}`)
+    revalidatePath('/sitemap.xml')
 
     await logAdminAudit({
       action: 'article.update',
@@ -114,8 +116,10 @@ export async function DELETE(
       return jsonNoStore({ error: 'Article introuvable.' }, { status: 404 })
     }
 
+    revalidatePath('/')
     revalidatePath('/actualite')
     revalidatePath(`/actualite/${deleted.slug}`)
+    revalidatePath('/sitemap.xml')
 
     await logAdminAudit({
       action: 'article.delete',

@@ -17,6 +17,7 @@ import { MotionReveal } from '@/components/motion-reveal'
 import type { SiteLocale } from '@/components/site-architecture'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteNavigation } from '@/components/site-navigation'
+import { SocialLinksBar } from '@/components/social-links-bar'
 import {
   CONTACT_PHONE_DISPLAY,
   CONTACT_PHONE_TEL,
@@ -573,6 +574,8 @@ export function ContactPage() {
                       ))}
                     </div>
                   </div>
+
+                  <SocialLinksBar locale={locale} variant="contact" />
                 </div>
 
                 {/* Privacy card */}

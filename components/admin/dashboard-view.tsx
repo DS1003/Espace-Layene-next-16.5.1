@@ -3,20 +3,18 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import {
-  AlertTriangle,
-  ArrowRight,
-  ArrowUpRight,
-  Calendar,
-  Edit3,
-  Eye,
-  FilePlus2,
-  FileText,
-  Inbox,
-  Mail,
-  Sparkles,
-  Star,
-} from 'lucide-react'
+import AlertTriangle from 'reicon-react/icons/AlertTriangle'
+import ArrowRight from 'reicon-react/icons/ArrowRight'
+import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
+import Calendar from 'reicon-react/icons/Calendar'
+import Edit3 from 'reicon-react/icons/Edit'
+import Eye from 'reicon-react/icons/Eye'
+import FilePlus2 from 'reicon-react/icons/FilePlus'
+import FileText from 'reicon-react/icons/FileText'
+import Inbox from 'reicon-react/icons/Inbox'
+import Mail from 'reicon-react/icons/Envelope'
+import Sparkles from 'reicon-react/icons/Sparkles'
+import Star from 'reicon-react/icons/Star'
 import { ADM_EASE, AdmReveal } from '@/components/admin/motion'
 import { AdminBadge, AdminEmptyState } from '@/components/admin/ui'
 import type { AdminDashboardData } from '@/lib/admin/dashboard'

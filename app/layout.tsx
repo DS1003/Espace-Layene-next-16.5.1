@@ -1,46 +1,94 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { GoogleAnalytics } from '@/components/google-analytics'
+import { JsonLd } from '@/components/json-ld'
 import { LocaleProvider } from '@/components/locale-provider'
 import { PrayerScheduleProvider } from '@/components/prayer-schedule-provider'
 import { PublicChrome } from '@/components/public-chrome'
+import { getSeoSettings } from '@/lib/seo/settings-db'
+import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '@/lib/seo/structured-data'
 import './fonts.css'
 import './globals.css'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://espacelayene.org'
-const siteTitle = 'Espace Layène — Une vitrine du Mahdi et du Messie (PSE)'
-const siteDescription =
-  'Espace Layène — Une vitrine du Mahdi et du Messie (PSE). Préserver la mémoire, transmettre l’héritage et rassembler la communauté layène.'
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSeoSettings()
+  const defaultTitle = `${settings.siteName} — ${settings.siteTagline}`
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: siteTitle,
-  description: siteDescription,
-  generator: 'Espace Layène',
-  openGraph: {
-    title: 'Espace Layène — Une vitrine du Mahdi et du Messie (PSE)',
-    description:
-      'Une vitrine du Mahdi et du Messie (PSE) : enseignements, bibliothèque, poésies, lieux saints et repères quotidiens.',
-    locale: 'fr_SN',
-    type: 'website',
-    images: [
-      {
-        url: '/images/hero-mosquee-cotiere.png',
-        alt: 'Mosquée côtière sous la lune étoilée — Espace Layène',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Espace Layène — Une vitrine du Mahdi et du Messie (PSE)',
-    description:
-      'Une vitrine du Mahdi et du Messie (PSE) : enseignements, bibliothèque, poésies, lieux saints et repères quotidiens.',
-    images: ['/images/hero-mosquee-cotiere.png'],
-  },
-  icons: {
-    icon: [{ url: '/images/favicon-espace-layene-v3.png', sizes: '256x256', type: 'image/png' }],
-    shortcut: '/images/favicon-espace-layene-v3.png',
-    apple: '/images/favicon-espace-layene-v3.png',
-  },
+  const verification: Metadata['verification'] =
+    settings.googleSiteVerification || settings.bingSiteVerification
+      ? {
+          ...(settings.googleSiteVerification ? { google: settings.googleSiteVerification } : {}),
+          ...(settings.bingSiteVerification
+            ? { other: { 'msvalidate.01': settings.bingSiteVerification } }
+            : {}),
+        }
+      : undefined
+
+  const absoluteDefaultOgImage = settings.defaultOgImage.startsWith('http')
+    ? settings.defaultOgImage
+    : `${settings.siteUrl.replace(/\/+$/, '')}${settings.defaultOgImage.startsWith('/') ? '' : '/'}${settings.defaultOgImage}`
+  const isDefaultOgCard = settings.defaultOgImage === '/images/og-espace-layene.jpg'
+  const ogMime = /\.jpe?g$/i.test(settings.defaultOgImage)
+    ? 'image/jpeg'
+    : /\.png$/i.test(settings.defaultOgImage)
+      ? 'image/png'
+      : /\.webp$/i.test(settings.defaultOgImage)
+        ? 'image/webp'
+        : undefined
+
+  return {
+    metadataBase: new URL(settings.siteUrl),
+    applicationName: settings.siteName,
+    title: {
+      default: defaultTitle,
+      template: `%s | ${settings.siteName}`,
+    },
+    description: settings.defaultDescription,
+    generator: settings.siteName,
+    robots: settings.robotsIndexEnabled
+      ? {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            'max-image-preview': 'large',
+            'max-snippet': -1,
+            'max-video-preview': -1,
+          },
+        }
+      : { index: false, follow: false },
+    openGraph: {
+      title: defaultTitle,
+      description: settings.defaultDescription,
+      url: settings.siteUrl,
+      siteName: settings.siteName,
+      locale: 'fr_SN',
+      type: 'website',
+      images: [
+        {
+          url: absoluteDefaultOgImage,
+          secureUrl: absoluteDefaultOgImage,
+          alt: settings.defaultOgImageAlt,
+          ...(ogMime ? { type: ogMime } : {}),
+          ...(isDefaultOgCard ? { width: 1200, height: 630 } : {}),
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: defaultTitle,
+      description: settings.defaultDescription,
+      images: [absoluteDefaultOgImage],
+      ...(settings.twitterHandle ? { site: settings.twitterHandle } : {}),
+    },
+    verification,
+    icons: {
+      icon: [{ url: '/images/favicon-espace-layene-v3.png', sizes: '256x256', type: 'image/png' }],
+      shortcut: '/images/favicon-espace-layene-v3.png',
+      apple: '/images/favicon-espace-layene-v3.png',
+    },
+  }
 }
 
 export const viewport: Viewport = {
@@ -49,20 +97,24 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const settings = await getSeoSettings()
+
   return (
     <html lang="fr">
       <body className="antialiased">
+        <JsonLd data={[buildOrganizationJsonLd(settings), buildWebSiteJsonLd(settings)]} />
         <LocaleProvider>
           <PrayerScheduleProvider>
             <PublicChrome />
             {children}
           </PrayerScheduleProvider>
         </LocaleProvider>
+        <GoogleAnalytics measurementId={settings.ga4MeasurementId} />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

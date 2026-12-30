@@ -98,7 +98,10 @@ try {
         'admin_sessions',
         'security_rate_limits',
         'admin_audit_logs',
-        'prayer_schedule'
+        'prayer_schedule',
+        'team_members',
+        'seo_settings',
+        'seo_page_overrides'
       )
     ORDER BY table_name
   `)

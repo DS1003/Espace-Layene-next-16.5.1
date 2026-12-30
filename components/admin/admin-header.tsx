@@ -4,18 +4,16 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import {
-  Bell,
-  ChevronDown,
-  ChevronRight,
-  ExternalLink,
-  FilePlus2,
-  LogOut,
-  Mail,
-  Menu,
-  Search,
-  Shield,
-} from 'lucide-react'
+import Bell from 'reicon-react/icons/Bell'
+import ChevronDown from 'reicon-react/icons/ChevronDown'
+import ChevronRight from 'reicon-react/icons/ChevronRight'
+import ExternalLink from 'reicon-react/icons/SquareArrowRightUp'
+import FilePlus2 from 'reicon-react/icons/FilePlus'
+import LogOut from 'reicon-react/icons/Logout'
+import Mail from 'reicon-react/icons/Envelope'
+import Menu from 'reicon-react/icons/Menu'
+import Search from 'reicon-react/icons/Search'
+import Shield from 'reicon-react/icons/Shield'
 import { AdminNavIcon } from '@/components/admin/nav-icon'
 import { ALL_ADMIN_NAV_ITEMS, getAdminNavByPath } from '@/lib/admin/navigation'
 import {

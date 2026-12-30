@@ -4,15 +4,13 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import {
-  ArrowUpRight,
-  ExternalLink,
-  LogOut,
-  PanelLeftClose,
-  PanelLeftOpen,
-  Sparkles,
-  X,
-} from 'lucide-react'
+import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
+import ExternalLink from 'reicon-react/icons/SquareArrowRightUp'
+import LogOut from 'reicon-react/icons/Logout'
+import PanelLeftClose from 'reicon-react/icons/SidebarLeft'
+import PanelLeftOpen from 'reicon-react/icons/SidebarRight'
+import Sparkles from 'reicon-react/icons/Sparkles'
+import X from 'reicon-react/icons/X'
 import { AdminNavIcon } from '@/components/admin/nav-icon'
 import { ADMIN_NAV_SECTIONS } from '@/lib/admin/navigation'
 import {

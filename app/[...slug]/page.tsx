@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { BibliothequePage } from '@/components/bibliotheque-page'
+import { JsonLd } from '@/components/json-ld'
 import { LieuxPage } from '@/components/lieux-page'
 import { MahdiPage } from '@/components/mahdi-page'
 import { PoesiesPage } from '@/components/poesies-page'
-import { getSitePage, getStaticSiteParams } from '@/components/site-architecture'
+import { getPageHref, getSitePage, getStaticSiteParams } from '@/components/site-architecture'
 import { StructuredPage } from '@/components/structured-page'
 import {
-  BIBLIO_UI_COPY,
+  BIBLIO_BOOKS,
   getBiblioSectionBySlug,
   type BiblioSlug,
 } from '@/lib/bibliotheque-content'
@@ -16,19 +17,27 @@ import {
   getSermonsMahdi,
   getSermonsMessie,
 } from '@/lib/bibliotheque-loader'
-import {
-  getLieuxSectionBySlug,
-  LIEUX_UI_COPY,
-  type LieuxSlug,
-} from '@/lib/lieux-content'
+import { getLieuxSectionBySlug, type LieuxSlug } from '@/lib/lieux-content'
 import { getCompagnons, getKhalifs, getLieuxSaints } from '@/lib/lieux-loader'
 import { getMahdiPage, type MahdiSlug } from '@/lib/mahdi-content'
-import { getPoetBySlug, POESIES_UI_COPY, type PoesieSlug } from '@/lib/poesies-content'
+import { getPoetBySlug, type PoesieSlug } from '@/lib/poesies-content'
 import { getPoetPoems } from '@/lib/poesies-loader'
+import { getPublicSeoCatalogEntry } from '@/lib/seo/catalog'
+import { buildPageMetadata } from '@/lib/seo/metadata'
+import { getSeoSettings } from '@/lib/seo/settings-db'
+import {
+  buildBookCollectionJsonLd,
+  buildBreadcrumbJsonLd,
+  buildItemListPersonsJsonLd,
+  buildItemListPlacesJsonLd,
+  buildPersonJsonLd,
+  buildWebPageJsonLd,
+} from '@/lib/seo/structured-data'
 
 type PageProps = { params: Promise<{ slug: string[] }> }
 
 export const dynamicParams = false
+export const revalidate = 300
 
 export function generateStaticParams() {
   return getStaticSiteParams()
@@ -80,131 +89,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const route = getSitePage(slug)
   if (!route) return {}
 
-  const mahdiSlug = resolveMahdiSlug(slug)
-  if (mahdiSlug !== null) {
-    const page = getMahdiPage(mahdiSlug)
-    if (page) {
-      const fr = page.content.FR
-      const title =
-        mahdiSlug === ''
-          ? `${fr.title} — Dossier doctrinal · Espace Layène`
-          : `${fr.title} — Le Mahdi (PSL) · Espace Layène`
-      return {
-        title,
-        description: fr.seoDescription,
-        openGraph: {
-          title,
-          description: fr.seoDescription,
-          images: [page.heroImage],
-        },
-      }
-    }
+  const path = getPageHref(slug)
+  const catalogEntry = getPublicSeoCatalogEntry(path)
+
+  if (catalogEntry) {
+    return buildPageMetadata({ path })
   }
 
-  const biblioSlug = resolveBiblioSlug(slug)
-  if (biblioSlug !== null) {
-    const frUi = BIBLIO_UI_COPY.FR
-    if (biblioSlug === '') {
-      return {
-        title: `${frUi.overviewTitle} — Espace Layène`,
-        description: frUi.overviewLead,
-        openGraph: {
-          title: `${frUi.overviewTitle} — Espace Layène`,
-          description: frUi.overviewLead,
-          images: ['/images/bibliotheque-espace-layene.jpg'],
-        },
-      }
-    }
-    const section = getBiblioSectionBySlug(biblioSlug)
-    if (section) {
-      const title = `${section.title.FR} — Bibliothèque · Espace Layène`
-      return {
-        title,
-        description: section.lead.FR,
-        openGraph: {
-          title,
-          description: section.lead.FR,
-          images: [section.heroImage],
-        },
-      }
-    }
-  }
-
-  const poesieSlug = resolvePoesieSlug(slug)
-  if (poesieSlug !== null) {
-    const frUi = POESIES_UI_COPY.FR
-    if (poesieSlug === '') {
-      return {
-        title: `${frUi.overviewTitle} — Espace Layène`,
-        description: frUi.overviewLead,
-        openGraph: {
-          title: `${frUi.overviewTitle} — Espace Layène`,
-          description: frUi.overviewLead,
-          images: ['/images/bg-event-appel.jpg'],
-        },
-      }
-    }
-    if (poesieSlug === 'diwanes-poetes') {
-      return {
-        title: `${frUi.diwanesTitle} — Espace Layène`,
-        description: frUi.diwanesLead,
-        openGraph: {
-          title: `${frUi.diwanesTitle} — Espace Layène`,
-          description: frUi.diwanesLead,
-          images: ['/images/bg-event-appel.jpg'],
-        },
-      }
-    }
-    const poet = getPoetBySlug(poesieSlug)
-    if (poet) {
-      const title = `${poet.displayName} — Poésies & Diwanes · Espace Layène`
-      return {
-        title,
-        description: poet.shortSummary.FR,
-        openGraph: {
-          title,
-          description: poet.shortSummary.FR,
-          images: [poet.heroImage],
-        },
-      }
-    }
-  }
-
-  const lieuxSlug = resolveLieuxSlug(slug)
-  if (lieuxSlug !== null) {
-    const frUi = LIEUX_UI_COPY.FR
-    if (lieuxSlug === '') {
-      return {
-        title: `${frUi.overviewTitle} — Espace Layène`,
-        description: frUi.overviewLead,
-        openGraph: {
-          title: `${frUi.overviewTitle} — Espace Layène`,
-          description: frUi.overviewLead,
-          images: ['/images/lieux/lieu-diamalaye-yoff.jpg'],
-        },
-      }
-    }
-    const section = getLieuxSectionBySlug(lieuxSlug)
-    if (section) {
-      const title = `${section.title.FR} — Lieux & Personnages · Espace Layène`
-      return {
-        title,
-        description: section.lead.FR,
-        openGraph: {
-          title,
-          description: section.lead.FR,
-          images: [section.heroImage],
-        },
-      }
-    }
-  }
-
-  return {
+  return buildPageMetadata({
+    path,
     title: `${route.node.label.FR} — Espace Layène`,
     description: `Rubrique ${route.node.label.FR} du site Espace Layène.`,
-    // Re-enable indexing once each rubrique has published editorial content.
-    robots: { index: false, follow: true },
-  }
+    robotsIndex: false,
+  })
 }
 
 export default async function StructuredRoute({ params }: PageProps) {
@@ -212,26 +109,102 @@ export default async function StructuredRoute({ params }: PageProps) {
   const route = getSitePage(slug)
   if (!route) notFound()
 
+  const path = getPageHref(slug)
+  const settings = await getSeoSettings()
+  const catalogEntry = getPublicSeoCatalogEntry(path)
+
+  const breadcrumbItems = route.breadcrumbs.map((node, idx) => ({
+    name: node.label.FR,
+    path: idx === 0 ? '/' : getPageHref(route.path.slice(0, idx)),
+  }))
+
+  const baseJsonLd: Array<Record<string, unknown>> = [
+    buildBreadcrumbJsonLd(settings.siteUrl, breadcrumbItems),
+    buildWebPageJsonLd({
+      settings,
+      path,
+      name: catalogEntry?.defaultTitle ?? route.node.label.FR,
+      description: catalogEntry?.defaultDescription ?? `Rubrique ${route.node.label.FR} — Espace Layène`,
+      pageType: slug.length === 1 ? 'CollectionPage' : 'WebPage',
+    }),
+  ]
+
   const mahdiSlug = resolveMahdiSlug(slug)
   if (mahdiSlug !== null) {
-    return <MahdiPage slug={mahdiSlug} />
+    if (mahdiSlug === 'issa') {
+      const page = getMahdiPage('issa')
+      if (page) {
+        baseJsonLd.push(
+          buildPersonJsonLd({
+            settings,
+            path,
+            name: 'Seydina Issa Rohou Lahi (PSL)',
+            description: page.content.FR.seoDescription,
+            image: page.heroImage,
+          }),
+        )
+      }
+    }
+    return (
+      <>
+        <JsonLd data={baseJsonLd} />
+        <MahdiPage slug={mahdiSlug} />
+      </>
+    )
   }
 
   const biblioSlug = resolveBiblioSlug(slug)
   if (biblioSlug !== null) {
     if (biblioSlug === 'sermon-du-mahdi') {
-      return <BibliothequePage slug={biblioSlug} sermons={getSermonsMahdi()} />
+      return (
+        <>
+          <JsonLd data={baseJsonLd} />
+          <BibliothequePage slug={biblioSlug} sermons={getSermonsMahdi()} />
+        </>
+      )
     }
     if (biblioSlug === 'sermon-du-messie') {
-      return <BibliothequePage slug={biblioSlug} sermons={getSermonsMessie()} />
+      return (
+        <>
+          <JsonLd data={baseJsonLd} />
+          <BibliothequePage slug={biblioSlug} sermons={getSermonsMessie()} />
+        </>
+      )
     }
     if (biblioSlug === 'enseignements') {
-      return <BibliothequePage slug={biblioSlug} enseignements={getEnseignements()} />
+      return (
+        <>
+          <JsonLd data={baseJsonLd} />
+          <BibliothequePage slug={biblioSlug} enseignements={getEnseignements()} />
+        </>
+      )
     }
     if (biblioSlug === 'livres') {
-      return <BibliothequePage slug={biblioSlug} />
+      baseJsonLd.push(
+        buildBookCollectionJsonLd({
+          settings,
+          books: BIBLIO_BOOKS.map((book) => ({
+            title: book.title.FR,
+            author: book.author.FR,
+            description: book.description.FR,
+            pdfHref: book.pdfHref,
+            coverImage: book.cover,
+          })),
+        }),
+      )
+      return (
+        <>
+          <JsonLd data={baseJsonLd} />
+          <BibliothequePage slug={biblioSlug} />
+        </>
+      )
     }
-    return <BibliothequePage slug={biblioSlug} />
+    return (
+      <>
+        <JsonLd data={baseJsonLd} />
+        <BibliothequePage slug={biblioSlug} />
+      </>
+    )
   }
 
   const poesieSlug = resolvePoesieSlug(slug)
@@ -240,22 +213,95 @@ export default async function StructuredRoute({ params }: PageProps) {
       poesieSlug !== '' && poesieSlug !== 'diwanes-poetes'
         ? getPoetPoems(poesieSlug)
         : []
-    return <PoesiesPage slug={poesieSlug} poems={poems} />
+    if (poesieSlug !== '' && poesieSlug !== 'diwanes-poetes') {
+      const poet = getPoetBySlug(poesieSlug)
+      if (poet) {
+        baseJsonLd.push(
+          buildPersonJsonLd({
+            settings,
+            path,
+            name: poet.displayName,
+            description: poet.shortSummary.FR,
+            image: poet.heroImage,
+            jobTitle: 'Poète layène',
+          }),
+        )
+      }
+    }
+    return (
+      <>
+        <JsonLd data={baseJsonLd} />
+        <PoesiesPage slug={poesieSlug} poems={poems} />
+      </>
+    )
   }
 
   const lieuxSlug = resolveLieuxSlug(slug)
   if (lieuxSlug !== null) {
     if (lieuxSlug === 'lieux-saints') {
-      return <LieuxPage slug={lieuxSlug} lieuxSaints={getLieuxSaints()} />
+      const lieuxSaints = getLieuxSaints()
+      baseJsonLd.push(
+        buildItemListPlacesJsonLd({
+          settings,
+          path,
+          name: 'Lieux saints de la communauté layène',
+          places: lieuxSaints.map((lieu) => ({
+            name: lieu.name,
+            description: lieu.summary,
+            image: lieu.heroImage,
+          })),
+        }),
+      )
+      return (
+        <>
+          <JsonLd data={baseJsonLd} />
+          <LieuxPage slug={lieuxSlug} lieuxSaints={lieuxSaints} />
+        </>
+      )
     }
     if (lieuxSlug === 'khalifs') {
-      return <LieuxPage slug={lieuxSlug} khalifs={getKhalifs()} />
+      const khalifs = getKhalifs()
+      baseJsonLd.push(
+        buildItemListPersonsJsonLd({
+          settings,
+          path,
+          name: 'Les Khalifs généraux des Layènes',
+          persons: khalifs.map((k) => ({
+            name: k.name,
+            description: k.summary,
+            jobTitle: k.rankLabel,
+            image: k.portrait,
+          })),
+        }),
+      )
+      return (
+        <>
+          <JsonLd data={baseJsonLd} />
+          <LieuxPage slug={lieuxSlug} khalifs={khalifs} />
+        </>
+      )
     }
     if (lieuxSlug === 'compagnons') {
-      return <LieuxPage slug={lieuxSlug} compagnons={getCompagnons()} />
+      const compagnons = getCompagnons()
+      return (
+        <>
+          <JsonLd data={baseJsonLd} />
+          <LieuxPage slug={lieuxSlug} compagnons={compagnons} />
+        </>
+      )
     }
-    return <LieuxPage slug={lieuxSlug} />
+    return (
+      <>
+        <JsonLd data={baseJsonLd} />
+        <LieuxPage slug={lieuxSlug} />
+      </>
+    )
   }
 
-  return <StructuredPage route={route} />
+  return (
+    <>
+      <JsonLd data={baseJsonLd} />
+      <StructuredPage route={route} />
+    </>
+  )
 }

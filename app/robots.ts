@@ -1,8 +1,22 @@
 import type { MetadataRoute } from 'next'
+import { getSeoSettings } from '@/lib/seo/settings-db'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://espacelayene.org'
+export const revalidate = 300
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const settings = await getSeoSettings()
+  const siteUrl = settings.siteUrl.replace(/\/+$/, '')
+
+  if (!settings.robotsIndexEnabled) {
+    return {
+      rules: {
+        userAgent: '*',
+        disallow: '/',
+      },
+      sitemap: `${siteUrl}/sitemap.xml`,
+    }
+  }
+
   return {
     rules: {
       userAgent: '*',
@@ -10,5 +24,6 @@ export default function robots(): MetadataRoute.Robots {
       disallow: ['/admin', '/admin/', '/api/'],
     },
     sitemap: `${siteUrl}/sitemap.xml`,
+    host: siteUrl,
   }
 }

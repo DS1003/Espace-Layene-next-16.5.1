@@ -1,3 +1,4 @@
+import { cache } from 'react'
 import { isAdminAuthenticated, isAdminPasswordConfigured } from '@/lib/admin-auth'
 import {
   DEFAULT_ADMIN_USER,
@@ -5,7 +6,7 @@ import {
   type AdminSession,
 } from '@/lib/admin/permissions'
 
-export async function getCurrentAdminSession(): Promise<AdminSession> {
+export const getCurrentAdminSession = cache(async (): Promise<AdminSession> => {
   const passwordConfigured = isAdminPasswordConfigured()
   const authenticated = passwordConfigured ? await isAdminAuthenticated() : false
 
@@ -24,4 +25,4 @@ export async function getCurrentAdminSession(): Promise<AdminSession> {
     user: DEFAULT_ADMIN_USER,
     permissions: ROLE_PERMISSIONS[DEFAULT_ADMIN_USER.role],
   }
-}
+})

@@ -23,6 +23,7 @@ import type { SiteLocale } from '@/components/site-architecture'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteNavigation } from '@/components/site-navigation'
 import { TeamSection } from '@/components/team-section'
+import type { PublicTeamData } from '@/lib/team-content'
 
 type IconItem = {
   number: string
@@ -534,7 +535,7 @@ const copy: Record<SiteLocale, AboutCopy> = {
 /**
  * Editorial "About" page presenting Espace Layène's mission, charter, formats, and ecosystem.
  */
-export function AboutPage() {
+export function AboutPage({ team }: { team?: PublicTeamData }) {
   const { locale } = useLocale()
   const t = copy[locale]
   const isArabic = locale === 'AR'
@@ -756,7 +757,7 @@ export function AboutPage() {
           </div>
         </section>
 
-        <TeamSection locale={locale} variant="full" />
+        <TeamSection locale={locale} variant="full" team={team} />
 
         <section className="about-cta-band" aria-labelledby="about-cta-title">
           <div className="about-inner about-cta-inner">

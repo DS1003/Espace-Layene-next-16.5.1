@@ -1,15 +1,46 @@
+import type { Metadata } from 'next'
 import { HomePage } from '@/components/home-page'
+import { JsonLd } from '@/components/json-ld'
 import { listPublishedArticles } from '@/lib/articles'
+import { buildPageMetadata } from '@/lib/seo/metadata'
+import { getSeoSettings } from '@/lib/seo/settings-db'
+import { buildAppel2027EventJsonLd, buildWebPageJsonLd } from '@/lib/seo/structured-data'
+import { getFallbackPublicTeam } from '@/lib/team-content'
+import { listPublicTeam } from '@/lib/team-db'
 
 export const revalidate = 60
 
-export default async function Page() {
-  let latestArticles: Awaited<ReturnType<typeof listPublishedArticles>> = []
-  try {
-    latestArticles = await listPublishedArticles({ limit: 8 })
-  } catch (err) {
-    console.error('[HomePage] Failed to load published articles:', err)
-  }
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({ path: '/' })
+}
 
-  return <HomePage latestArticles={latestArticles} />
+export default async function Page() {
+  const [articlesResult, teamResult, settings] = await Promise.all([
+    listPublishedArticles({ limit: 8 }).catch((err) => {
+      console.error('[HomePage] Failed to load published articles:', err)
+      return []
+    }),
+    listPublicTeam().catch((err) => {
+      console.error('[HomePage] Failed to load team members:', err)
+      return getFallbackPublicTeam()
+    }),
+    getSeoSettings(),
+  ])
+
+  const pageJsonLd = [
+    buildWebPageJsonLd({
+      settings,
+      path: '/',
+      name: `${settings.siteName} — ${settings.siteTagline}`,
+      description: settings.defaultDescription,
+    }),
+    buildAppel2027EventJsonLd({ settings, path: '/actualite/appel' }),
+  ]
+
+  return (
+    <>
+      <JsonLd data={pageJsonLd} />
+      <HomePage latestArticles={articlesResult} team={teamResult} />
+    </>
+  )
 }

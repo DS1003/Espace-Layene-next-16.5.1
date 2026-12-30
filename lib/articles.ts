@@ -27,6 +27,12 @@ type SummaryRow = {
   status: ArticleStatus
   featured: boolean
   reading_minutes: number
+  seo_title: string | null
+  seo_description: string | null
+  seo_keyword: string | null
+  seo_og_image: string | null
+  seo_image_alt: string | null
+  seo_canonical_url: string | null
   published_at: Date | string | null
   created_at: Date | string
   updated_at: Date | string
@@ -45,6 +51,8 @@ const SUMMARY_COLUMNS = `
   excerpt_fr, excerpt_ar, excerpt_wo,
   category, author, cover_image,
   status, featured, reading_minutes,
+  seo_title, seo_description, seo_keyword,
+  seo_og_image, seo_image_alt, seo_canonical_url,
   published_at, created_at, updated_at
 `
 
@@ -74,6 +82,12 @@ function mapSummary(row: SummaryRow): ArticleSummary {
     status: row.status,
     featured: Boolean(row.featured),
     readingMinutes: Number(row.reading_minutes) || 1,
+    seoTitle: row.seo_title ?? null,
+    seoDescription: row.seo_description ?? null,
+    seoKeyword: row.seo_keyword ?? null,
+    seoOgImage: row.seo_og_image ?? null,
+    seoImageAlt: row.seo_image_alt ?? null,
+    seoCanonicalUrl: row.seo_canonical_url ?? null,
     publishedAt: toIso(row.published_at),
     createdAt: toIso(row.created_at) ?? new Date().toISOString(),
     updatedAt: toIso(row.updated_at) ?? new Date().toISOString(),
@@ -123,6 +137,18 @@ export function validateArticleInput(raw: unknown): {
   const slug = typeof obj.slug === 'string' ? slugifyArticleTitle(obj.slug) : undefined
   const featured = Boolean(obj.featured)
 
+  const seoTitle = typeof obj.seoTitle === 'string' ? normalizeOptional(obj.seoTitle)?.slice(0, 180) ?? null : null
+  const seoDescription =
+    typeof obj.seoDescription === 'string' ? normalizeOptional(obj.seoDescription)?.slice(0, 320) ?? null : null
+  const seoKeyword =
+    typeof obj.seoKeyword === 'string' ? normalizeOptional(obj.seoKeyword)?.slice(0, 120) ?? null : null
+  const seoOgImage =
+    typeof obj.seoOgImage === 'string' ? normalizeOptional(obj.seoOgImage) : null
+  const seoImageAlt =
+    typeof obj.seoImageAlt === 'string' ? normalizeOptional(obj.seoImageAlt)?.slice(0, 220) ?? null : null
+  const seoCanonicalUrl =
+    typeof obj.seoCanonicalUrl === 'string' ? normalizeOptional(obj.seoCanonicalUrl) : null
+
   if (titleFr.length < 3 || titleFr.length > 180 || hasControlOrNewline(titleFr)) {
     return { error: 'Le titre français doit contenir entre 3 et 180 caractères.' }
   }
@@ -155,6 +181,22 @@ export function validateArticleInput(raw: unknown): {
         'L’image de couverture doit être un fichier bitmap local /images/... ou une URL publique https://.',
     }
   }
+  if (!isValidCoverUrl(seoOgImage)) {
+    return {
+      error:
+        'L’image Open Graph doit être un fichier bitmap local /images/... ou une URL publique https://.',
+    }
+  }
+  if (seoCanonicalUrl) {
+    try {
+      const parsed = new URL(seoCanonicalUrl)
+      if (parsed.protocol !== 'https:' || parsed.username || parsed.password) {
+        return { error: 'L’URL canonique doit être une URL absolue https://.' }
+      }
+    } catch {
+      return { error: 'L’URL canonique est invalide.' }
+    }
+  }
 
   return {
     data: {
@@ -173,6 +215,12 @@ export function validateArticleInput(raw: unknown): {
       coverImage,
       status: statusRaw,
       featured,
+      seoTitle,
+      seoDescription,
+      seoKeyword,
+      seoOgImage,
+      seoImageAlt,
+      seoCanonicalUrl,
     },
   }
 }
@@ -239,6 +287,34 @@ export async function getPublishedArticleBySlug(slug: string): Promise<ArticleFu
     [slug],
   )
   return rows[0] ? mapFull(rows[0]) : null
+}
+
+export async function listSitemapArticles(): Promise<
+  Array<{ slug: string; updatedAt: string; publishedAt: string | null }>
+> {
+  if (!isDatabaseConfigured()) return []
+  try {
+    const pool = getDbPool()
+    const { rows } = await pool.query<{
+      slug: string
+      updated_at: Date | string
+      published_at: Date | string | null
+    }>(
+      `SELECT slug, updated_at, published_at
+       FROM articles
+       WHERE status = 'published'
+       ORDER BY published_at DESC NULLS LAST, updated_at DESC
+       LIMIT 1000`,
+    )
+    return rows.map((r) => ({
+      slug: r.slug,
+      updatedAt: toIso(r.updated_at) ?? new Date().toISOString(),
+      publishedAt: toIso(r.published_at),
+    }))
+  } catch (err) {
+    console.error('[articles:listSitemapArticles]', err)
+    return []
+  }
 }
 
 export async function listRelatedPublishedArticles(
@@ -316,13 +392,19 @@ export async function createArticle(input: ArticleWriteInput): Promise<ArticleFu
       excerpt_fr, excerpt_ar, excerpt_wo,
       content_fr, content_ar, content_wo,
       category, author, cover_image,
-      status, featured, reading_minutes, published_at
+      status, featured, reading_minutes,
+      seo_title, seo_description, seo_keyword,
+      seo_og_image, seo_image_alt, seo_canonical_url,
+      published_at
     ) VALUES (
       $1, $2, $3, $4,
       $5, $6, $7,
       $8, $9, $10,
       $11, $12, $13,
-      $14, $15, $16, $17
+      $14, $15, $16,
+      $17, $18, $19,
+      $20, $21, $22,
+      $23
     )
     RETURNING ${FULL_COLUMNS}`,
     [
@@ -342,6 +424,12 @@ export async function createArticle(input: ArticleWriteInput): Promise<ArticleFu
       input.status,
       Boolean(input.featured),
       readingMinutes,
+      input.seoTitle ?? null,
+      input.seoDescription ?? null,
+      input.seoKeyword ?? null,
+      input.seoOgImage ?? null,
+      input.seoImageAlt ?? null,
+      input.seoCanonicalUrl ?? null,
       publishedAt,
     ],
   )
@@ -383,9 +471,15 @@ export async function updateArticle(
          status = $14,
          featured = $15,
          reading_minutes = $16,
-         published_at = $17,
+         seo_title = $17,
+         seo_description = $18,
+         seo_keyword = $19,
+         seo_og_image = $20,
+         seo_image_alt = $21,
+         seo_canonical_url = $22,
+         published_at = $23,
          updated_at = NOW()
-     WHERE id = $18
+     WHERE id = $24
      RETURNING ${FULL_COLUMNS}`,
     [
       slug,
@@ -404,6 +498,12 @@ export async function updateArticle(
       input.status,
       Boolean(input.featured),
       readingMinutes,
+      input.seoTitle ?? null,
+      input.seoDescription ?? null,
+      input.seoKeyword ?? null,
+      input.seoOgImage ?? null,
+      input.seoImageAlt ?? null,
+      input.seoCanonicalUrl ?? null,
       publishedAt,
       id,
     ],

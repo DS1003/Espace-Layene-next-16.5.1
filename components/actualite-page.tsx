@@ -206,7 +206,17 @@ function ArticleCoverMedia({
       />
     )
   }
-  return <img src={resolved} alt={alt} className="actu-cover-img is-raw" loading="lazy" />
+  return (
+    <Image
+      src={resolved}
+      alt={alt}
+      fill
+      unoptimized
+      loading={priority ? 'eager' : 'lazy'}
+      sizes="(max-width: 700px) 100vw, (max-width: 1080px) 50vw, 420px"
+      className="actu-cover-img is-raw"
+    />
+  )
 }
 
 export function ActualiteListPage({

@@ -11,6 +11,7 @@ export type AdminNavIconKey =
   | 'notifications'
   | 'users'
   | 'translations'
+  | 'seo'
   | 'settings'
   | 'security'
 
@@ -103,6 +104,19 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
         status: 'active',
         requiredPermission: 'content:manage',
         publicHref: '/horaires-priere',
+      },
+      {
+        id: 'equipe',
+        slug: 'equipe',
+        href: '/admin/equipe',
+        label: 'Équipe',
+        shortDescription: 'Ajout, édition, tri et photos Cloudinary des responsables et collaborateurs.',
+        sectionId: 'contents',
+        sectionLabel: 'Gestion des contenus',
+        icon: 'users',
+        status: 'active',
+        requiredPermission: 'content:manage',
+        publicHref: '/a-propos#equipe',
       },
       {
         id: 'bibliotheque',
@@ -216,6 +230,19 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
         icon: 'translations',
         status: 'planned',
         requiredPermission: 'admin:settings',
+      },
+      {
+        id: 'seo',
+        slug: 'seo',
+        href: '/admin/seo',
+        label: 'SEO & Référencement',
+        shortDescription: 'Métadonnées globales, overrides par page, vérifications Google/Bing et diagnostics.',
+        sectionId: 'administration',
+        sectionLabel: 'Administration',
+        icon: 'seo',
+        status: 'active',
+        requiredPermission: 'admin:settings',
+        publicHref: '/sitemap.xml',
       },
       {
         id: 'parametres',

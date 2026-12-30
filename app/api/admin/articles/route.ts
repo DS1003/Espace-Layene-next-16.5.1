@@ -46,8 +46,10 @@ export async function POST(request: Request) {
     }
 
     const article = await createArticle(data)
+    revalidatePath('/')
     revalidatePath('/actualite')
     revalidatePath(`/actualite/${article.slug}`)
+    revalidatePath('/sitemap.xml')
 
     await logAdminAudit({
       action: 'article.create',

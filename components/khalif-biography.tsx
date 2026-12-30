@@ -49,7 +49,7 @@ const copy: Record<SiteLocale, KhalifBioCopy> = {
           {
             label: 'Filiation',
             detail:
-              'Selon les sources communautaires, il est présenté comme le fils de Seydina Ababacar Laye et de Sokhna Fatou Lo Diop (petit-fils de Seydina Limamou Lahi Al Mahdi et de Thierno Mbaye Sylla) ; certaines couvertures de presse le mentionnent également comme le premier fils de Mame Babacar Laye (ou évoquent sa filiation avec Seydina Issa Laye).',
+              'Il est présenté comme le fils de Seydina Ababacar Laye et de Sokhna Fatou Lo Diop (petit-fils de Seydina Limamou Lahi Al Mahdi et de Thierno Mbaye Sylla) ; certaines couvertures de presse le mentionnent également comme le premier fils de Mame Babacar Laye (ou évoquent sa filiation avec Seydina Issa Laye).',
           },
         ],
       },
@@ -98,7 +98,7 @@ const copy: Record<SiteLocale, KhalifBioCopy> = {
           {
             label: 'النسب',
             detail:
-              'وفق المصادر المجتمعية، هو نجل سيدنا أبابكر لاي وسوخنا فاتو لو ديوب (حفيد سيدنا الإمام المهدي وتيرنو مباي سيلا)، كما تذكر بعض المصادر الصحفية كونه الابن الأكبر لمام بابكر لاي أو تشير إلى صلته بسيدنا عيسى لاي.',
+              'هو نجل سيدنا أبابكر لاي وسوخنا فاتو لو ديوب (حفيد سيدنا الإمام المهدي وتيرنو مباي سيلا)، كما تذكر بعض المصادر الصحفية كونه الابن الأكبر لمام بابكر لاي أو تشير إلى صلته بسيدنا عيسى لاي.',
           },
         ],
       },
@@ -148,7 +148,7 @@ const copy: Record<SiteLocale, KhalifBioCopy> = {
           {
             label: 'Askan',
             detail:
-              'Ci xibaari mbooloo mi, doomu Seydina Ababacar Laye ak Sokhna Fatou Lo Diop la (sët ci Seydina Limamou Lahi Al Mahdi ak Thierno Mbaye Sylla) ; yenn xibaar yi dañuy wax itam ne taawu Mame Babacar Laye la walla ñu tudd bokkam ak Seydina Issa Laye.',
+              'Doomu Seydina Ababacar Laye ak Sokhna Fatou Lo Diop la (sët ci Seydina Limamou Lahi Al Mahdi ak Thierno Mbaye Sylla) ; yenn xibaar yi dañuy wax itam ne taawu Mame Babacar Laye la walla ñu tudd bokkam ak Seydina Issa Laye.',
           },
         ],
       },

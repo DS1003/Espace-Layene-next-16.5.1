@@ -17,6 +17,7 @@ import { SiteNavigation } from '@/components/site-navigation'
 import { StatisticsStrip } from '@/components/statistics-strip'
 import { TeamSection } from '@/components/team-section'
 import type { ArticleSummary } from '@/lib/articles-types'
+import type { PublicTeamData } from '@/lib/team-content'
 import ScrollFloat from '@/components/ScrollFloat'
 import ScrollReveal from '@/components/ScrollReveal'
 import TextLoop from '@/components/TextLoop'
@@ -154,8 +155,10 @@ const EMPTY_ARTICLES: ArticleSummary[] = []
  */
 export function HomePage({
   latestArticles = EMPTY_ARTICLES,
+  team,
 }: {
   latestArticles?: ArticleSummary[]
+  team?: PublicTeamData
 }) {
   const { locale } = useLocale()
   const t = copy[locale]
@@ -377,7 +380,7 @@ export function HomePage({
 
         <HomeActualiteSection locale={locale} articles={latestArticles} />
 
-        <TeamSection locale={locale} variant="home" />
+        <TeamSection locale={locale} variant="home" team={team} />
 
         <section className="event-section section-pad" id="actualites">
           <div className="event-bg" aria-hidden="true">

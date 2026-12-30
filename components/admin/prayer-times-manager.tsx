@@ -3,18 +3,16 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { motion, useReducedMotion } from 'framer-motion'
-import {
-  AlertCircle,
-  ArrowUpRight,
-  Check,
-  CloudSun,
-  Moon,
-  RotateCcw,
-  Save,
-  Sun,
-  Sunrise,
-  Sunset,
-} from 'lucide-react'
+import AlertCircle from 'reicon-react/icons/AlertCircle'
+import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
+import Check from 'reicon-react/icons/Check'
+import CloudSun from 'reicon-react/icons/CloudSun'
+import Moon from 'reicon-react/icons/Moon'
+import RotateCcw from 'reicon-react/icons/RotateLeft'
+import Save from 'reicon-react/icons/Save'
+import Sun from 'reicon-react/icons/Sun'
+import Sunrise from 'reicon-react/icons/Sunrise'
+import Sunset from 'reicon-react/icons/Sunset'
 import { useAdminShell } from '@/components/admin/admin-shell'
 import { ADM_EASE } from '@/components/admin/motion'
 import { AdminPageHeader } from '@/components/admin/ui'

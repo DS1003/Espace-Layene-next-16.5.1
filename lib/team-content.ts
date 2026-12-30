@@ -1,6 +1,7 @@
 import type { SiteLocale } from '@/components/site-architecture'
 
 export type TeamPole = 'direction' | 'media' | 'edition-tech'
+export type TeamMemberType = 'responsable' | 'collaborateur'
 
 export type TeamTone =
   | 'ocean'
@@ -22,6 +23,143 @@ export type TeamIconKey =
   | 'document'
   | 'translate'
   | 'shield'
+
+export const TEAM_POLES: readonly TeamPole[] = ['direction', 'media', 'edition-tech'] as const
+export const TEAM_MEMBER_TYPES: readonly TeamMemberType[] = [
+  'responsable',
+  'collaborateur',
+] as const
+export const TEAM_TONES: readonly TeamTone[] = [
+  'ocean',
+  'azure',
+  'champagne',
+  'lagoon',
+  'slate',
+  'midnight',
+  'mist',
+  'bronze',
+  'celestial',
+] as const
+export const TEAM_ICON_KEYS: readonly TeamIconKey[] = [
+  'crown',
+  'message',
+  'coins',
+  'camera',
+  'video',
+  'document',
+  'translate',
+  'shield',
+] as const
+
+export const TEAM_TONE_LABELS: Record<TeamTone, { label: string; swatch: string }> = {
+  ocean: { label: 'Océan Layène', swatch: 'linear-gradient(135deg, #1d75ad, #072e49)' },
+  azure: { label: 'Azur côtier', swatch: 'linear-gradient(135deg, #4d90bb, #153f5e)' },
+  champagne: { label: 'Or champagne', swatch: 'linear-gradient(135deg, #d7c089, #755d2c)' },
+  lagoon: { label: 'Lagon ardoise', swatch: 'linear-gradient(135deg, #5c9aa8, #1b434f)' },
+  slate: { label: 'Ardoise marine', swatch: 'linear-gradient(135deg, #6a8499, #243645)' },
+  midnight: { label: 'Bleu nuit', swatch: 'linear-gradient(135deg, #104870, #041b2c)' },
+  mist: { label: 'Brume d’aube', swatch: 'linear-gradient(135deg, #7da0b8, #2c475c)' },
+  bronze: { label: 'Bronze sobre', swatch: 'linear-gradient(135deg, #ae9e7c, #4f442f)' },
+  celestial: { label: 'Céleste', swatch: 'linear-gradient(135deg, #527fa5, #18344c)' },
+}
+
+export const TEAM_ICON_LABELS: Record<TeamIconKey, string> = {
+  crown: 'Coordination',
+  message: 'Communication',
+  coins: 'Trésorerie',
+  camera: 'Photographie',
+  video: 'Audiovisuel',
+  document: 'Rédaction',
+  translate: 'Traduction',
+  shield: 'Qualité',
+}
+
+export type TeamMemberRecord = {
+  id: number
+  slug: string
+  name: string
+  memberType: TeamMemberType
+  pole: TeamPole
+  tone: TeamTone
+  icon: TeamIconKey | null
+  rolesFr: string[]
+  rolesAr: string[]
+  rolesWo: string[]
+  photoUrl: string | null
+  photoPublicId: string | null
+  hideAvatar: boolean
+  featured: boolean
+  sortOrder: number
+  isActive: boolean
+  createdAt: string
+  updatedAt: string
+}
+
+export type TeamWriteInput = {
+  name: string
+  slug?: string
+  memberType: TeamMemberType
+  pole: TeamPole
+  tone: TeamTone
+  icon: TeamIconKey | null
+  rolesFr: string[]
+  rolesAr: string[]
+  rolesWo: string[]
+  photoUrl: string | null
+  photoPublicId: string | null
+  hideAvatar: boolean
+  featured: boolean
+  sortOrder: number
+  isActive: boolean
+}
+
+export type PublicTeamData = {
+  responsables: TeamMember[]
+  collaborateurs: TeamCollaborator[]
+}
+
+export function slugifyTeamName(raw: string): string {
+  return raw
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 88)
+}
+
+const SAFE_LOCAL_TEAM_PHOTO_RE = /^\/images\/[a-zA-Z0-9._/-]+\.(?:png|jpe?g|webp|avif)$/i
+
+export function isValidTeamPhotoUrl(url: string | null | undefined): boolean {
+  if (!url) return true
+  const trimmed = url.trim()
+  if (!trimmed) return true
+  if (trimmed.length > 512 || /[\r\n\0\\]/.test(trimmed)) return false
+
+  if (trimmed.startsWith('/')) {
+    if (trimmed.includes('..') || trimmed.includes('//')) return false
+    return SAFE_LOCAL_TEAM_PHOTO_RE.test(trimmed)
+  }
+
+  try {
+    const parsed = new URL(trimmed)
+    if (parsed.protocol !== 'https:') return false
+    if (parsed.hostname !== 'res.cloudinary.com') return false
+    if (parsed.username || parsed.password) return false
+    if (!parsed.pathname.includes('/image/upload/')) return false
+    if (/\.(?:svgz?|html?|xhtml|js)$/i.test(parsed.pathname)) return false
+    return true
+  } catch {
+    return false
+  }
+}
+
+export function getFallbackPublicTeam(): PublicTeamData {
+  return {
+    responsables: TEAM_MEMBERS,
+    collaborateurs: TEAM_COLLABORATORS,
+  }
+}
 
 export type TeamMember = {
   id: string
@@ -184,6 +322,11 @@ export const TEAM_COLLABORATORS: TeamCollaborator[] = [
     name: 'Babacar Laye Sarr',
     tone: 'bronze',
   },
+  {
+    id: 'daouda-laye-ndoye',
+    name: 'Daouda Laye Ndoye',
+    tone: 'mist',
+  },
 ]
 
 export const TEAM_COPY: Record<
@@ -196,6 +339,8 @@ export const TEAM_COPY: Record<
     railCtaEyebrow: string
     railCtaTitle: string
     railCtaSub: string
+    railRespCta: string
+    railCollabCta: string
     prevLabel: string
     nextLabel: string
     fullEyebrow: string
@@ -218,9 +363,11 @@ export const TEAM_COPY: Record<
     homeIntro:
       'Coordination, création visuelle, documentation, numérique, traduction et modération : responsables et collaborateurs font vivre le portail au quotidien.',
     viewAllCta: 'Voir toute l’équipe',
-    railCtaEyebrow: 'Responsables & collaborateurs',
-    railCtaTitle: 'Découvrir toute l’équipe',
-    railCtaSub: '9 responsables · 5 collaborateurs engagés',
+    railCtaEyebrow: 'Équipe complète',
+    railCtaTitle: 'Accéder directement',
+    railCtaSub: 'Choisissez la section à consulter :',
+    railRespCta: 'Les responsables',
+    railCollabCta: 'Les collaborateurs',
     prevLabel: 'Membre précédent',
     nextLabel: 'Membre suivant',
     fullEyebrow: 'Les responsables',
@@ -231,7 +378,7 @@ export const TEAM_COPY: Record<
     collabEyebrow: 'Soutien & engagement',
     collabTitle: 'Les collaborateurs',
     collabRoleLabel: 'Collaborateur',
-    collabCountBadge: '5 collaborateurs',
+    collabCountBadge: '6 collaborateurs',
     avatarAltPrefix: 'Portrait de',
     filtersLabel: 'Filtrer par pôle',
     poleLabels: {
@@ -252,9 +399,11 @@ export const TEAM_COPY: Record<
     homeIntro:
       'تنسيق وتصميم وتوثيق وحلول رقمية وترجمة وإشراف: مسؤولون ومتعاونون يعملون يومياً لإحياء البوابة وخدمة الجماعة.',
     viewAllCta: 'عرض كامل الفريق',
-    railCtaEyebrow: 'المسؤولون والمتعاونون',
-    railCtaTitle: 'تعرّف على كامل الفريق',
-    railCtaSub: '9 مسؤولين · 5 متعاونين',
+    railCtaEyebrow: 'الفريق كاملاً',
+    railCtaTitle: 'وصول مباشر',
+    railCtaSub: 'اختر القسم الذي تريد تصفحه:',
+    railRespCta: 'المسؤولون',
+    railCollabCta: 'المتعاونون',
     prevLabel: 'العضو السابق',
     nextLabel: 'العضو التالي',
     fullEyebrow: 'المسؤولون',
@@ -265,7 +414,7 @@ export const TEAM_COPY: Record<
     collabEyebrow: 'الدعم والمشاركة',
     collabTitle: 'المتعاونون',
     collabRoleLabel: 'متعاون',
-    collabCountBadge: '5 متعاونين',
+    collabCountBadge: '6 متعاونين',
     avatarAltPrefix: 'صورة',
     filtersLabel: 'تصفية حسب القسم',
     poleLabels: {
@@ -286,9 +435,11 @@ export const TEAM_COPY: Record<
     homeIntro:
       'Kooñ, nataal, mbind, informatik, firi ak toppatoo : kilifa yi ak jàppalekat yi ñoo yor barab bi bés bu nekk.',
     viewAllCta: 'Gis mbooloo mi lépp',
-    railCtaEyebrow: 'Kilifa ak jàppalekat yi',
-    railCtaTitle: 'Xam mbooloo mi lépp',
-    railCtaSub: '9 kilifa · 5 jàppalekat',
+    railCtaEyebrow: 'Mbooloo mi lépp',
+    railCtaTitle: 'Dem ci gaawaay',
+    railCtaSub: 'Tànnal pàcc bi nga bëgg a gis :',
+    railRespCta: 'Kilifa yi',
+    railCollabCta: 'Jàppalekat yi',
     prevLabel: 'Nit ki jiitu',
     nextLabel: 'Nit ki ci topp',
     fullEyebrow: 'Kilifa yi',
@@ -299,7 +450,7 @@ export const TEAM_COPY: Record<
     collabEyebrow: 'Jàppale ak booloo',
     collabTitle: 'Jàppalekat yi',
     collabRoleLabel: 'Jàppalekat',
-    collabCountBadge: '5 jàppalekat',
+    collabCountBadge: '6 jàppalekat',
     avatarAltPrefix: 'Nataalu',
     filtersLabel: 'Tànn pàcc bi',
     poleLabels: {

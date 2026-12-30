@@ -4,25 +4,23 @@ import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import {
-  AlertCircle,
-  ArrowLeft,
-  ArrowUpRight,
-  Calendar,
-  Check,
-  Clock,
-  Edit3,
-  Eye,
-  FileText,
-  Hash,
-  Image as ImageIcon,
-  Plus,
-  Save,
-  Search,
-  Send,
-  Star,
-  Trash2,
-} from 'lucide-react'
+import AlertCircle from 'reicon-react/icons/AlertCircle'
+import ArrowLeft from 'reicon-react/icons/ArrowLeft'
+import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
+import Calendar from 'reicon-react/icons/Calendar'
+import Check from 'reicon-react/icons/Check'
+import Clock from 'reicon-react/icons/Clock'
+import Edit3 from 'reicon-react/icons/Edit'
+import Eye from 'reicon-react/icons/Eye'
+import FileText from 'reicon-react/icons/FileText'
+import Hash from 'reicon-react/icons/Hashtag'
+import ImageIcon from 'reicon-react/icons/Image'
+import Plus from 'reicon-react/icons/Plus'
+import Save from 'reicon-react/icons/Save'
+import Search from 'reicon-react/icons/Search'
+import Send from 'reicon-react/icons/Send'
+import Star from 'reicon-react/icons/Star'
+import Trash2 from 'reicon-react/icons/Trash2'
 import { useAdminShell } from '@/components/admin/admin-shell'
 import { ADM_EASE, AdmStagger, AdmStaggerItem } from '@/components/admin/motion'
 import {
@@ -64,6 +62,12 @@ type EditorFormState = {
   coverImage: string
   status: ArticleStatus
   featured: boolean
+  seoTitle: string
+  seoDescription: string
+  seoKeyword: string
+  seoOgImage: string
+  seoImageAlt: string
+  seoCanonicalUrl: string
 }
 
 function emptyForm(): EditorFormState {
@@ -85,6 +89,12 @@ function emptyForm(): EditorFormState {
     coverImage: ARTICLE_COVER_PRESETS[0].path,
     status: 'draft',
     featured: false,
+    seoTitle: '',
+    seoDescription: '',
+    seoKeyword: '',
+    seoOgImage: '',
+    seoImageAlt: '',
+    seoCanonicalUrl: '',
   }
 }
 
@@ -107,6 +117,12 @@ function fromArticle(article: ArticleFull): EditorFormState {
     coverImage: article.coverImage ?? '',
     status: article.status,
     featured: article.featured,
+    seoTitle: article.seoTitle ?? '',
+    seoDescription: article.seoDescription ?? '',
+    seoKeyword: article.seoKeyword ?? '',
+    seoOgImage: article.seoOgImage ?? '',
+    seoImageAlt: article.seoImageAlt ?? '',
+    seoCanonicalUrl: article.seoCanonicalUrl ?? '',
   }
 }
 
@@ -248,6 +264,12 @@ export function AdminArticlesManager({
         coverImage: form.coverImage || null,
         status: targetStatus,
         featured: form.featured,
+        seoTitle: form.seoTitle || null,
+        seoDescription: form.seoDescription || null,
+        seoKeyword: form.seoKeyword || null,
+        seoOgImage: form.seoOgImage || null,
+        seoImageAlt: form.seoImageAlt || null,
+        seoCanonicalUrl: form.seoCanonicalUrl || null,
       }
 
       const url = form.id ? `/api/admin/articles/${form.id}` : '/api/admin/articles'
@@ -941,6 +963,105 @@ export function AdminArticlesManager({
                       <img src={preset.path} alt={preset.label} />
                     </button>
                   ))}
+                </div>
+              </div>
+            </AdminCard>
+
+            <AdminCard title="SEO & Aperçu Google (optionnel)">
+              <div className="adm-form-stack">
+                <div className="adm-field">
+                  <div className="adm-field-label-row">
+                    <label htmlFor="adm-article-seo-title">SEO Title</label>
+                    <span className="adm-field-counter">
+                      {(form.seoTitle || form.titleFr).length} / 65
+                    </span>
+                  </div>
+                  <input
+                    id="adm-article-seo-title"
+                    type="text"
+                    value={form.seoTitle}
+                    onChange={(e) => setForm((prev) => ({ ...prev, seoTitle: e.target.value }))}
+                    placeholder={form.titleFr || 'Reprend le titre français par défaut'}
+                  />
+                </div>
+
+                <div className="adm-field">
+                  <div className="adm-field-label-row">
+                    <label htmlFor="adm-article-seo-desc">Meta Description</label>
+                    <span className="adm-field-counter">
+                      {(form.seoDescription || form.excerptFr).length} / 160
+                    </span>
+                  </div>
+                  <textarea
+                    id="adm-article-seo-desc"
+                    rows={3}
+                    value={form.seoDescription}
+                    onChange={(e) =>
+                      setForm((prev) => ({ ...prev, seoDescription: e.target.value }))
+                    }
+                    placeholder={form.excerptFr || 'Reprend le chapeau par défaut'}
+                  />
+                </div>
+
+                <div className="adm-field">
+                  <label htmlFor="adm-article-seo-kw">Mot-clé principal</label>
+                  <input
+                    id="adm-article-seo-kw"
+                    type="text"
+                    value={form.seoKeyword}
+                    onChange={(e) => setForm((prev) => ({ ...prev, seoKeyword: e.target.value }))}
+                    placeholder="Ex. appel layène 2027"
+                  />
+                </div>
+
+                <div className="adm-field">
+                  <label htmlFor="adm-article-seo-alt">Texte ALT image</label>
+                  <input
+                    id="adm-article-seo-alt"
+                    type="text"
+                    value={form.seoImageAlt}
+                    onChange={(e) => setForm((prev) => ({ ...prev, seoImageAlt: e.target.value }))}
+                    placeholder={form.titleFr || 'Description de l’image de couverture'}
+                  />
+                </div>
+
+                <div className="adm-field">
+                  <label htmlFor="adm-article-seo-og">Image Open Graph (optionnel)</label>
+                  <input
+                    id="adm-article-seo-og"
+                    type="text"
+                    value={form.seoOgImage}
+                    onChange={(e) => setForm((prev) => ({ ...prev, seoOgImage: e.target.value }))}
+                    placeholder={form.coverImage || '/images/bg-event-appel.jpg'}
+                  />
+                </div>
+
+                <div className="adm-field">
+                  <label htmlFor="adm-article-seo-canon">URL canonique (optionnel)</label>
+                  <input
+                    id="adm-article-seo-canon"
+                    type="url"
+                    value={form.seoCanonicalUrl}
+                    onChange={(e) =>
+                      setForm((prev) => ({ ...prev, seoCanonicalUrl: e.target.value }))
+                    }
+                    placeholder="https://espacelayene.com/actualite/..."
+                  />
+                </div>
+
+                <div className="adm-seo-serp" aria-label="Aperçu Google">
+                  <span className="adm-seo-serp-kicker">Aperçu Google</span>
+                  <p className="adm-seo-serp-url">
+                    https://espacelayene.com/actualite/{form.slug || 'nouvel-article'}
+                  </p>
+                  <h4 className="adm-seo-serp-title">
+                    {form.seoTitle || form.titleFr || 'Titre de l’article — Espace Layène'}
+                  </h4>
+                  <p className="adm-seo-serp-desc">
+                    {form.seoDescription ||
+                      form.excerptFr ||
+                      'Le chapeau sera affiché comme extrait dans les résultats de recherche.'}
+                  </p>
                 </div>
               </div>
             </AdminCard>

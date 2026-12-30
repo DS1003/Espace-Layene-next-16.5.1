@@ -5,17 +5,15 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import {
-  AlertCircle,
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  Eye,
-  EyeOff,
-  KeyRound,
-  Loader2,
-  ShieldCheck,
-} from 'lucide-react'
+import AlertCircle from 'reicon-react/icons/AlertCircle'
+import ArrowLeft from 'reicon-react/icons/ArrowLeft'
+import ArrowRight from 'reicon-react/icons/ArrowRight'
+import CheckCircle2 from 'reicon-react/icons/CheckCircle'
+import Eye from 'reicon-react/icons/Eye'
+import EyeOff from 'reicon-react/icons/EyeOff'
+import KeyRound from 'reicon-react/icons/Key'
+import Loader2 from 'reicon-react/icons/Loader'
+import ShieldCheck from 'reicon-react/icons/ShieldCheck'
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 

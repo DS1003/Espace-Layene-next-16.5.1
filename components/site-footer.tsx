@@ -7,6 +7,7 @@ import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
 import MapPoint from 'reicon-react/icons/MapPoint'
 import { useLocale } from '@/components/locale-provider'
 import { siteNavigationCopy, type SiteLocale } from '@/components/site-architecture'
+import { SocialLinksBar } from '@/components/social-links-bar'
 
 type FooterLink = { label: string; href: string }
 
@@ -148,6 +149,7 @@ export function SiteFooter() {
             <MapPoint size={13} aria-hidden="true" />
             <span>{t.location}</span>
           </p>
+          <SocialLinksBar locale={locale} variant="footer" />
         </div>
 
         {t.columns.map((col) => (

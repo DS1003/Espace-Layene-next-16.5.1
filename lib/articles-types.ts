@@ -26,6 +26,12 @@ export type ArticleSummary = {
   status: ArticleStatus
   featured: boolean
   readingMinutes: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  seoKeyword?: string | null
+  seoOgImage?: string | null
+  seoImageAlt?: string | null
+  seoCanonicalUrl?: string | null
   publishedAt: string | null
   createdAt: string
   updatedAt: string
@@ -53,6 +59,12 @@ export type ArticleWriteInput = {
   coverImage?: string | null
   status: ArticleStatus
   featured?: boolean
+  seoTitle?: string | null
+  seoDescription?: string | null
+  seoKeyword?: string | null
+  seoOgImage?: string | null
+  seoImageAlt?: string | null
+  seoCanonicalUrl?: string | null
 }
 
 export const ARTICLE_CATEGORIES: readonly ArticleCategory[] = [

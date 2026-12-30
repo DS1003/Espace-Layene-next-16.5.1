@@ -4,20 +4,18 @@ import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { motion, useReducedMotion } from 'framer-motion'
-import {
-  AlertCircle,
-  Archive,
-  ArrowUpRight,
-  Check,
-  Inbox,
-  Mail,
-  MessageSquare,
-  Phone,
-  RefreshCw,
-  Save,
-  Search,
-  Trash2,
-} from 'lucide-react'
+import AlertCircle from 'reicon-react/icons/AlertCircle'
+import Archive from 'reicon-react/icons/Archive'
+import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
+import Check from 'reicon-react/icons/Check'
+import Inbox from 'reicon-react/icons/Inbox'
+import Mail from 'reicon-react/icons/Envelope'
+import MessageSquare from 'reicon-react/icons/MessageSquare'
+import Phone from 'reicon-react/icons/Phone'
+import RefreshCw from 'reicon-react/icons/Refresh'
+import Save from 'reicon-react/icons/Save'
+import Search from 'reicon-react/icons/Search'
+import Trash2 from 'reicon-react/icons/Trash2'
 import { useAdminShell } from '@/components/admin/admin-shell'
 import { ADM_EASE } from '@/components/admin/motion'
 import { AdminEmptyState, AdminPageHeader } from '@/components/admin/ui'

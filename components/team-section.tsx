@@ -22,6 +22,7 @@ import {
   TEAM_COLLABORATORS,
   TEAM_COPY,
   TEAM_MEMBERS,
+  type PublicTeamData,
   type TeamIconKey,
   type TeamMember,
   type TeamPole,
@@ -114,8 +115,9 @@ function TeamMemberCard({
             src={member.photo}
             alt={`${altPrefix} ${member.name}`}
             fill
-            sizes="(max-width: 639px) 84vw, (max-width: 1023px) 46vw, 31vw"
+            sizes="(max-width: 639px) 48vw, (max-width: 1099px) 32vw, 24vw"
             className="team-portrait-photo"
+            unoptimized={/^https?:\/\//i.test(member.photo)}
           />
         ) : (
           <PortraitSilhouette />
@@ -145,13 +147,36 @@ function TeamMemberCard({
 export function TeamSection({
   locale,
   variant = 'full',
+  team,
 }: {
   locale: SiteLocale
   variant?: 'home' | 'full'
+  team?: PublicTeamData
 }) {
   const t = TEAM_COPY[locale]
   const isHome = variant === 'home'
   const isArabic = locale === 'AR'
+
+  const responsables = useMemo(
+    () => team?.responsables ?? TEAM_MEMBERS,
+    [team?.responsables],
+  )
+  const collaborateurs = useMemo(
+    () => team?.collaborateurs ?? TEAM_COLLABORATORS,
+    [team?.collaborateurs],
+  )
+
+  const formatResponsablesCount = (n: number) => {
+    if (locale === 'AR') return `${n} ${n === 1 ? 'مسؤول' : 'مسؤولين'}`
+    if (locale === 'WO') return `${n} kilifa`
+    return `${n} ${n > 1 ? 'responsables' : 'responsable'}`
+  }
+
+  const formatCollaborateursCount = (n: number) => {
+    if (locale === 'AR') return `${n} ${n === 1 ? 'متعاون' : 'متعاونين'}`
+    if (locale === 'WO') return `${n} jàppalekat`
+    return `${n} ${n > 1 ? 'collaborateurs' : 'collaborateur'}`
+  }
 
   // Home rail state
   const railRef = useRef<HTMLDivElement | null>(null)
@@ -162,19 +187,19 @@ export function TeamSection({
   // Full grid filter state
   const [poleFilter, setPoleFilter] = useState<'all' | TeamPole>('all')
 
-  const homeMembers = useMemo(
-    () => TEAM_MEMBERS.filter((m) => m.featured),
-    [],
-  )
-  const totalTeamCount = TEAM_MEMBERS.length + TEAM_COLLABORATORS.length
-  const remainingCount = totalTeamCount - homeMembers.length
+  const homeMembers = useMemo(() => {
+    const featured = responsables.filter((m) => m.featured)
+    return featured.length > 0 ? featured : responsables.slice(0, 4)
+  }, [responsables])
+  const totalTeamCount = responsables.length + collaborateurs.length
+  const remainingCount = Math.max(0, totalTeamCount - homeMembers.length)
 
   const filteredMembers = useMemo(
     () =>
-      TEAM_MEMBERS.filter(
+      responsables.filter(
         (m) => poleFilter === 'all' || m.pole === poleFilter,
       ),
-    [poleFilter],
+    [responsables, poleFilter],
   )
 
   const syncRailState = useCallback(() => {
@@ -246,7 +271,7 @@ export function TeamSection({
 
             {isHome ? (
               <div className="team-header-actions">
-                <Link href="/a-propos#equipe" className="team-cta-pill">
+                <Link href="/a-propos#equipe" scroll={false} className="team-cta-pill">
                   <span>
                     {t.viewAllCta} ({totalTeamCount})
                   </span>
@@ -275,7 +300,9 @@ export function TeamSection({
                 </div>
               </div>
             ) : (
-              <span className="team-count-pill">{t.countBadge}</span>
+              <span className="team-count-pill">
+                {formatResponsablesCount(responsables.length)}
+              </span>
             )}
           </div>
         </div>
@@ -302,16 +329,38 @@ export function TeamSection({
                 ))}
 
                 <div className="team-rail-item">
-                  <Link href="/a-propos#equipe" className="team-card team-rail-cta-card">
+                  <div className="team-card team-rail-cta-card">
                     <span className="team-rail-cta-eyebrow">{t.railCtaEyebrow}</span>
-                    <span className="team-rail-cta-count">+{remainingCount}</span>
+                    <span className="team-rail-cta-count">
+                      {remainingCount > 0 ? `+${remainingCount}` : totalTeamCount}
+                    </span>
                     <strong>{t.railCtaTitle}</strong>
                     <p>{t.railCtaSub}</p>
-                    <span className="team-rail-cta-btn">
-                      <span>{t.viewAllCta}</span>
-                      <ArrowUpRight size={15} aria-hidden="true" />
-                    </span>
-                  </Link>
+                    <div className="team-rail-cta-actions">
+                      <Link
+                        href="/a-propos#equipe"
+                        scroll={false}
+                        className="team-rail-cta-btn"
+                      >
+                        <span>
+                          {t.railRespCta} ({responsables.length})
+                        </span>
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </Link>
+                      {collaborateurs.length > 0 ? (
+                        <Link
+                          href="/a-propos#collaborateurs"
+                          scroll={false}
+                          className="team-rail-cta-btn is-secondary"
+                        >
+                          <span>
+                            {t.railCollabCta} ({collaborateurs.length})
+                          </span>
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </Link>
+                      ) : null}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -334,8 +383,8 @@ export function TeamSection({
                 (key) => {
                   const count =
                     key === 'all'
-                      ? TEAM_MEMBERS.length
-                      : TEAM_MEMBERS.filter((m) => m.pole === key).length
+                      ? responsables.length
+                      : responsables.filter((m) => m.pole === key).length
                   const active = poleFilter === key
                   return (
                     <button
@@ -371,45 +420,49 @@ export function TeamSection({
               ))}
             </MotionStagger>
 
-            <div id="collaborateurs" className="team-collab-block">
-              <div className="team-collab-head">
-                <div>
-                  <p className="eyebrow team-collab-eyebrow">
-                    <span />
-                    {t.collabEyebrow}
-                  </p>
-                  <h3 className="team-collab-title">{t.collabTitle}</h3>
+            {collaborateurs.length > 0 ? (
+              <div id="collaborateurs" className="team-collab-block">
+                <div className="team-collab-head">
+                  <div>
+                    <p className="eyebrow team-collab-eyebrow">
+                      <span />
+                      {t.collabEyebrow}
+                    </p>
+                    <h3 className="team-collab-title">{t.collabTitle}</h3>
+                  </div>
+                  <span className="team-count-pill is-subtle">
+                    {formatCollaborateursCount(collaborateurs.length)}
+                  </span>
                 </div>
-                <span className="team-count-pill is-subtle">{t.collabCountBadge}</span>
-              </div>
 
-              <MotionStagger className="team-grid-full" stagger={0.045}>
-                {TEAM_COLLABORATORS.map((collab) => {
-                  const collabCard: TeamMember = {
-                    id: collab.id,
-                    name: collab.name,
-                    pole: 'edition-tech',
-                    tone: collab.tone,
-                    photo: collab.photo,
-                    roles: {
-                      FR: [t.collabRoleLabel],
-                      AR: [t.collabRoleLabel],
-                      WO: [t.collabRoleLabel],
-                    },
-                  }
-                  return (
-                    <MotionStaggerItem key={collab.id} className="team-card-slot">
-                      <TeamMemberCard
-                        member={collabCard}
-                        locale={locale}
-                        poleBadge={t.collabRoleLabel}
-                        altPrefix={t.avatarAltPrefix}
-                      />
-                    </MotionStaggerItem>
-                  )
-                })}
-              </MotionStagger>
-            </div>
+                <MotionStagger className="team-grid-full" stagger={0.045}>
+                  {collaborateurs.map((collab) => {
+                    const collabCard: TeamMember = {
+                      id: collab.id,
+                      name: collab.name,
+                      pole: 'edition-tech',
+                      tone: collab.tone,
+                      photo: collab.photo,
+                      roles: {
+                        FR: [t.collabRoleLabel],
+                        AR: [t.collabRoleLabel],
+                        WO: [t.collabRoleLabel],
+                      },
+                    }
+                    return (
+                      <MotionStaggerItem key={collab.id} className="team-card-slot">
+                        <TeamMemberCard
+                          member={collabCard}
+                          locale={locale}
+                          poleBadge={t.collabRoleLabel}
+                          altPrefix={t.avatarAltPrefix}
+                        />
+                      </MotionStaggerItem>
+                    )
+                  })}
+                </MotionStagger>
+              </div>
+            ) : null}
           </>
         )}
       </div>

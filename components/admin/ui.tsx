@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight, Layers } from 'lucide-react'
+import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
+import Layers from 'reicon-react/icons/Layers'
 import { AdminNavIcon } from '@/components/admin/nav-icon'
 import type { AdminNavItem } from '@/lib/admin/navigation'
 
