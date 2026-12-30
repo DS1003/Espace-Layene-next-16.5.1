@@ -1,5 +1,6 @@
 'use client'
 
+import '@/app/styles/subpages.css'
 import Image from 'next/image'
 import Link from 'next/link'
 import ArrowSwapHorizontal from 'reicon-react/icons/ArrowSwapHorizontal'
@@ -97,7 +98,7 @@ const posterCopy: Record<SiteLocale, PosterCopy> = {
     datePlaces: 'Cambérène · Ngor · Yoff',
     title: 'Affiche «\u00A0J’y\u00A0serai\u00A0!\u00A0»',
     intro:
-      'Placez votre photo dans le blason officiel du 148ᵉ anniversaire de l’Appel et partagez-la en un clic.',
+      'Placez votre photo dans le blason officiel du 147ᵉ anniversaire de l’Appel et partagez-la en un clic.',
     uploadCta: 'Choisir ma photo',
     uploadShort: 'Ma photo',
     changePhoto: 'Changer',
@@ -143,7 +144,7 @@ const posterCopy: Record<SiteLocale, PosterCopy> = {
     datePlaces: 'كامبيرين · نغور · يوف',
     title: 'ملصق «\u00A0سأكون\u00A0حاضراً!\u00A0»',
     intro:
-      'أضف صورتك داخل الشعار الرسمي للذكرى 148 للنداء وشاركها مباشرة على الشبكات الاجتماعية.',
+      'أضف صورتك داخل الشعار الرسمي للذكرى 147 للنداء وشاركها مباشرة على الشبكات الاجتماعية.',
     uploadCta: 'اختر صورتي',
     uploadShort: 'صورتي',
     changePhoto: 'تغيير',
@@ -188,7 +189,7 @@ const posterCopy: Record<SiteLocale, PosterCopy> = {
     datePlaces: 'Cambérène · Ngor · Yoff',
     title: 'Affiche «\u00A0Maa\u00A0ngi\u00A0fa\u00A0!\u00A0»',
     intro:
-      'Dugalal sa nataal ci màndargay 148ᵉ atum Woote bi te séddoo ko ci WhatsApp ak Instagram.',
+      'Dugalal sa nataal ci màndargay 147ᵉ atum Woote bi te séddoo ko ci WhatsApp ak Instagram.',
     uploadCta: 'Tànn sama nataal',
     uploadShort: 'Nataal',
     changePhoto: 'Soppi',

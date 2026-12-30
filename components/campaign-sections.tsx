@@ -9,6 +9,21 @@ import ScrollReveal from '@/components/ScrollReveal'
 
 export type Locale = 'FR' | 'AR' | 'WO'
 
+function formatOrdinalText(text: string) {
+  if (!text.includes('147e ')) return text
+  const parts = text.split('147e ')
+  return parts.map((part, idx) => (
+    <span key={idx}>
+      {idx > 0 ? (
+        <>
+          147<sup className="ord-sup">e</sup>{' '}
+        </>
+      ) : null}
+      {part}
+    </span>
+  ))
+}
+
 type CampaignCopy = {
   eyebrow: string
   hashtagBadge: string
@@ -31,17 +46,17 @@ const copy: Record<Locale, CampaignCopy> = {
   FR: {
     eyebrow: 'COMMUNICATION DE L’APPEL 2027 · ESPACE LAYÈNE',
     hashtagBadge: '#FARLOOTI CI APPEL BI',
-    title: 'Une communication structurée\npour le 148ᵉ Appel.',
-    intro: 'Avec Espace Layène, la mobilisation autour du 148ᵉ anniversaire de l’Appel de Seydina Limamou Lahi (PSL) — les 09 et 10 janvier 2027 à Cambérène, Ngor et Yoff — s’organise avant, pendant et après l’événement.',
+    title: 'Une communication structurée\npour le 147e Appel.',
+    intro: 'Avec Espace Layène, la mobilisation autour du 147e anniversaire de l’Appel de Seydina Limamou Lahi (PSL) — les 09 et 10 janvier 2027 à Cambérène, Ngor et Yoff — s’organise avant, pendant et après l’événement.',
     phases: [
       { number: '01', tag: 'Préparation', title: 'Avant l’Appel', verbs: ['Informer', 'Préparer', 'Mobiliser'], detail: 'Diffuser les affiches officielles #FARLOOTI CI APPEL BI, les repères pratiques et les contenus d’Espace Layène.' },
       { number: '02', tag: '09–10 Janvier 2027', title: 'Pendant l’Appel', verbs: ['Couvrir', 'Partager', 'Modérer'], detail: 'Relayer les temps forts, discours et moments de ferveur à Cambérène, Ngor et Yoff avec attention et dignité.' },
-      { number: '03', tag: 'Mémoire & relais', title: 'Après l’Appel', verbs: ['Archiver', 'Valoriser', 'Transmettre'], detail: 'Structurer les archives audiovisuelles du 148ᵉ anniversaire et prolonger son rayonnement auprès de chaque génération.' },
+      { number: '03', tag: 'Mémoire & relais', title: 'Après l’Appel', verbs: ['Archiver', 'Valoriser', 'Transmettre'], detail: 'Structurer les archives audiovisuelles du 147e anniversaire et prolonger son rayonnement auprès de chaque génération.' },
     ],
     spotlightEyebrow: 'APPEL 2027 · 09–10 JANVIER · CAMBÉRÈNE, NGOR & YOFF',
-    spotlightTitle: 'Mobiliser d’une seule voix pour le 148ᵉ Appel.',
+    spotlightTitle: 'Mobiliser d’une seule voix pour le 147e Appel.',
     spotlightBody: 'Espace Layène coordonne les visuels officiels, les temps forts et les relais multilingues de l’édition 2027.',
-    spotlightAlt: 'Affiche officielle du 148e anniversaire de l’Appel de Seydina Limamou Lahi (PSL), 09-10 janvier 2027 à Cambérène, Ngor et Yoff (#FARLOOTI CI APPEL BI) — Espace Layène.',
+    spotlightAlt: 'Affiche officielle du 147e anniversaire de l’Appel de Seydina Limamou Lahi (PSL), 09-10 janvier 2027 à Cambérène, Ngor et Yoff (#FARLOOTI CI APPEL BI) — Espace Layène.',
     ctaPoster: 'Créer mon affiche « J’y serai »',
     ctaActualites: 'Suivre la campagne',
     formatsEyebrow: 'DES FORMATS COMPLÉMENTAIRES',
@@ -57,17 +72,17 @@ const copy: Record<Locale, CampaignCopy> = {
   AR: {
     eyebrow: 'التواصل حول النداء 2027 · فضاء لايين',
     hashtagBadge: '#FARLOOTI CI APPEL BI',
-    title: 'تواصلٌ منظّم\nلإحياء الذكرى 148 للنداء.',
-    intro: 'مع فضاء لايين، تنتظم المواكبة الإعلامية للذكرى 148 لنداء سيدنا الإمام المهدي (عليه السلام) يومي 09 و10 يناير 2027 في كامبيرين ونغور ويوف، قبل النداء وأثناءه وبعده.',
+    title: 'تواصلٌ منظّم\nلإحياء الذكرى 147 للنداء.',
+    intro: 'مع فضاء لايين، تنتظم المواكبة الإعلامية للذكرى 147 لنداء سيدنا الإمام المهدي (عليه السلام) يومي 09 و10 يناير 2027 في كامبيرين ونغور ويوف، قبل النداء وأثناءه وبعده.',
     phases: [
       { number: '01', tag: 'التحضير', title: 'قبل النداء', verbs: ['إعلام', 'تحضير', 'مشاركة'], detail: 'نشر الملصقات الرسمية (#FARLOOTI CI APPEL BI) والمعالم العملية والمواد التعريفية لتهيئة المشاركين.' },
       { number: '02', tag: '09–10 يناير 2027', title: 'أثناء النداء', verbs: ['تغطية', 'مشاركة', 'إشراف'], detail: 'نقل المحطات البارزة والخطب وأجواء اللقاء في كامبيرين ونغور ويوف بعناية ووقار.' },
-      { number: '03', tag: 'حفظ الذاكرة', title: 'بعد النداء', verbs: ['حفظ', 'تقدير', 'نقل'], detail: 'تنظيم الأرشيف السمعي البصري للذكرى 148 وتعميم الفوائد كي يستمر أثر النداء للأجيال.' },
+      { number: '03', tag: 'حفظ الذاكرة', title: 'بعد النداء', verbs: ['حفظ', 'تقدير', 'نقل'], detail: 'تنظيم الأرشيف السمعي البصري للذكرى 147 وتعميم الفوائد كي يستمر أثر النداء للأجيال.' },
     ],
     spotlightEyebrow: 'النداء 2027 · 09–10 يناير · كامبيرين، نغور ويوف',
-    spotlightTitle: 'مواكبةٌ موحّدة للذكرى 148 للنداء.',
+    spotlightTitle: 'مواكبةٌ موحّدة للذكرى 147 للنداء.',
     spotlightBody: 'يواكب فضاء لايين الملصقات الرسمية واللقاءات والتغطية متعددة اللغات لدورة 2027.',
-    spotlightAlt: 'الملصق الرسمي للذكرى 148 لنداء سيدنا الإمام المهدي عليه السلام — 09 و10 يناير 2027 في كامبيرين ونغور ويوف.',
+    spotlightAlt: 'الملصق الرسمي للذكرى 147 لنداء سيدنا الإمام المهدي عليه السلام — 09 و10 يناير 2027 في كامبيرين ونغور ويوف.',
     ctaPoster: 'صمّم ملصق «سأكون حاضراً»',
     ctaActualites: 'تابع الحملة والأخبار',
     formatsEyebrow: 'أشكال متكاملة',
@@ -83,17 +98,17 @@ const copy: Record<Locale, CampaignCopy> = {
   WO: {
     eyebrow: 'JOKKONDOO CI APPEL 2027 · ESPACE LAYÈNE',
     hashtagBadge: '#FARLOOTI CI APPEL BI',
-    title: 'Jokkondoo gu jub\nngir 148ᵉ Appel bi.',
-    intro: 'Ak Espace Layène, jokkondoo gi ci 148ᵉ atum Woote Seydina Limamou Lahi (PSL) — ci 09 ak 10 samwiyee 2027 ci Kambereen, Ngor ak Yoff — dafay jaar ci ñetti waxtu.',
+    title: 'Jokkondoo gu jub\nngir 147e Appel bi.',
+    intro: 'Ak Espace Layène, jokkondoo gi ci 147e atum Woote Seydina Limamou Lahi (PSL) — ci 09 ak 10 samwiyee 2027 ci Kambereen, Ngor ak Yoff — dafay jaar ci ñetti waxtu.',
     phases: [
       { number: '01', tag: 'Waajal gi', title: 'Laata Appel bi', verbs: ['Xamle', 'Waajal', 'Woo'], detail: 'Séddoo nataal yi (#FARLOOTI CI APPEL BI), xibaar yi ak jumtukaay yi Espace Layène waajal ngir ñépp jot ci.' },
       { number: '02', tag: '09–10 Samwiyee 2027', title: 'Ci biir Appel bi', verbs: ['Topp', 'Séddoo', 'Saytu'], detail: 'Wone xew-xew yi, kàddu yi ak mbég mi ci Kambereen, Ngor ak Yoff ci teey ak teraanga.' },
-      { number: '03', tag: 'Aar xel mi', title: 'Ginnaaw Appel bi', verbs: ['Aar', 'Teddal', 'Jottali'], detail: 'Tëral archives yi ak nataal yu 148ᵉ at bi ngir njariñu Woote bi sax ci ati ñépp.' },
+      { number: '03', tag: 'Aar xel mi', title: 'Ginnaaw Appel bi', verbs: ['Aar', 'Teddal', 'Jottali'], detail: 'Tëral archives yi ak nataal yu 147e at bi ngir njariñu Woote bi sax ci ati ñépp.' },
     ],
     spotlightEyebrow: 'APPEL 2027 · 09–10 SAMWIYEE · KAMBEREEN, NGOR AK YOFF',
-    spotlightTitle: 'Bokk benn kàddu ci 148ᵉ Appel bi.',
+    spotlightTitle: 'Bokk benn kàddu ci 147e Appel bi.',
     spotlightBody: 'Espace Layène dafay tëral nataal yi, waxtaan yi ak xibaar yi ngir Appel 2027.',
-    spotlightAlt: 'Affiche officielle bu 148e atum Woote Seydina Limamou Lahi (PSL) — 09-10 samwiyee 2027 ci Kambereen, Ngor ak Yoff.',
+    spotlightAlt: 'Affiche officielle bu 147e atum Woote Seydina Limamou Lahi (PSL) — 09-10 samwiyee 2027 ci Kambereen, Ngor ak Yoff.',
     ctaPoster: 'Defar sa affiche « Maa ngi fa »',
     ctaActualites: 'Topp xibaar yi',
     formatsEyebrow: 'YENEEN FORM YU ÑU DÀNKALE',
@@ -125,7 +140,7 @@ export function CampaignJourney({ locale }: { locale: Locale }) {
             alt=""
             width={20}
             height={20}
-            unoptimized
+            sizes="20px"
           />
           <span>{t.hashtagBadge}</span>
         </span>
@@ -174,7 +189,7 @@ export function CampaignJourney({ locale }: { locale: Locale }) {
               </div>
               <h3>{phase.title}</h3>
               <p className="journey-verbs-line">{phase.verbs.join(' · ')}</p>
-              <p className="journey-detail">{phase.detail}</p>
+              <p className="journey-detail">{formatOrdinalText(phase.detail)}</p>
             </article>
           </MotionStaggerItem>
         ))}
@@ -187,6 +202,7 @@ export function CampaignJourney({ locale }: { locale: Locale }) {
             alt={t.spotlightAlt}
             width={400}
             height={500}
+            sizes="(max-width: 767px) 90vw, 320px"
             className="journey-spotlight-img"
           />
         </div>
@@ -195,7 +211,7 @@ export function CampaignJourney({ locale }: { locale: Locale }) {
             <span />
             {t.spotlightEyebrow}
           </p>
-          <h3>{t.spotlightTitle}</h3>
+          <h3>{formatOrdinalText(t.spotlightTitle)}</h3>
           <p>{t.spotlightBody}</p>
           <div className="journey-spotlight-actions">
             <Link href="/jy-serai" className="button-primary">

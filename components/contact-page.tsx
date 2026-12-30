@@ -1,5 +1,6 @@
 'use client'
 
+import '@/app/styles/subpages.css'
 import { useState, type FormEvent } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'

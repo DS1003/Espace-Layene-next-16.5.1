@@ -20,7 +20,7 @@ Ce document recense les modifications techniques, base de données et d’admini
   - `WebPage` / `AboutPage` / `ContactPage` / `CollectionPage` selon la nature de la route.
   - `BreadcrumbList` sur toutes les pages intérieures.
   - `BlogPosting` sur `/actualite/[slug]`.
-  - `Event` uniquement pour le **148ᵉ anniversaire de l’Appel (09–10 janvier 2027, Cambérène, Ngor et Yoff)** sur `/`, `/jy-serai` et `/actualite/appel`.
+  - `Event` uniquement pour le **147ᵉ anniversaire de l’Appel (09–10 janvier 2027, Cambérène, Ngor et Yoff)** sur `/`, `/jy-serai` et `/actualite/appel`.
   - `Book` (`ItemList`) sur `/bibliotheque/livres` (titres, auteurs, descriptions et URLs PDF réels).
   - `Place` (`ItemList`) sur `/lieux-personnages/lieux-saints`.
   - `Person` sur `/le-mahdi/issa`, `/lieux-personnages/khalifs` et les pages poètes `/poesies/[poet]`.

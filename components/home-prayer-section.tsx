@@ -187,7 +187,7 @@ export function HomePrayerSection({ locale }: { locale: SiteLocale }) {
   const countdownText = nextPrayer
     ? t.inShort(Math.floor(nextMinutes / 60), nextMinutes % 60)
     : ''
-  const dateLabel = formatFullDates(current.year, current.month, current.day, locale)
+  const dateLabel = now ? formatFullDates(current.year, current.month, current.day, locale) : ''
 
   const featuredEntry =
     (nextPrayer ? obligatoryTimes.find((entry) => entry.key === nextPrayer.entry.key) : undefined) ??
@@ -229,7 +229,9 @@ export function HomePrayerSection({ locale }: { locale: SiteLocale }) {
         </div>
 
         <div className="home-prayer-meta-block">
-          {dateLabel ? <p className="home-prayer-date">{dateLabel}</p> : null}
+          <p className="home-prayer-date" aria-hidden={!dateLabel || undefined}>
+            {dateLabel || '\u00A0'}
+          </p>
           <div className="home-prayer-badges">
             <span className="home-prayer-method">{t.methodBadge}</span>
             {fajrEntry && maghribEntry ? (

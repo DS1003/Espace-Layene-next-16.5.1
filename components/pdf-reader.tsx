@@ -1,5 +1,6 @@
 'use client'
 
+import '@/app/styles/subpages.css'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist'

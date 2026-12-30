@@ -1,5 +1,6 @@
 'use client'
 
+import '@/app/styles/subpages.css'
 import Image from 'next/image'
 import Link from 'next/link'
 import CalendarDays from 'reicon-react/icons/CalendarDays'

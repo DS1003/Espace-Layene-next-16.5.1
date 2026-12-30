@@ -31,6 +31,7 @@ export function SocialLinksBar({
   return (
     <div
       className={`social-links social-links--${variant}`}
+      role="group"
       aria-label={copy.heading}
     >
       {variant === 'contact' ? (

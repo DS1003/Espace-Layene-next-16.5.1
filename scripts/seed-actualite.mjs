@@ -50,24 +50,24 @@ if (!rawConnectionString) {
 const SEED_ARTICLES = [
   // ===================== APPEL (2) =====================
   {
-    slug: 'appel-2027-148e-edition-camberene-ngor-yoff',
+    slug: 'appel-2027-147e-edition-camberene-ngor-yoff',
     category: 'appel',
     featured: true,
     author: 'Rédaction Espace Layène',
     coverImage: '/images/bg-event-appel.jpg',
     publishedAt: '2026-12-28T10:00:00Z',
-    titleFr: '148ᵉ anniversaire de l’Appel : cap sur les 09 et 10 janvier 2027 à Cambérène, Ngor et Yoff',
-    titleAr: 'الذكرى 148 لنداء سيدنا الإمام المهدي: موعد 09 و10 يناير 2027 في كامبيرين ونغور ويوف',
-    titleWo: '148ᵉ atum Woote bi : 09 ak 10 sanwiye 2027 ci Cambérène, Ngor ak Yoff',
+    titleFr: '147ᵉ anniversaire de l’Appel : cap sur les 09 et 10 janvier 2027 à Cambérène, Ngor et Yoff',
+    titleAr: 'الذكرى 147 لنداء سيدنا الإمام المهدي: موعد 09 و10 يناير 2027 في كامبيرين ونغور ويوف',
+    titleWo: '147ᵉ atum Woote bi : 09 ak 10 sanwiye 2027 ci Cambérène, Ngor ak Yoff',
     excerptFr:
-      'La communauté layène du Sénégal et de la diaspora se prépare à célébrer le 148ᵉ anniversaire de l’Appel historique lancé par Seydina Limamou Lahi (PSL) en 1883, autour de la pureté, de la paix et du Zikroulahi.',
+      'La communauté layène du Sénégal et de la diaspora se prépare à célébrer le 147ᵉ anniversaire de l’Appel historique lancé par Seydina Limamou Lahi (PSL) en 1883, autour de la pureté, de la paix et du Zikroulahi.',
     excerptAr:
-      'تستعد الجماعة اللايينية في السنغال والمهجر لإحياء الذكرى 148 للنداء التاريخي الذي أطلقه سيدنا الإمام المهدي لاي عام 1883 حول الطهارة والسلام وذكر الله.',
+      'تستعد الجماعة اللايينية في السنغال والمهجر لإحياء الذكرى 147 للنداء التاريخي الذي أطلقه سيدنا الإمام المهدي لاي عام 1883 حول الطهارة والسلام وذكر الله.',
     excerptWo:
-      'Mbooloo Layène bi ci Senegaal ak bitim réew mi ngi waajal 148ᵉ atum Woote bi Seydina Limamou Lahi (PSL) defoon ci 1883 ci laabir, jàmm ak Zikroulahi.',
+      'Mbooloo Layène bi ci Senegaal ak bitim réew mi ngi waajal 147ᵉ atum Woote bi Seydina Limamou Lahi (PSL) defoon ci 1883 ci laabir, jàmm ak Zikroulahi.',
     contentFr: `Au nom de Dieu, le Tout Miséricordieux, le Très Miséricordieux.
 
-Les 09 et 10 janvier 2027, la communauté layène commémorera le 148ᵉ anniversaire de l’Appel historique lancé par Seydina Limamou Lahi al-Mahdi (PSL) le 1ᵉʳ Chaabane 1301 de l’Hégire (mai 1883) à Yoff. Ce grand rendez-vous spirituel rassemble chaque année des centaines de milliers de fidèles vêtus de blanc venus des régions du Sénégal, d’Afrique et de la diaspora.
+Les 09 et 10 janvier 2027, la communauté layène commémorera le 147ᵉ anniversaire de l’Appel historique lancé par Seydina Limamou Lahi al-Mahdi (PSL) le 1ᵉʳ Chaabane 1301 de l’Hégire (mai 1883) à Yoff. Ce grand rendez-vous spirituel rassemble chaque année des centaines de milliers de fidèles vêtus de blanc venus des régions du Sénégal, d’Afrique et de la diaspora.
 
 I. Trois foyers saints unis dans la ferveur
 
@@ -79,15 +79,15 @@ II. Mobilisation communautaire et repères pratiques
 
 En amont des 09 et 10 janvier 2027, les commissions d’organisation, les dahiras et la jeunesse layène coordonnent l’accueil, la logistique, la santé, l’assainissement et la communication. Sur Espace Layène, les fidèles peuvent d’ores et déjà préparer leur pèlerinage en consultant les textes de la Bibliothèque, les horaires de prière de Yoff et l’atelier dédié à l’affiche officielle « J’y serai ! ».
 
-Que la paix et la bénédiction de Dieu accompagnent tous les préparatifs de cette 148ᵉ édition.`,
+Que la paix et la bénédiction de Dieu accompagnent tous les préparatifs de cette 147ᵉ édition.`,
     contentAr: `بسم الله الرحمن الرحيم.
 
-يومي 09 و10 يناير 2027، تحيي الجماعة اللايينية الذكرى 148 للنداء التاريخي الذي أطلقه سيدنا الإمام المهدي لاي عليه السلام في غرة شعبان 1301 هـ بمدينة يوف، حيث يجتمع المريدون باللباس الأبيض في أجواء من السكينة والتآخي وذكر الله.
+يومي 09 و10 يناير 2027، تحيي الجماعة اللايينية الذكرى 147 للنداء التاريخي الذي أطلقه سيدنا الإمام المهدي لاي عليه السلام في غرة شعبان 1301 هـ بمدينة يوف، حيث يجتمع المريدون باللباس الأبيض في أجواء من السكينة والتآخي وذكر الله.
 
 تمتد فعاليات هذه الذكرى المباركة بين المقامات الثلاثة التاريخية: كامبيرين ونغور ويوف ديامالاي، بتلاوات قرآنية ومجالس للذكر ومحاضرات علمية تستحضر قيم التوحيد والطهارة والسلام والتضامن.`,
     contentWo: `Ci turu Yàlla miy Boroom yërmande ju yaatu ji.
 
-Ci 09 ak 10 sanwiye 2027, mbooloo Layène bi dina màggal 148ᵉ atum Woote bu Seydina Limamou Lahi al-Mahdi (PSL) ci Cambérène, Ngor ak Yoff. Taalibe yi sol lu weex dañuy daje ngir Zikroulahi, jàng Alxuraan ak déglu kàddu jàmm ak jub.
+Ci 09 ak 10 sanwiye 2027, mbooloo Layène bi dina màggal 147ᵉ atum Woote bu Seydina Limamou Lahi al-Mahdi (PSL) ci Cambérène, Ngor ak Yoff. Taalibe yi sol lu weex dañuy daje ngir Zikroulahi, jàng Alxuraan ak déglu kàddu jàmm ak jub.
 
 Ci Espace Layène, man ngeen jàng téere yi ci Jumtukaay yi, seet waxtuy julli te defar seen affiche « Maa ngi fa ! ».`,
   },
@@ -248,12 +248,12 @@ Dans l’éthique layène, la prière sincère s’accompagne toujours d’actes
     titleAr: 'فيدرالية الدوائر اللايينية: اجتماعات التنسيق وخارطة الطريق لنداء 2027',
     titleWo: 'Fédération bu Dahira Layène yi : ndajey jëflante ak waajtaayu Woote 2027',
     excerptFr:
-      'Les responsables des dahiras de Dakar, des régions et de la diaspora se mobilisent autour des commissions logistiques, sanitaires, culturelles et numériques en vue du 148ᵉ anniversaire.',
+      'Les responsables des dahiras de Dakar, des régions et de la diaspora se mobilisent autour des commissions logistiques, sanitaires, culturelles et numériques en vue du 147ᵉ anniversaire.',
     excerptAr:
-      'يجتمع مسؤولو الدوائر في داكار والمناطق والمهجر حول اللجان التنظيمية والصحية والثقافية والرقمية استعداداً للذكرى 148 للنداء.',
+      'يجتمع مسؤولو الدوائر في داكار والمناطق والمهجر حول اللجان التنظيمية والصحية والثقافية والرقمية استعداداً للذكرى 147 للنداء.',
     excerptWo:
-      'Kilifay dahira yi ci Ndakaaru, gox yi ak bitim réew dañuy daje ngir waajal teranga, wér-gu-yaram, setal ak jokkondoo ci 148ᵉ atum Woote bi.',
-    contentFr: `La Fédération des Dahiras Layènes joue un rôle central dans la structuration de la vie associative et religieuse de la communauté. À l’approche du 148ᵉ anniversaire de l’Appel (09–10 janvier 2027), les assemblées de coordination se multiplient sous l’égide des autorités religieuses.
+      'Kilifay dahira yi ci Ndakaaru, gox yi ak bitim réew dañuy daje ngir waajal teranga, wér-gu-yaram, setal ak jokkondoo ci 147ᵉ atum Woote bi.',
+    contentFr: `La Fédération des Dahiras Layènes joue un rôle central dans la structuration de la vie associative et religieuse de la communauté. À l’approche du 147ᵉ anniversaire de l’Appel (09–10 janvier 2027), les assemblées de coordination se multiplient sous l’égide des autorités religieuses.
 
 I. Des commissions mobilisées sur tous les fronts
 
@@ -262,8 +262,8 @@ Accueil et hébergement des délégations, dispositif médical et don de sang, o
 II. La jeunesse et le numérique au service de la transmission
 
 La nouvelle génération de cadres, d’étudiants et de créateurs layènes renforce également le rayonnement de la communauté sur les plateformes numériques, afin de rendre accessibles les sermons, les poèmes, les programmes officiels et les directs à toute la diaspora.`,
-    contentAr: `تؤدي فيدرالية الدوائر اللايينية دوراً محورياً في تنظيم الحياة الجمعوية والدينية للجماعة. ومع اقتراب الذكرى 148 للنداء (09–10 يناير 2027)، تتكثف اجتماعات التنسيق بين اللجان التنظيمية والصحية والإعلامية لإنجاح الاستقبال في يوف وكامبيرين ونغور.`,
-    contentWo: `Fédération bu Dahira Layène yi am na liggéey bu mag ci waajtaayu 148ᵉ atum Woote bi (09–10 sanwiye 2027). Koomisiyoŋ yépp (teranga, wér-gu-yaram, setal, jokkondoo) ñu ngi jëflante ci Yoff, Cambérène ak Ngor.`,
+    contentAr: `تؤدي فيدرالية الدوائر اللايينية دوراً محورياً في تنظيم الحياة الجمعوية والدينية للجماعة. ومع اقتراب الذكرى 147 للنداء (09–10 يناير 2027)، تتكثف اجتماعات التنسيق بين اللجان التنظيمية والصحية والإعلامية لإنجاح الاستقبال في يوف وكامبيرين ونغور.`,
+    contentWo: `Fédération bu Dahira Layène yi am na liggéey bu mag ci waajtaayu 147ᵉ atum Woote bi (09–10 sanwiye 2027). Koomisiyoŋ yépp (teranga, wér-gu-yaram, setal, jokkondoo) ñu ngi jëflante ci Yoff, Cambérène ak Ngor.`,
   },
   {
     slug: 'federation-actions-sociales-salubrite-education-jeunesse',

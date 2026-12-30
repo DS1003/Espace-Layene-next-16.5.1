@@ -1,5 +1,6 @@
 'use client'
 
+import '@/app/styles/subpages.css'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import ArrowLeft from 'reicon-react/icons/ArrowLeft'
 import ArrowRight from 'reicon-react/icons/ArrowRight'

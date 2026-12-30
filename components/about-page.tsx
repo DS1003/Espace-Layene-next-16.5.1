@@ -1,5 +1,6 @@
 'use client'
 
+import '@/app/styles/subpages.css'
 import Image from 'next/image'
 import Link from 'next/link'
 import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
@@ -104,7 +105,7 @@ const copy: Record<SiteLocale, AboutCopy> = {
     facts: [
       { value: '3 langues', label: 'Français, Arabe (RTL) & Wolof' },
       { value: '3 sites', label: 'Cambérène, Ngor & Yoff' },
-      { value: 'Appel 2027', label: '148ᵉ anniversaire · 09–10 janv.' },
+      { value: 'Appel 2027', label: '147ᵉ anniversaire · 09–10 janv.' },
     ],
     missionEyebrow: 'Nos 4 objectifs',
     missionTitle: 'Une mission claire, structurée autour de quatre axes.',
@@ -214,7 +215,7 @@ const copy: Record<SiteLocale, AboutCopy> = {
       },
       {
         title: 'Affiche « J’y serai ! »',
-        detail: 'Générateur officiel du 148ᵉ anniversaire de l’Appel.',
+        detail: 'Générateur officiel du 147ᵉ anniversaire de l’Appel.',
         href: '/jy-serai',
         icon: ImagePlus,
       },
@@ -228,7 +229,7 @@ const copy: Record<SiteLocale, AboutCopy> = {
     ctaEyebrow: 'Rester en lien',
     ctaTitle: 'Participer à la mémoire vivante de l’Appel.',
     ctaBody:
-      'Suivez la mobilisation du 148ᵉ anniversaire (#FARLOOTI CI APPEL BI) ou entrez en contact avec l’équipe éditoriale d’Espace Layène.',
+      'Suivez la mobilisation du 147ᵉ anniversaire (#FARLOOTI CI APPEL BI) ou entrez en contact avec l’équipe éditoriale d’Espace Layène.',
     ctaNews: 'Suivre les actualités',
     ctaContact: 'Nous contacter',
   },
@@ -253,7 +254,7 @@ const copy: Record<SiteLocale, AboutCopy> = {
     facts: [
       { value: '3 لغات', label: 'الفرنسية، العربية والولوفية' },
       { value: '3 مواقع', label: 'كامبيرين، نغور ويوف' },
-      { value: 'النداء 2027', label: 'الذكرى 148 · 09–10 يناير' },
+      { value: 'النداء 2027', label: 'الذكرى 147 · 09–10 يناير' },
     ],
     missionEyebrow: 'أهدافنا الأربعة',
     missionTitle: 'رسالة واضحة تقوم على أربعة محاور.',
@@ -363,7 +364,7 @@ const copy: Record<SiteLocale, AboutCopy> = {
       },
       {
         title: 'ملصق «سأكون حاضراً!»',
-        detail: 'الملصق الرسمي للذكرى 148 للنداء.',
+        detail: 'الملصق الرسمي للذكرى 147 للنداء.',
         href: '/jy-serai',
         icon: ImagePlus,
       },
@@ -377,7 +378,7 @@ const copy: Record<SiteLocale, AboutCopy> = {
     ctaEyebrow: 'ابقَ على تواصل',
     ctaTitle: 'ساهم في حفظ الذاكرة الحيّة للنداء.',
     ctaBody:
-      'تابع مواكبة الذكرى 148 (#FARLOOTI CI APPEL BI) أو تواصل مع الفريق التحريري لفضاء لايين.',
+      'تابع مواكبة الذكرى 147 (#FARLOOTI CI APPEL BI) أو تواصل مع الفريق التحريري لفضاء لايين.',
     ctaNews: 'تابع الأخبار',
     ctaContact: 'اتصل بنا',
   },
@@ -402,7 +403,7 @@ const copy: Record<SiteLocale, AboutCopy> = {
     facts: [
       { value: '3 làkk', label: 'Faranse, Araab ak Wolof' },
       { value: '3 barab', label: 'Cambérène, Ngor ak Yoff' },
-      { value: 'Appel 2027', label: '148ᵉ at · 09–10 sanwiyee' },
+      { value: 'Appel 2027', label: '147ᵉ at · 09–10 sanwiyee' },
     ],
     missionEyebrow: 'Sunu 4 jubluwaay',
     missionTitle: 'Liggéey bu leer ci ñeenti ponk.',
@@ -512,7 +513,7 @@ const copy: Record<SiteLocale, AboutCopy> = {
       },
       {
         title: 'Affiche « Maa ngi fa ! »',
-        detail: 'Defaral sa affiche ngir 148ᵉ atum Woote bi.',
+        detail: 'Defaral sa affiche ngir 147ᵉ atum Woote bi.',
         href: '/jy-serai',
         icon: ImagePlus,
       },
@@ -526,7 +527,7 @@ const copy: Record<SiteLocale, AboutCopy> = {
     ctaEyebrow: 'Wéy ci jokkoo',
     ctaTitle: 'Bokk ci aar xel mu dund ci Woote bi.',
     ctaBody:
-      'Toppal xibaari 148ᵉ at bi (#FARLOOTI CI APPEL BI) walla jokkoo ak waa Espace Layène.',
+      'Toppal xibaari 147ᵉ at bi (#FARLOOTI CI APPEL BI) walla jokkoo ak waa Espace Layène.',
     ctaNews: 'Topp xibaar yi',
     ctaContact: 'Jokkondoo',
   },

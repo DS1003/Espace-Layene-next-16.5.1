@@ -1,5 +1,6 @@
 'use client'
 
+import '@/app/styles/subpages.css'
 import Link from 'next/link'
 import ArrowUpRight from 'reicon-react/icons/ArrowUpRight'
 import { MotionReveal, MotionStagger, MotionStaggerItem } from '@/components/motion-reveal'

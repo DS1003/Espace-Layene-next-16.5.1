@@ -283,7 +283,9 @@ export function HeroSlider({ locale }: { locale: SiteLocale }) {
             src={activeSlide.image}
             alt=""
             fill
-            priority
+            preload={index === 0}
+            loading={index === 0 ? undefined : 'eager'}
+            fetchPriority={index === 0 ? 'high' : 'auto'}
             sizes="100vw"
             style={{ objectPosition: activeSlide.objectPosition }}
           />
@@ -380,17 +382,19 @@ export function HeroSlider({ locale }: { locale: SiteLocale }) {
                     className={`hero-dot ${active ? 'is-active' : ''}`}
                     onClick={() => goTo(i)}
                   >
-                    {active && !prefersReduced && !paused ? (
-                      <motion.span
-                        key={`prog-${index}`}
-                        className="hero-dot-progress"
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: 1 }}
-                        transition={{ duration: SLIDE_DURATION_MS / 1000, ease: 'linear' }}
-                      />
-                    ) : active ? (
-                      <span className="hero-dot-progress is-static" />
-                    ) : null}
+                    <span className="hero-dot-track" aria-hidden="true">
+                      {active && !prefersReduced && !paused ? (
+                        <motion.span
+                          key={`prog-${index}`}
+                          className="hero-dot-progress"
+                          initial={{ scaleX: 0 }}
+                          animate={{ scaleX: 1 }}
+                          transition={{ duration: SLIDE_DURATION_MS / 1000, ease: 'linear' }}
+                        />
+                      ) : active ? (
+                        <span className="hero-dot-progress is-static" />
+                      ) : null}
+                    </span>
                   </button>
                 )
               })}

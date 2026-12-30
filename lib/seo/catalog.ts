@@ -73,9 +73,9 @@ export function getPublicSeoCatalog(): SeoRouteCatalogEntry[] {
       label: 'Affiche Appel 2027 (« J’y serai ! »)',
       defaultTitle: 'Affiche « J’y serai ! » Appel 2027 — Espace Layène',
       defaultDescription:
-        'Créez gratuitement votre affiche officielle du 148ᵉ anniversaire de l’Appel (09–10 janvier 2027 à Cambérène, Ngor et Yoff).',
+        'Créez gratuitement votre affiche officielle du 147ᵉ anniversaire de l’Appel (09–10 janvier 2027 à Cambérène, Ngor et Yoff).',
       defaultImage: '/images/affiche-appel-2027.jpg',
-      defaultImageAlt: 'Affiche officielle du 148ᵉ anniversaire de l’Appel — Espace Layène',
+      defaultImageAlt: 'Affiche officielle du 147ᵉ anniversaire de l’Appel — Espace Layène',
       changeFrequency: 'weekly',
       priority: 0.9,
     },

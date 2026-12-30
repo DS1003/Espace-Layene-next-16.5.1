@@ -217,8 +217,8 @@ export function SiteLoader() {
               alt=""
               width={180}
               height={180}
-              priority
-              unoptimized
+              sizes="(max-width: 640px) 96px, 112px"
+              loading="eager"
               className="site-loader-logo"
             />
             {!prefersReduced ? (

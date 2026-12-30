@@ -55,7 +55,7 @@ const copy = {
     ],
     libraryLink: 'Découvrir la bibliothèque',
     eventLabel: 'TEMPS FORT',
-    eventEdition: '148ᵉ ANNIVERSAIRE',
+    eventEdition: '147e ANNIVERSAIRE',
     eventDayRange: '09–10',
     eventMonthYear: 'Janvier 2027',
     eventPlaces: 'Cambérène · Ngor · Yoff',
@@ -96,7 +96,7 @@ const copy = {
     ],
     libraryLink: 'اكتشف المكتبة',
     eventLabel: 'موعد مهم',
-    eventEdition: 'الذكرى 148',
+    eventEdition: 'الذكرى 147',
     eventDayRange: '09–10',
     eventMonthYear: 'يناير 2027',
     eventPlaces: 'كامبيرين · نغور · يوف',
@@ -137,7 +137,7 @@ const copy = {
     ],
     libraryLink: 'Seetal bibliothèque bi',
     eventLabel: 'BÉS BU AM SOLO',
-    eventEdition: '148ᵉ AT',
+    eventEdition: '147e AT',
     eventDayRange: '09–10',
     eventMonthYear: 'Sanwiye 2027',
     eventPlaces: 'Cambérène · Ngor · Yoff',
@@ -209,6 +209,7 @@ export function HomePage({
               alt=""
               width={900}
               height={900}
+              sizes="(max-width: 768px) 60vw, 480px"
               className="mission-watermark-img"
             />
           </div>
@@ -221,6 +222,7 @@ export function HomePage({
                   alt={t.posterAlt}
                   width={960}
                   height={1140}
+                  sizes="(max-width: 980px) 92vw, 44vw"
                 />
                 <div className="mission-caption-badge">
                   <span className="mission-caption-logo">
@@ -229,7 +231,7 @@ export function HomePage({
                       alt=""
                       width={34}
                       height={34}
-                      unoptimized
+                      sizes="34px"
                     />
                   </span>
                   <div className="mission-caption-text">
@@ -251,7 +253,7 @@ export function HomePage({
                     alt=""
                     width={24}
                     height={24}
-                    unoptimized
+                    sizes="24px"
                   />
                   <span>{t.brandBadge}</span>
                 </span>
@@ -319,6 +321,7 @@ export function HomePage({
                 alt={t.libraryPhotoAlt}
                 width={891}
                 height={1152}
+                sizes="(max-width: 980px) 92vw, 42vw"
                 className="library-photo"
               />
               <div className="library-caption">
@@ -397,7 +400,15 @@ export function HomePage({
               <span />
               {t.eventLabel}
             </p>
-            <span className="event-date">{t.eventEdition}</span>
+            <span className="event-date">
+              {t.eventEdition.includes('147e ') ? (
+                <>
+                  147<sup className="ord-sup">e</sup> {t.eventEdition.slice(5)}
+                </>
+              ) : (
+                t.eventEdition
+              )}
+            </span>
           </div>
           <div className="event-main">
             <div className="event-content">

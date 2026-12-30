@@ -122,6 +122,7 @@ export function formatArticleDate(isoDate: string | null, locale: SiteLocale): s
   if (Number.isNaN(date.getTime())) return ''
   const localeTag = locale === 'AR' ? 'ar-SN' : 'fr-FR'
   return new Intl.DateTimeFormat(localeTag, {
+    timeZone: 'Africa/Dakar',
     day: 'numeric',
     month: 'long',
     year: 'numeric',

@@ -1,7 +1,7 @@
 'use client';
 
+import Image from 'next/image';
 import { CSSProperties, SVGProps, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { gsap } from 'gsap';
 
 import './TextLoop.css';
 
@@ -209,14 +209,26 @@ const TextLoopStrip = ({
       if (totalW > 0) setGroupWidth(totalW);
     };
 
-    measure();
+    let measureRaf = 0;
+    const scheduleMeasure = () => {
+      if (measureRaf) return;
+      measureRaf = window.requestAnimationFrame(() => {
+        measureRaf = 0;
+        measure();
+      });
+    };
+
+    scheduleMeasure();
     if (typeof document !== 'undefined' && document.fonts?.ready) {
-      document.fonts.ready.then(measure).catch(() => {});
+      document.fonts.ready.then(scheduleMeasure).catch(() => {});
     }
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(scheduleMeasure) : null;
     ro?.observe(root);
     ro?.observe(group);
-    return () => ro?.disconnect();
+    return () => {
+      if (measureRaf) window.cancelAnimationFrame(measureRaf);
+      ro?.disconnect();
+    };
   }, [label, fontSize, fontWeight, letterSpacing, separatorImageHeight, reps]);
 
   useIsomorphicLayoutEffect(() => {
@@ -235,7 +247,7 @@ const TextLoopStrip = ({
     const reduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
     const sign = direction === 'reverse' ? -1 : 1;
     const base = reduced ? 0 : Math.max(0, speed) * sign;
-    const hover = { scale: 1 };
+    const hover = { scale: 1, target: 1 };
     const boosting = scrollBoost > 0 && !reduced;
 
     let fling = 0;
@@ -250,44 +262,51 @@ const TextLoopStrip = ({
     let lastT = 0;
     let velocity = 0;
     let running = false;
+    let rafId = 0;
+    let lastFrameAt = 0;
 
-    const tick = (_: number, deltaMs: number) => {
-      if (dragging) return;
-      const dt = Math.min(0.05, deltaMs / 1000);
-      fling *= Math.exp(-dt / 0.55);
-      if (boosting) {
-        if (performance.now() - scrollAt > 90) scrollVelocity *= Math.exp(-dt / 0.12);
-        const target = clamp(scrollVelocity * scrollBoost * 0.35 * sign, -MAX_BOOST, MAX_BOOST);
-        boost += (target - boost) * (1 - Math.exp(-dt / 0.18));
+    const tick = (nowMs: number) => {
+      if (!running) return;
+      const deltaMs = lastFrameAt ? nowMs - lastFrameAt : 16.67;
+      lastFrameAt = nowMs;
+      if (!dragging) {
+        const dt = Math.min(0.05, Math.max(0, deltaMs) / 1000);
+        const hoverTau = hover.target === 0 ? 0.16 : 0.24;
+        hover.scale += (hover.target - hover.scale) * (1 - Math.exp(-dt / hoverTau));
+        fling *= Math.exp(-dt / 0.55);
+        if (boosting) {
+          if (nowMs - scrollAt > 90) scrollVelocity *= Math.exp(-dt / 0.12);
+          const target = clamp(scrollVelocity * scrollBoost * 0.35 * sign, -MAX_BOOST, MAX_BOOST);
+          boost += (target - boost) * (1 - Math.exp(-dt / 0.18));
+        }
+        const v = base * hover.scale + fling + boost;
+        if (Math.abs(v) >= 0.01) {
+          travel += v * dt;
+          apply();
+        }
       }
-      const v = base * hover.scale + fling + boost;
-      if (Math.abs(v) < 0.01) return;
-      travel += v * dt;
-      apply();
+      rafId = window.requestAnimationFrame(tick);
     };
 
     const start = () => {
       if (running || reduced) return;
       running = true;
-      gsap.ticker.add(tick);
+      lastFrameAt = 0;
+      rafId = window.requestAnimationFrame(tick);
     };
     const stop = () => {
       if (!running) return;
       running = false;
-      gsap.ticker.remove(tick);
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
     };
 
-    const glide = (hovered: boolean) =>
-      gsap.to(hover, {
-        scale: hovered ? 0 : 1,
-        duration: hovered ? 0.6 : 0.9,
-        ease: hovered ? 'power2.out' : 'power2.inOut',
-        overwrite: true
-      });
     const onEnter = (event: PointerEvent) => {
-      if (event.pointerType !== 'touch') glide(true);
+      if (event.pointerType !== 'touch') hover.target = 0;
     };
-    const onLeave = () => glide(false);
+    const onLeave = () => {
+      hover.target = 1;
+    };
 
     const onDown = (event: PointerEvent) => {
       if (event.pointerType === 'mouse' && event.button !== 0) return;
@@ -363,7 +382,6 @@ const TextLoopStrip = ({
     return () => {
       observer?.disconnect();
       stop();
-      gsap.killTweensOf(hover);
       root.style.cursor = '';
       root.removeEventListener('pointerenter', onEnter);
       root.removeEventListener('pointerleave', onLeave);
@@ -378,12 +396,14 @@ const TextLoopStrip = ({
   const items = Array.from({ length: reps }, (_, i) => (
     <span className="text-loop-item" key={i}>
       <span>{label}</span>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src={separatorImage}
         alt=""
+        width={separatorImageHeight}
+        height={separatorImageHeight}
+        sizes={`${separatorImageHeight}px`}
         className="text-loop-sep-img"
-        style={{ height: `${separatorImageHeight}px` }}
+        style={{ height: `${separatorImageHeight}px`, width: 'auto' }}
         draggable={false}
       />
     </span>
@@ -576,7 +596,7 @@ const TextLoopSvg = ({
     const reduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
     const sign = direction === 'reverse' ? -1 : 1;
     const base = reduced ? 0 : Math.max(0, speed) * sign;
-    const hover = { scale: 1 };
+    const hover = { scale: 1, target: 1 };
     const angle = (mainAngle * Math.PI) / 180;
     const circular = !custom && shape === 'circle';
     const radius = circleRadius(curviness, ribbonWidth);
@@ -596,44 +616,51 @@ const TextLoopSvg = ({
     let velocity = 0;
     let center = { x: 0, y: 0 };
     let running = false;
+    let rafId = 0;
+    let lastFrameAt = 0;
 
-    const tick = (_: number, deltaMs: number) => {
-      if (dragging) return;
-      const dt = Math.min(0.05, deltaMs / 1000);
-      fling *= Math.exp(-dt / 0.55);
-      if (boosting) {
-        if (performance.now() - scrollAt > 90) scrollVelocity *= Math.exp(-dt / 0.12);
-        const target = clamp(scrollVelocity * scrollBoost * 0.35 * sign, -MAX_BOOST, MAX_BOOST);
-        boost += (target - boost) * (1 - Math.exp(-dt / 0.18));
+    const tick = (nowMs: number) => {
+      if (!running) return;
+      const deltaMs = lastFrameAt ? nowMs - lastFrameAt : 16.67;
+      lastFrameAt = nowMs;
+      if (!dragging) {
+        const dt = Math.min(0.05, Math.max(0, deltaMs) / 1000);
+        const hoverTau = hover.target === 0 ? 0.16 : 0.24;
+        hover.scale += (hover.target - hover.scale) * (1 - Math.exp(-dt / hoverTau));
+        fling *= Math.exp(-dt / 0.55);
+        if (boosting) {
+          if (nowMs - scrollAt > 90) scrollVelocity *= Math.exp(-dt / 0.12);
+          const target = clamp(scrollVelocity * scrollBoost * 0.35 * sign, -MAX_BOOST, MAX_BOOST);
+          boost += (target - boost) * (1 - Math.exp(-dt / 0.18));
+        }
+        const v = base * hover.scale + fling + boost;
+        if (Math.abs(v) >= 0.01) {
+          travel += v * dt;
+          apply();
+        }
       }
-      const v = base * hover.scale + fling + boost;
-      if (Math.abs(v) < 0.01) return;
-      travel += v * dt;
-      apply();
+      rafId = window.requestAnimationFrame(tick);
     };
 
     const start = () => {
       if (running || reduced) return;
       running = true;
-      gsap.ticker.add(tick);
+      lastFrameAt = 0;
+      rafId = window.requestAnimationFrame(tick);
     };
     const stop = () => {
       if (!running) return;
       running = false;
-      gsap.ticker.remove(tick);
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
     };
 
-    const glide = (hovered: boolean) =>
-      gsap.to(hover, {
-        scale: hovered ? 0 : 1,
-        duration: hovered ? 0.6 : 0.9,
-        ease: hovered ? 'power2.out' : 'power2.inOut',
-        overwrite: true
-      });
     const onEnter = (event: PointerEvent) => {
-      if (event.pointerType !== 'touch') glide(true);
+      if (event.pointerType !== 'touch') hover.target = 0;
     };
-    const onLeave = () => glide(false);
+    const onLeave = () => {
+      hover.target = 1;
+    };
 
     const onDown = (event: PointerEvent) => {
       if (event.pointerType === 'mouse' && event.button !== 0) return;
@@ -724,7 +751,6 @@ const TextLoopSvg = ({
     return () => {
       observer?.disconnect();
       stop();
-      gsap.killTweensOf(hover);
       root.style.cursor = '';
       root.removeEventListener('pointerenter', onEnter);
       root.removeEventListener('pointerleave', onLeave);

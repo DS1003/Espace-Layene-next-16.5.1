@@ -4,6 +4,7 @@ import { GoogleAnalytics } from '@/components/google-analytics'
 import { JsonLd } from '@/components/json-ld'
 import { LocaleProvider } from '@/components/locale-provider'
 import { PrayerScheduleProvider } from '@/components/prayer-schedule-provider'
+import { PreloadResources } from '@/components/preload-resources'
 import { PublicChrome } from '@/components/public-chrome'
 import { getSeoSettings } from '@/lib/seo/settings-db'
 import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '@/lib/seo/structured-data'
@@ -107,6 +108,7 @@ export default async function RootLayout({
   return (
     <html lang="fr">
       <body className="antialiased">
+        <PreloadResources />
         <JsonLd data={[buildOrganizationJsonLd(settings), buildWebSiteJsonLd(settings)]} />
         <LocaleProvider>
           <PrayerScheduleProvider>

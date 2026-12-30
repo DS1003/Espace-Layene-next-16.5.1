@@ -27,7 +27,7 @@ export default async function JySeraiPage() {
             path: '/jy-serai',
             name: 'Affiche « J’y serai ! » Appel 2027 — Espace Layène',
             description:
-              'Créez gratuitement votre affiche officielle du 148ᵉ anniversaire de l’Appel (09–10 janvier 2027 à Cambérène, Ngor et Yoff).',
+              'Créez gratuitement votre affiche officielle du 147ᵉ anniversaire de l’Appel (09–10 janvier 2027 à Cambérène, Ngor et Yoff).',
           }),
           buildAppel2027EventJsonLd({ settings, path: '/jy-serai' }),
           buildBreadcrumbJsonLd(settings.siteUrl, [

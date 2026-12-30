@@ -198,6 +198,7 @@ export function KhalifBiography({ locale }: { locale: SiteLocale }) {
           alt=""
           width={1200}
           height={1200}
+          sizes="(max-width: 768px) 60vw, 560px"
           className="khalif-watermark-img"
         />
       </div>
@@ -209,6 +210,7 @@ export function KhalifBiography({ locale }: { locale: SiteLocale }) {
               alt={t.imageAlt}
               width={900}
               height={1050}
+              sizes="(max-width: 980px) 92vw, 40vw"
               className="khalif-portrait"
             />
             <div className="khalif-caption">

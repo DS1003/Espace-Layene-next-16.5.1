@@ -218,7 +218,7 @@ export function SiteNavigation({ locale: propLocale, onLocaleChange }: SiteNavig
                     alt={copy.logoAlt}
                     width={38}
                     height={38}
-                    unoptimized
+                    sizes="38px"
                   />
                   <span>
                     <strong>ESPACE</strong>
@@ -430,7 +430,7 @@ export function SiteNavigation({ locale: propLocale, onLocaleChange }: SiteNavig
                 alt={copy.logoAlt}
                 width={50}
                 height={50}
-                unoptimized
+                sizes="50px"
               />
             </motion.span>
             <span className="brand-wordmark">

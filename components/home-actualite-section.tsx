@@ -82,6 +82,28 @@ const COPY: Record<
   },
 }
 
+function formatOrdinals(text: string) {
+  if (!text.includes('\u1D49')) return text
+  const parts = text.split(/(\u1D49\u02B3|\u1D49)/g)
+  return parts.map((part, i) => {
+    if (part === '\u1D49\u02B3') {
+      return (
+        <sup key={i} className="ord-sup">
+          er
+        </sup>
+      )
+    }
+    if (part === '\u1D49') {
+      return (
+        <sup key={i} className="ord-sup">
+          e
+        </sup>
+      )
+    }
+    return part
+  })
+}
+
 function CoverImage({
   src,
   alt,
@@ -194,7 +216,7 @@ export function HomeActualiteSection({
               <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
 
-            <div className="home-actu-arrows" aria-label={t.carouselLabel}>
+            <div className="home-actu-arrows" role="group" aria-label={t.carouselLabel}>
               <button
                 type="button"
                 className="home-actu-arrow-btn"
@@ -222,6 +244,7 @@ export function HomeActualiteSection({
             ref={railRef}
             className="home-actu-rail"
             data-lenis-prevent
+            role="region"
             tabIndex={0}
             aria-label={t.carouselLabel}
           >
@@ -259,8 +282,8 @@ export function HomeActualiteSection({
                             </span>
                           </div>
 
-                          <h3>{title}</h3>
-                          <p>{getLocalizedArticleExcerpt(item, locale)}</p>
+                          <h3>{formatOrdinals(title)}</h3>
+                          <p>{formatOrdinals(getLocalizedArticleExcerpt(item, locale))}</p>
 
                           <span className="home-actu-read-more">
                             <span>{t.readArticle}</span>
@@ -288,8 +311,8 @@ export function HomeActualiteSection({
                         <div className="home-actu-meta">
                           <span className="home-actu-cat">{rubric.label[locale]}</span>
                         </div>
-                        <h3>{rubric.title[locale]}</h3>
-                        <p>{rubric.lead[locale]}</p>
+                        <h3>{formatOrdinals(rubric.title[locale])}</h3>
+                        <p>{formatOrdinals(rubric.lead[locale])}</p>
                         <span className="home-actu-read-more">
                           <span>{t.exploreRubric}</span>
                           <ArrowUpRight size={14} aria-hidden="true" />

@@ -190,6 +190,7 @@ export function WelcomeAvatar() {
                 alt={t.avatar}
                 width={220}
                 height={243}
+                sizes="(max-width: 767px) 74px, 118px"
                 className="welcome-avatar-img"
               />
             </motion.span>
@@ -199,8 +200,8 @@ export function WelcomeAvatar() {
             initial={false}
             animate={
               isCompact
-                ? { opacity: 0, height: 0, marginTop: 0, y: 4 }
-                : { opacity: 1, height: 'auto', marginTop: 4, y: 0 }
+                ? { opacity: 0, x: '-50%', y: -2 }
+                : { opacity: 1, x: '-50%', y: 0 }
             }
             transition={{ duration: prefersReduced ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
             aria-hidden={isCompact}

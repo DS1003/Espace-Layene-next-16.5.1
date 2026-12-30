@@ -31,7 +31,16 @@ const nextConfig = {
   },
   images: {
     formats: ['image/avif', 'image/webp'],
-    minimumCacheTTL: 86400,
+    minimumCacheTTL: 2678400,
+  },
+  async redirects() {
+    return [
+      {
+        source: '/actualite/appel-2027-148e-edition-camberene-ngor-yoff',
+        destination: '/actualite/appel-2027-147e-edition-camberene-ngor-yoff',
+        statusCode: 301,
+      },
+    ]
   },
   async headers() {
     return [
@@ -83,7 +92,7 @@ const nextConfig = {
       {
         source: '/images/:path*',
         headers: [
-          { key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' },
+          { key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=31536000' },
         ],
       },
     ]

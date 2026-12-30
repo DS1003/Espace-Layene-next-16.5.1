@@ -278,7 +278,7 @@ export function TeamSection({
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </Link>
 
-                <div className="team-nav-arrows" aria-label={t.homeEyebrow}>
+                <div className="team-nav-arrows" role="group" aria-label={t.homeEyebrow}>
                   <button
                     type="button"
                     className="team-arrow-btn"
@@ -314,6 +314,7 @@ export function TeamSection({
                 ref={railRef}
                 className="team-rail"
                 data-lenis-prevent
+                role="region"
                 tabIndex={0}
                 aria-label={t.homeEyebrow}
               >

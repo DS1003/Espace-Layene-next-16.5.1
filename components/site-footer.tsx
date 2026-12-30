@@ -147,7 +147,7 @@ export function SiteFooter() {
               alt={navCopy.logoAlt}
               width={64}
               height={64}
-              unoptimized
+              sizes="64px"
             />
             <span className="brand-wordmark">
               <strong>ESPACE</strong>
@@ -181,7 +181,9 @@ export function SiteFooter() {
         <div className="footer-legal">
           <small className="footer-copyright" suppressHydrationWarning>
             <span className="footer-copyright-mark">©</span>{' '}
-            <time dateTime={String(currentYear)}>{currentYear}</time>{' '}
+            <time dateTime={String(currentYear)} suppressHydrationWarning>
+              {currentYear}
+            </time>{' '}
             <Link href="/" className="footer-copyright-brand">
               {brandName}
             </Link>

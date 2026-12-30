@@ -202,7 +202,7 @@ export function buildAppel2027EventJsonLd(input: {
   return {
     '@context': 'https://schema.org',
     '@type': 'Event',
-    name: '148ᵉ anniversaire de l’Appel de Seydina Limamou Lahi (PSL)',
+    name: '147ᵉ anniversaire de l’Appel de Seydina Limamou Lahi (PSL)',
     description:
       'Commémoration annuelle de l’Appel de Seydina Limamou Lahi (PSL), les 09 et 10 janvier 2027 à Cambérène, Ngor et Yoff.',
     startDate: '2027-01-09',

@@ -19,7 +19,7 @@ Structurer les contenus et les liens internes autour de 4 cocons thématiques na
    - Pour les PDF (`public/docs/`) : conserver des pages de présentation riches en HTML (titre, auteur, résumé, contexte, table des matières, lien de téléchargement descriptif). À terme, créer une fiche dédiée par ouvrage PDF majeur.
 
 4. **Actualités & événements** (`/actualite`, `/actualite/{appel,gamou,niane,federation}`, `/actualite/[slug]`, `/jy-serai`)
-   - Thématiques couvertes : préparatifs de l’Appel (148ᵉ édition les 09–10 janvier 2027), Gamou, Niane, activités de la Fédération, communiqués et activités communautaires.
+   - Thématiques couvertes : préparatifs de l’Appel (147ᵉ édition les 09–10 janvier 2027), Gamou, Niane, activités de la Fédération, communiqués et activités communautaires.
    - Cadence éditoriale : publier des articles sourcés avec date réelle, auteur identifié, image dédiée + ALT, et lier chaque article aux dossiers de fond (`Le Mahdi`, `Bibliothèque`, `Lieux & Personnages`).
 
 ## 2. Feuille de route multilingue (FR / AR / WO) — Sans casser l’existant

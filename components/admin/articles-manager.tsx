@@ -717,7 +717,7 @@ export function AdminArticlesManager({
                             slug: prev.slugTouched ? prev.slug : slugifyArticleTitle(val),
                           }))
                         }}
-                        placeholder="Ex. : Préparatifs du 148e Appel de Seydinâ Limâmou Lâhi (PSL)"
+                        placeholder="Ex. : Préparatifs du 147e Appel de Seydinâ Limâmou Lâhi (PSL)"
                         required
                       />
                     </div>

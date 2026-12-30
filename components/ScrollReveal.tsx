@@ -110,8 +110,8 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
       initial={prefersReduced ? 'visible' : 'hidden'}
       whileInView="visible"
       viewport={{ once: true, amount: 0.18 }}
-      aria-label={text ?? undefined}
     >
+      {text !== null && <span className="scroll-reveal-sr">{text}</span>}
       <span
         className={`scroll-reveal-text ${textClassName}`.trim()}
         aria-hidden={text !== null ? true : undefined}
