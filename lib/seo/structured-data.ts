@@ -20,7 +20,7 @@ export function buildOrganizationJsonLd(settings: SeoSettings) {
     url: `${baseUrl}/`,
     logo: {
       '@type': 'ImageObject',
-      url: resolveAbsoluteAssetUrl(baseUrl, '/images/logo-espace-layene-header.png'),
+      url: resolveAbsoluteAssetUrl(baseUrl, '/images/icon-512.png'),
       width: 512,
       height: 512,
     },
