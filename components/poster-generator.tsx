@@ -31,7 +31,7 @@ import type { SiteLocale } from '@/components/site-architecture'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteNavigation } from '@/components/site-navigation'
 
-const FRAME_SRC = '/images/affiche-jy-serai-2027-frame.png'
+const FRAME_SRC = '/images/affiche-jy-serai-2027-frame.png?v=2'
 const CANVAS_W = 1080
 const CANVAS_H = 1205
 
