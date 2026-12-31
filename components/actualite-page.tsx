@@ -189,10 +189,12 @@ function ArticleCoverMedia({
   src,
   alt,
   priority = false,
+  sizes = '(max-width: 639px) 128px, (max-width: 1079px) 50vw, 400px',
 }: {
   src: string | null
   alt: string
   priority?: boolean
+  sizes?: string
 }) {
   const resolved = src || '/images/bg-event-appel.jpg'
   if (resolved.startsWith('/')) {
@@ -201,8 +203,9 @@ function ArticleCoverMedia({
         src={resolved}
         alt={alt}
         fill
-        priority={priority}
-        sizes="(max-width: 700px) 100vw, (max-width: 1080px) 50vw, 420px"
+        preload={priority}
+        fetchPriority={priority ? 'high' : undefined}
+        sizes={sizes}
         className="actu-cover-img"
       />
     )
@@ -214,7 +217,7 @@ function ArticleCoverMedia({
       fill
       unoptimized
       loading={priority ? 'eager' : 'lazy'}
-      sizes="(max-width: 700px) 100vw, (max-width: 1080px) 50vw, 420px"
+      sizes={sizes}
       className="actu-cover-img is-raw"
     />
   )
@@ -418,6 +421,7 @@ export function ActualiteListPage({
                             src={featuredArticle.coverImage}
                             alt={getLocalizedArticleTitle(featuredArticle, locale)}
                             priority
+                            sizes="(max-width: 819px) 100vw, 660px"
                           />
                           {featuredArticle.featured ? (
                             <span className="actu-featured-pill">
