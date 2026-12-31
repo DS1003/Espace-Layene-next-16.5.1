@@ -86,14 +86,14 @@ export async function generateMetadata(): Promise<Metadata> {
     verification,
     icons: {
       icon: [
-        { url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
-        { url: '/images/favicon-48.png', sizes: '48x48', type: 'image/png' },
-        { url: '/images/favicon-96.png', sizes: '96x96', type: 'image/png' },
-        { url: '/images/favicon-144.png', sizes: '144x144', type: 'image/png' },
-        { url: '/images/favicon-192.png', sizes: '192x192', type: 'image/png' },
+        { url: '/favicon.ico?v=2', sizes: '48x48', type: 'image/x-icon' },
+        { url: '/images/favicon-48.png?v=2', sizes: '48x48', type: 'image/png' },
+        { url: '/images/favicon-96.png?v=2', sizes: '96x96', type: 'image/png' },
+        { url: '/images/favicon-144.png?v=2', sizes: '144x144', type: 'image/png' },
+        { url: '/images/favicon-192.png?v=2', sizes: '192x192', type: 'image/png' },
       ],
-      shortcut: '/favicon.ico',
-      apple: [{ url: '/images/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+      shortcut: '/favicon.ico?v=2',
+      apple: [{ url: '/images/apple-touch-icon.png?v=2', sizes: '180x180', type: 'image/png' }],
     },
   }
 }

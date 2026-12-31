@@ -58,6 +58,7 @@ type PosterCopy = {
   uploadShort: string
   changePhoto: string
   uploadHint: string
+  emptyTapHint: string
   dragHint: string
   posXLabel: string
   posYLabel: string
@@ -103,7 +104,10 @@ const posterCopy: Record<SiteLocale, PosterCopy> = {
     uploadShort: 'Ma photo',
     changePhoto: 'Changer',
     uploadHint: 'JPG, PNG ou WebP · Portrait conseillé',
-    dragHint: 'Glissez la photo · Molette ou pincement',
+    emptyTapHint:
+      'Touchez directement l’affiche pour ajouter votre photo, puis glissez et pincez à deux doigts pour la replacer.',
+    dragHint:
+      'Glissez avec un doigt ou pincez à deux doigts directement sur l’affiche pour replacer et zoomer votre photo.',
     posXLabel: 'Gauche / Droite',
     posYLabel: 'Haut / Bas',
     placeholderLine1: 'Votre photo ici',
@@ -149,7 +153,10 @@ const posterCopy: Record<SiteLocale, PosterCopy> = {
     uploadShort: 'صورتي',
     changePhoto: 'تغيير',
     uploadHint: 'JPG أو PNG أو WebP · صورة شخصية واضحة',
-    dragHint: 'اسحب الصورة · إصبعان للتكبير',
+    emptyTapHint:
+      'انقر مباشرة على الملصق لإضافة صورتك، ثم اسحبها أو قرّبها بإصبعين لإعادة ضبط موضعها.',
+    dragHint:
+      'اسحب بإصبع واحد أو استخدم إصبعين مباشرة على الملصق لتعديل الموضع والتكبير.',
     posXLabel: 'يمين / يسار',
     posYLabel: 'أعلى / أسفل',
     placeholderLine1: 'صورتك هنا',
@@ -194,7 +201,10 @@ const posterCopy: Record<SiteLocale, PosterCopy> = {
     uploadShort: 'Nataal',
     changePhoto: 'Soppi',
     uploadHint: 'JPG, PNG walla WebP · Nataal bu leer',
-    dragHint: 'Diri nataal bi · Ñaari baaraam ngir yaatal',
+    emptyTapHint:
+      'Bësal ci affiche bi ngir dugal sa nataal, ba noppi diri walla pënc ko ngir teg ko.',
+    dragHint:
+      'Diri ak benn baaraam walla pënc ak ñaari baaraam ci affiche bi ngir teg te yaatal sa nataal.',
     posXLabel: 'Càmmoñ / Ndeyjoor',
     posYLabel: 'Kaw / Suuf',
     placeholderLine1: 'Sa nataal fii',
@@ -291,7 +301,14 @@ export function PosterGenerator() {
   const photoRef = useRef<HTMLImageElement | null>(null)
   const photoUrlRef = useRef<string | null>(null)
   const pointersRef = useRef<Map<number, { x: number; y: number }>>(new Map())
-  const pinchRef = useRef<{ startDist: number; startZoom: number } | null>(null)
+  const pinchRef = useRef<{
+    startDist: number
+    startZoom: number
+    startMidX: number
+    startMidY: number
+    originX: number
+    originY: number
+  } | null>(null)
   const dragRef = useRef<{
     pointerId: number
     startX: number
@@ -694,10 +711,7 @@ export function PosterGenerator() {
   }
 
   function handlePointerDown(event: PointerEvent<HTMLCanvasElement>) {
-    if (!hasPhoto) {
-      fileInputRef.current?.click()
-      return
-    }
+    if (!hasPhoto) return
     event.currentTarget.setPointerCapture(event.pointerId)
     pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
 
@@ -706,6 +720,10 @@ export function PosterGenerator() {
       pinchRef.current = {
         startDist: Math.hypot(b.x - a.x, b.y - a.y) || 1,
         startZoom: zoom,
+        startMidX: (a.x + b.x) / 2,
+        startMidY: (a.y + b.y) / 2,
+        originX: offset.x,
+        originY: offset.y,
       }
       dragRef.current = null
       return
@@ -733,8 +751,15 @@ export function PosterGenerator() {
         0.8,
         Math.min(3, Number(((pinchRef.current.startZoom * dist) / pinchRef.current.startDist).toFixed(2))),
       )
+      const rect = event.currentTarget.getBoundingClientRect()
+      const scaleX = CANVAS_W / rect.width
+      const scaleY = CANVAS_H / rect.height
+      const midX = (a.x + b.x) / 2
+      const midY = (a.y + b.y) / 2
+      const rawX = pinchRef.current.originX + (midX - pinchRef.current.startMidX) * scaleX
+      const rawY = pinchRef.current.originY + (midY - pinchRef.current.startMidY) * scaleY
       setZoom(nextZoom)
-      setOffset((prev) => clampOffset(prev.x, prev.y, nextZoom, rotation))
+      setOffset(clampOffset(rawX, rawY, nextZoom, rotation))
       return
     }
 
@@ -752,6 +777,18 @@ export function PosterGenerator() {
     pointersRef.current.delete(event.pointerId)
     if (pointersRef.current.size < 2) {
       pinchRef.current = null
+    }
+    if (pointersRef.current.size === 1) {
+      const [remainingId, pos] = Array.from(pointersRef.current.entries())[0]
+      dragRef.current = {
+        pointerId: remainingId,
+        startX: pos.x,
+        startY: pos.y,
+        originX: offset.x,
+        originY: offset.y,
+      }
+      setIsDragging(true)
+      return
     }
     if (dragRef.current?.pointerId === event.pointerId) {
       dragRef.current = null
@@ -981,30 +1018,38 @@ export function PosterGenerator() {
                 void loadFile(e.dataTransfer.files?.[0] ?? null)
               }}
             >
-              <canvas
-                ref={canvasRef}
-                width={CANVAS_W}
-                height={CANVAS_H}
-                className={`poster-canvas ${hasPhoto ? 'has-photo' : ''} ${isDragging ? 'is-dragging' : ''}`}
-                tabIndex={hasPhoto ? 0 : -1}
-                onKeyDown={handleCanvasKeyDown}
-                onPointerDown={handlePointerDown}
-                onPointerMove={handlePointerMove}
-                onPointerUp={handlePointerUp}
-                onPointerCancel={handlePointerUp}
-                aria-label={t.title}
-              />
-              {hasPhoto ? (
-                <p className="poster-drag-hint">
-                  <Crosshairs size={13} aria-hidden="true" />
-                  <span>{t.dragHint}</span>
-                </p>
-              ) : null}
+              <div className="poster-canvas-wrap">
+                <canvas
+                  ref={canvasRef}
+                  width={CANVAS_W}
+                  height={CANVAS_H}
+                  className={`poster-canvas ${hasPhoto ? 'has-photo' : ''} ${isDragging ? 'is-dragging' : ''}`}
+                  tabIndex={hasPhoto ? 0 : -1}
+                  onKeyDown={handleCanvasKeyDown}
+                  onPointerDown={handlePointerDown}
+                  onPointerMove={handlePointerMove}
+                  onPointerUp={handlePointerUp}
+                  onPointerCancel={handlePointerUp}
+                  aria-label={t.title}
+                />
+                {!hasPhoto ? (
+                  <label
+                    htmlFor="poster-photo-input"
+                    className="poster-canvas-upload-overlay"
+                    aria-label={t.uploadCta}
+                  />
+                ) : null}
+              </div>
+              <p className={`poster-drag-hint ${hasPhoto ? 'is-active' : ''}`}>
+                <Crosshairs size={14} aria-hidden="true" />
+                <span>{hasPhoto ? t.dragHint : t.emptyTapHint}</span>
+              </p>
             </div>
 
             <div className="poster-controls-panel">
               <input
                 ref={fileInputRef}
+                id="poster-photo-input"
                 type="file"
                 accept="image/*"
                 className="sr-only"

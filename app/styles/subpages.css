@@ -388,6 +388,26 @@
   outline-offset: 6px;
 }
 
+.poster-canvas-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.poster-canvas-upload-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  border-radius: 6px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.poster-canvas-upload-overlay:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
 .poster-canvas {
   width: 100%;
   height: auto;
@@ -396,12 +416,13 @@
   border: 1px solid rgba(14, 85, 133, .14);
   box-shadow: 0 24px 56px rgba(7, 46, 73, .15);
   cursor: pointer;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
 }
 
 .poster-canvas.has-photo {
   cursor: grab;
+  touch-action: none;
 }
 
 .poster-canvas.has-photo.is-dragging {
@@ -409,16 +430,29 @@
 }
 
 .poster-drag-hint {
+  width: 100%;
   margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(14, 85, 133, .12);
+  background: rgba(14, 85, 133, .045);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   color: var(--text-muted);
   font-size: 12.5px;
-  line-height: 1.4;
+  font-weight: 500;
+  line-height: 1.45;
   text-align: center;
-  white-space: nowrap;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.poster-drag-hint.is-active {
+  border-color: rgba(206, 161, 43, .38);
+  background: rgba(206, 161, 43, .08);
+  color: var(--brand-dark);
 }
 
 .poster-drag-hint svg {
